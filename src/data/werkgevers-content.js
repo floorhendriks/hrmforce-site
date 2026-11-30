@@ -73,7 +73,11 @@ export const werkgeversContent = {
    "items": [
     {
      "q": "Wat kost een assessment?",
-     "a": "Dat hangt af van het instrument en het aantal kandidaten. Je ziet de prijs per assessment in de shop; voor grotere aantallen maken we een voorstel op maat."
+     "a": "Losse assessments (pay-as-you-go) kosten van € 19 tot € 423 per test, afhankelijk van het instrument; je bestelt ze direct in de shop. Draai je meerdere trajecten per jaar, dan is een jaarlicentie met eigen portal meestal voordeliger: vanaf € 1 per medewerker per maand, met onbeperkt gebruik van de vragenlijsten. Alle pakketten staan op de pagina tarieven; voor grotere aantallen maken we een voorstel op maat."
+    },
+    {
+     "q": "Wat kost het inrichten van een licentie?",
+     "a": "Onboarding Light is gratis: een basisinrichting met online instructie- en supportportal. Basic (vanaf € 1.750) en Pro (vanaf € 3.750) zijn eenmalig en omvatten onder meer het inrichten van competentie- en matchprofielen en de certificatietraining. Een pilot met losse assessments kan altijd eerst."
     },
     {
      "q": "Hoe lang duurt een assessment voor de kandidaat?",

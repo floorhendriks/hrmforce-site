@@ -6,7 +6,7 @@ import Hulpmiddelen from "./Hulpmiddelen.astro";
 import Img from "./Img.astro";
 // Gedeelde homepage-component. Wordt per taal gevuld via `c` (content) + `lang`.
 import { clients } from "../data/home.js";
-import { localizePath, sanitizeBodyLinks } from "../i18n/utils.js";
+import { localizePath, sanitizeBodyLinks, navHref } from "../i18n/utils.js";
 import validPaths from "../data/valid-paths.js";
 import LogoSlider from "./LogoSlider.astro";
 import ReviewSlider from "./ReviewSlider.astro";
@@ -23,6 +23,10 @@ const overHref = lp("/over-ons/");
 const casesHref = lp("/klantcases/");
 const oplossingHref = lp("/hrm-oplossingen/matching/");
 const chooseSelect = lang === "nl" ? "/assessment-overzicht/?fase=selectie" : assessHref;
+// Patch 130: interne link naar de B2B-pagina /werkgevers/.
+const werkgeversHref130 = navHref("/werkgevers/", lang, validPaths);
+const WG130 = { nl: "Voor werkgevers: online assessments bij selectie en ontwikkeling", en: "For employers: online assessments for selection and development", de: "Für Arbeitgeber: Online-Assessments für Auswahl und Entwicklung" };
+const wgLabel130 = WG130[lang] || WG130.en;
 const chooseDevelop = lang === "nl" ? "/assessment-overzicht/?fase=ontwikkeling" : assessHref;
 
 const vpIcons = {
@@ -81,6 +85,7 @@ const faqLd = {
           <span class="hr-txt"><b>{GOOG.score}</b> {GOOG.label}</span>
         </a>
       )}
+      <a class="hero-trustlink wg130" href={werkgeversHref130}>{wgLabel130} &rarr;</a>
       <div class="hero-badges">
         {c.hero.badges.map((b) => <span class="hb"><span class="hb-ic" aria-hidden="true"></span> {b}</span>)}
       </div>

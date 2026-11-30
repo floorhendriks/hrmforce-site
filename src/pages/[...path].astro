@@ -273,6 +273,12 @@ if (metaDesc.length < 60) metaDesc = `${article.title}. ${_descFallback}`;
 if (article.gedeeldeIntro) metaDesc = kortZin(`${article.title}. ${metaDesc}`, 170);
 // Een eigen omschrijving (src/data/eigen-artikelen.js) gaat voor.
 if (_artikel.description) metaDesc = _artikel.description;
+// Patch 130: zakelijkere title en meta voor 'online assessment' (positie ca. 3, 0 klikken). Alleen NL.
+const SEO_130 = { "/kenniscentrum/wat-is-een-online-assessment/": {
+  title: "Online assessment: wat is het en hoe werkt het? | hrmforce",
+  description: "Wat is een online assessment en wat levert het op bij selectie en ontwikkeling? Zo meet je persoonlijkheid, drijfveren en capaciteiten. Plan een gratis demo." } };
+const _seo130 = SEO_130[Astro.url.pathname.replace(/\/?$/, "/")];
+if (_seo130) metaDesc = _seo130.description;
 
 // Video in de body: markeren als VideoObject, zodat Google er een
 // videoresultaat van kan maken met een voorbeeldafbeelding.
@@ -338,7 +344,7 @@ const cut = body.indexOf("</h2>");
 const bodyTop = cut !== -1 ? body.slice(0, cut + 5) : body;
 const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
 ---
-<Base title={_artikel.seoTitle || titel(article.title)} titelExact={!!_artikel.seoTitle} description={omschrijving(metaDesc)} noindex={isWekelijkseUpdate}>
+<Base title={_seo130 ? _seo130.title : (_artikel.seoTitle || titel(article.title))} titelExact={!!_seo130 || !!_artikel.seoTitle} description={omschrijving(metaDesc)} noindex={isWekelijkseUpdate}>
   {videoLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(videoLd)} />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(_articleLd)}></script>
   <div class="crumb">
