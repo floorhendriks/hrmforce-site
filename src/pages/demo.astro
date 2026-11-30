@@ -138,4 +138,24 @@ import Mensencheck from "../components/Mensencheck.astro";
     .dm-grid { grid-template-columns: 1fr; gap: 30px; }
     .dm-card { order: -1; padding: 26px 22px; }
   }
+  /* Patch 131: compacter formulier op mobiel. Clarity (30 dgn, mobiel): de helft van de
+     bezoekers komt niet verder dan 35% van de pagina en 'Plan mijn demo' stond daaronder.
+     Nu staat de knop op een gewone telefoon direct in beeld. */
+  @media (max-width: 600px) {
+    .dm { padding-top: 0; padding-bottom: 0; }
+    .dm .wrap { padding-top: 14px; padding-bottom: 32px; }
+    .dm-card { padding: 18px 16px; }
+    .dm-card h2 { font-size: 1.25rem; margin-bottom: 12px; }
+    .dm-sub { display: none; }
+    .dm-form label { font-size: 13px; margin: 0 0 4px; }
+    .dm-form input { padding: 10px 12px; margin-bottom: 10px; }
+    /* Naam is optioneel: op mobiel weglaten scheelt een veld (e-mail en organisatie blijven verplicht). */
+    .dm-form label[for="dm-naam"], .dm-form #dm-naam { display: none; }
+    .dm-form :global(.as-veld) { margin: 0 0 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .dm-form :global(.as-veld legend) { margin: 0 0 6px; }
+    .dm-form :global(.as-veld .as-optie) { margin: 0; padding: 8px 9px; font-size: 13px; }
+    .dm-more { margin: 0 0 10px; }
+    .dm-more summary { margin-bottom: 8px; font-size: 13.5px; }
+    .dm-submit { padding: 13px 18px; }
+  }
 </style>
