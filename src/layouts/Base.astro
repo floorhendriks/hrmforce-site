@@ -283,6 +283,15 @@ const orgLd = {
             ev("profile_download", { form: naam });
             return;
           }
+          // Patch 129: voorbeeldrapport via de shop is een zachte zakelijke lead:
+          // eigen event, geen demo_zakelijk en geen Ads-conversie Demo Aangevraagd.
+          var _bron = (f.querySelector && f.querySelector("[name=bron]")) || {};
+          if (f.id === "pmReq" || _bron.value === "shop") {
+            var _prod = (f.querySelector && f.querySelector("[name=product]")) || {};
+            ev("sample_report_request", { form: naam, product: _prod.value || "" });
+            ev("lead_zakelijk", { form: naam, subject: "voorbeeldrapport", soort: "voorbeeldrapport" });
+            return;
+          }
 
           var subj = d.onderwerp || "";
           var assessment = d.onderdeel || "";
