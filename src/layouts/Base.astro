@@ -313,6 +313,19 @@ const orgLd = {
     else ev("lead_zakelijk", { form: naam, subject: subj, soort: soortAanvraag });
           clarityEv(soortAanvraag === "demo" ? "aanvraag_demo" : "aanvraag_assessment", true);
           adsConversion(soortAanvraag, f);
+          // Patch 132: LinkedIn-conversie met conversion_id (Campaign Manager 516265040).
+          try {
+            if (window.lintrk && !window.hrmTest) {
+              var _li = "";
+              var _txt = (subj + " " + assessment + " " + location.pathname).toLowerCase();
+              if (isDemo) _li = f.id === "contactForm" ? "24502570" : "24502578";
+              else if (/drijfver/.test(_txt)) _li = "24502586";
+              else if (/ability/.test(_txt)) _li = "24502554";
+              else if (/big.?fifty|big.?50/.test(_txt)) _li = "24502562";
+              else if (/360/.test(_txt)) _li = "24502546";
+              if (_li) window.lintrk("track", { conversion_id: Number(_li) });
+            }
+          } catch (e4) {}
         });
         document.addEventListener("click", function (e) {
           var a = e.target.closest && e.target.closest("a"); if (!a) return;
