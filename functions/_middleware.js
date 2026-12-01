@@ -27,7 +27,10 @@ export async function onRequest(context) {
 
   const url = new URL(request.url);
 
-  if (url.hostname === "shop.hrmforce.com" && url.pathname === "/") return doorsturen(url, "/shop/");
+  // Patch 133: website.hrmforce.com is een kopie van de site die in Google staat: 301 naar hrmforce.com.
+if (url.hostname === "website.hrmforce.com") return doorsturen(url, "https://hrmforce.com" + url.pathname + url.search);
+
+if (url.hostname === "shop.hrmforce.com" && url.pathname === "/") return doorsturen(url, "/shop/");
 
   const e = exacteRedirect(url.pathname);
   if (e) return e.code === 410 ? new Response("Gone", { status: 410 }) : doorsturen(url, e.naar, e.code);
