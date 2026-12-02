@@ -9,7 +9,7 @@ const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const L = (p) => navHref(p, lang, validPaths);
 // "Privacy Statement - Algemene voorwaarden": twee labels, elk met een eigen link.
-const _juridisch = String(t("footer.rights")).split(" - ");
+const _juridisch = String(t("footer.rights")).split(/\s+[-\u2010-\u2015|\u00b7\/]\s+/);
 const _tourLabel = FOOTER_TOUR[lang] || FOOTER_TOUR.nl;
 const _compareLabel = FOOTER_VERGELIJK[lang] || FOOTER_VERGELIJK.nl;
 const _toepassingenLabel = FOOTER_TOEPASSINGEN[lang] || FOOTER_TOEPASSINGEN.nl;
