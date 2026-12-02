@@ -4,6 +4,7 @@ import { webpHtml, altAanvullen } from "../lib/beeld.js";
 import { titel, omschrijving, kortZin } from "../lib/meta.js";
 import { herstelLinks } from "../data/link-onderhoud.js";
 import { merknaam, merknaamInHtml } from "../lib/merknaam.js";
+import { isPrivacyStatement, privacyAanvullen, PRIVACY_BIJGEWERKT } from "../lib/privacy-aanvulling.js";
 import Base from "../layouts/Base.astro";
 import { createClient } from "@sanity/client";
 import { shopInfo } from "../data/assessment-shop.js";
@@ -179,7 +180,9 @@ const L = T[lang] || T.en;
 // Patch 133: echte wijzigingsdatum. De laatste van publicatiedatum, Sanity
 // _updatedAt en een handmatige datum voor pagina's die in de code zijn aangepast.
 const BIJGEWERKT_133 = { "/gratis-kleurentest/": "2026-12-01", "/kenniscentrum/wat-is-een-online-assessment/": "2026-11-30" };
-const _kand133 = [article.date, _artikel._updatedAt, BIJGEWERKT_133[Astro.url.pathname.replace(/\/?$/, "/")]]
+// Patch 134: het Privacy Statement is in de code aangevuld, in elke taal.
+const _isPrivacy = isPrivacyStatement((article.path || "").replace(/^\/+|\/+$/g, ""));
+const _kand133 = [article.date, _artikel._updatedAt, BIJGEWERKT_133[Astro.url.pathname.replace(/\/?$/, "/")], _isPrivacy ? PRIVACY_BIJGEWERKT : ""]
   .filter(Boolean).map((d) => new Date(d)).filter((d) => !isNaN(d.getTime()));
 const _gew133 = _kand133.length ? new Date(Math.max(..._kand133.map((d) => d.getTime()))) : null;
 const _gewijzigd = _gew133 ? _gew133.toISOString() : "";
@@ -209,6 +212,8 @@ body = webpHtml(body);
 // Verhuisde bronnen bijwerken, dode bronlinks ontkoppelen en verdwenen
 // beelden weglaten; zie src/data/link-onderhoud.js.
 body = herstelLinks(body, lang);
+// Patch 134: websitecookies, Google-link en rechtspersoon; zie src/lib/privacy-aanvulling.js.
+if (_isPrivacy) body = privacyAanvullen(body, lang);
 // Verwijder de lege, doelloze kop "Organisaties die u voorgingen" die uit de oude
 // WordPress-logoslider-plugin in de gemigreerde artikelinhoud is achtergebleven.
 body = body

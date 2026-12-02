@@ -8,6 +8,8 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const L = (p) => navHref(p, lang, validPaths);
+// "Privacy Statement - Algemene voorwaarden": twee labels, elk met een eigen link.
+const _juridisch = String(t("footer.rights")).split(" - ");
 const _tourLabel = FOOTER_TOUR[lang] || FOOTER_TOUR.nl;
 const _compareLabel = FOOTER_VERGELIJK[lang] || FOOTER_VERGELIJK.nl;
 const _toepassingenLabel = FOOTER_TOEPASSINGEN[lang] || FOOTER_TOEPASSINGEN.nl;
@@ -61,13 +63,17 @@ const _toepassingenLabel = FOOTER_TOEPASSINGEN[lang] || FOOTER_TOEPASSINGEN.nl;
       <span>Copyright hrmforce &copy; 2009&ndash;{year}</span>
       <span>
         <button type="button" class="cookie-prefs-btn" onclick="window.openCookiePrefs && window.openCookiePrefs()">{t("footer.cookieprefs")}</button>
-        &nbsp;&middot;&nbsp;{t("footer.rights")}
+        &nbsp;&middot;&nbsp;{_juridisch.length === 2
+          ? <><a class="fjur" href={L("/support/privacy-statement/")}>{_juridisch[0]}</a> - <a class="fjur" href={L("/support/algemene-voorwaarden/")}>{_juridisch[1]}</a></>
+          : t("footer.rights")}
       </span>
     </div>
   </div>
 </footer>
 
 <style>
+  .fjur { color: inherit; text-decoration: none; }
+  .fjur:hover { text-decoration: underline; }
   .cookie-prefs-btn {
     background: none;
     border: none;
