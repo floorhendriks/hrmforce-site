@@ -390,6 +390,7 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
   <article class="kc-article">
     <div class="wrap">
       {testBlok && <div class="kc-body kc-test-top" set:html={testBlok}></div>}
+{testBlok && lang === "nl" && <div class="kc-b2b-137"><span>Wil je weten hoe jouw team werkt, verder dan vier kleuren? Bekijk een gevalideerd assessment.</span> <a href="/demo/?utm_source=hrmforce&utm_medium=kleurentest&utm_campaign=b2b-strook" class="btn btn-primary" data-b2b="kleurentest-onder-test">Plan een gratis demo &rarr;</a></div>}
 {toc.length > 1 && (
         <nav class="kc-toc" aria-label={K.toc}>
           <p class="kc-toc-h">{K.toc}</p>
@@ -482,6 +483,7 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
   .kc-article { padding: 40px 0 48px; }
 .kc-test-top { margin: 0 0 28px; }
 .kc-test-top :global(iframe) { display: block; width: 100%; border: 0; }
+.kc-b2b-137 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: -12px 0 28px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; font-weight: 600; color: var(--navy); }
   .kc-article .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
   .kc-article h1 { font-size: 2rem; line-height: 1.2; color: var(--navy, #0E468C); margin-bottom: 8px; }
   .kc-body :global(h2) { scroll-margin-top: 90px; }
