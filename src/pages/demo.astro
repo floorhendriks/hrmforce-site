@@ -38,6 +38,7 @@ import Mensencheck from "../components/Mensencheck.astro";
       <div class="dm-card">
         <h2>Vraag je demo aan</h2>
         <p class="dm-sub">Drie velden en één keuze, dat is alles. We reageren binnen 24 uur op werkdagen.</p>
+        <a href="https://calendar.app.google/2ynMfLpnWzRgvFjB8" target="_blank" rel="noopener" class="dm-direct" data-b2b="demo-agenda">Liever direct een moment kiezen? <b>Plan zelf in de agenda &rarr;</b></a>
         <form class="dm-form" id="demoForm" action="/api/aanvraag" method="POST">
           <input type="hidden" name="onderwerp" value="Demo-aanvraag via /demo/" />
           <label for="dm-naam">Naam <span style="font-weight:400;color:#6B7280">(optioneel)</span></label>
@@ -124,6 +125,8 @@ import Mensencheck from "../components/Mensencheck.astro";
   .dmp-txt b { color: #fff; font-size: 15px; }
   .dmp-txt em { color: #a9c0e0; font-style: normal; font-size: 13px; }
   .dm-card { background: #fff; border-radius: var(--radius); padding: 32px 30px; box-shadow:none; }
+  .dm-direct { display: block; margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--navy); text-decoration: none; font-size: 14.5px; }
+  .dm-direct b { color: var(--blue, #037ACB); }
   .dm-card h2 { color: var(--navy); font-size: 1.5rem; margin: 0; }
   .dm-sub { color: var(--muted); font-size: 14.5px; margin: 8px 0 22px; }
   .dm-form label { display: block; font-weight: 700; font-size: 13.5px; color: var(--navy); margin: 0 0 6px; }

@@ -1107,6 +1107,14 @@
 
     var lang = (document.documentElement.getAttribute("lang") || "nl").toLowerCase().split("-")[0];
     var m = MSG[lang] || MSG.en || MSG.nl;
+    // Patch 138: gerichte zakelijke vraag per paginatype (NL); geen teaser op /demo/.
+    if (lang === "nl") {
+      var pad138 = location.pathname;
+      if (/^\/demo(\/|$)/.test(pad138)) return;
+      if (/^\/werkgevers(\/|$)/.test(pad138)) m = { t: m.t, q: "Selectie of ontwikkeling? Vertel kort wat je zoekt, dan stel ik een passende assessment voor.", c: m.c };
+      else if (/^\/assessments\//.test(pad138)) m = { t: m.t, q: "Wil je deze assessment in je organisatie inzetten? Ik vertel je wat het kost en hoe je start.", c: m.c };
+      else if (/^\/tarieven(\/|$)/.test(pad138)) m = { t: m.t, q: "Twijfel je tussen losse testen en een licentie? Ik reken het met je door.", c: m.c };
+    }
 
     if (!document.getElementById("hf-teaser-css")) {
       var st = document.createElement("style"); st.id = "hf-teaser-css";
