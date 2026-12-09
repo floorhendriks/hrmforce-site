@@ -6,6 +6,7 @@ import Sterren from "../../components/Sterren.astro";
 import Img from "../../components/Img.astro";
 import Base from "../../layouts/Base.astro";
 import Kruislink142 from "../../components/Kruislink142.astro";
+import Cluster146 from "../../components/Cluster146.astro";
 import { assessments } from "../../data/assessments.js";
 import { shopInfo, prijs } from "../../data/assessment-shop.js";
 import { CONTACT_EMAIL } from "../../data/site-config.js";
@@ -365,6 +366,7 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
     </div>
   </section>
 
+  <Cluster146 pad={`/assessments/${a.slug}/`} lang={lang} />
   <Kruislink142 pad={`/assessments/${a.slug}/`} lang={lang} />
   {related.length > 0 && (
     <section style="background:var(--bg)">

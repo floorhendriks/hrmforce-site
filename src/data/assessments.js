@@ -167,7 +167,7 @@ export const assessments = [
     image: "/media/wp-content/uploads/2021/01/ontwikkelmatrix-hrmforce-v2.webp",
     dimImage: "/media/stock/pexels-3184291.webp",
     slug: "ontwikkelassessment", title: "Ontwikkelassessment",
-    metaTitle: "Ontwikkelassessment voor de groeirichting | hrmforce", metaDescription: "Brengt sterktes, ontwikkelpunten en groeirichting van een medewerker in kaart. Vragenlijsten en een gesprek, afgerond met een rapport en advies.",
+    metaTitle: "Online ontwikkelassessment: vragenlijsten en rapport | hrmforce", metaDescription: "Brengt sterktes, ontwikkelpunten en groeirichting van een medewerker in kaart. Vragenlijsten en een gesprek, afgerond met een rapport en advies.",
     phase: "Ontwikkeling", goal: "Sterktes, ontwikkelpunten en groeirichting bepalen.",
     benefit: "Breng sterktes, ontwikkelpunten en groeirichting in kaart, zodat je gericht investeert in ontwikkeling die bij de persoon past.",
     time: "Meerdere instrumenten achter elkaar", form: "Meerdere vragenlijsten", feedback: "Integraal ontwikkelrapport met concrete adviezen.", extra: "Vaak met terugkoppelingsgesprek.",

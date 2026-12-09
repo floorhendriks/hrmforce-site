@@ -1,0 +1,64 @@
+---
+// Patch 146 (verbeterpunt Dion): elke hoofdpagina van een cluster linkt onderaan
+// naar de artikelen in dat cluster, plus naar /tarieven/ en /demo/.
+// Rendert alleen op een hubpagina uit src/lib/kc-cluster.js.
+import { createClient } from "@sanity/client";
+import { clusterVan, HUBS } from "../lib/kc-cluster.js";
+import { kenniscentrumContent } from "../data/kenniscentrum-content.js";
+import { DUBBELE_ARTIKELEN } from "../data/kenniscentrum-duplicaten.js";
+import { seo146Content } from "../data/seo146-content.js";
+import { BRONTALEN } from "../i18n/ui.js";
+import { localizeExisting, demoPath } from "../i18n/utils.js";
+import validPaths from "../data/valid-paths.js";
+import { merknaam } from "../lib/merknaam.js";
+const { pad, lang = "nl" } = Astro.props;
+const cl = Object.keys(HUBS).find((k) => HUBS[k] === pad) || "";
+let items = [];
+if (cl) {
+  // Artikelen per taal: NL, de brontalen hun eigen set, de andere talen de Engelse.
+  const bron = lang === "nl" ? "nl" : BRONTALEN.includes(lang) ? lang : "en";
+  const g = (globalThis.__c146 ||= new Map());
+  if (!g.has(bron)) {
+    const client = createClient({ projectId: "hqo56w28", dataset: "production", apiVersion: "2024-01-01", useCdn: false });
+    const prefix = bron === "nl" ? "/kenniscentrum/" : `/${bron}/kenniscentrum/`;
+    g.set(bron, client.fetch(`*[_type == "article" && defined(path) && defined(body) && string::startsWith(path, $p) && !(path match "*wekelijkse-update*")] | order(date desc){title, path, date}`, { p: prefix }));
+  }
+  const weg = new Set(Object.keys(DUBBELE_ARTIKELEN).map((p) => p.replace(/\/?$/, "/")));
+  const lijst = (await g.get(bron)) || [];
+  const gezien = new Set();
+  for (const a of lijst) {
+    const p = String(a.path || "").replace(/\/?$/, "/");
+    if (weg.has(p) || gezien.has(p) || !a.title) continue;
+    if (clusterVan({ title: a.title, path: a.path }) !== cl) continue;
+    gezien.add(p);
+    items.push({ href: bron === "en" && lang !== "en" ? p : localizeExisting(p, lang, validPaths), title: merknaam(a.title) });
+    if (items.length >= 6) break;
+  }
+}
+const t = (seo146Content[lang] || seo146Content.en).cluster;
+const naam = ((kenniscentrumContent[lang] || kenniscentrumContent.en || {}).clusters || {})[cl] || "";
+const tarievenHref = localizeExisting("/tarieven/", lang, validPaths);
+const toon = cl && items.length > 0;
+---
+{toon && (
+  <section class="cl146" data-b2b="cluster-blok">
+    <div class="wrap">
+      <div class="eyebrow">{naam}</div>
+      <h2>{t.kop}</h2>
+      <ul>
+        {items.map((i) => <li><a href={i.href}>{i.title}</a></li>)}
+      </ul>
+      <p class="cl146-cta">
+        {pad !== "/tarieven/" && <a class="btn btn-light" href={tarievenHref}>{t.tarieven} &rarr;</a>}
+        <a class="btn btn-primary" href={demoPath(lang)}>{t.demo} &rarr;</a>
+      </p>
+    </div>
+  </section>
+)}
+<style>
+  .cl146 { padding: 44px 0; border-top: 1px solid #e3e9f2; }
+  .cl146 h2 { margin: 6px 0 16px; }
+  .cl146 ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 24px; }
+  .cl146 li a { display: block; padding: 10px 0; border-bottom: 1px solid #e3e9f2; font-weight: 600; color: #1b3a6b; }
+  .cl146-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+</style>

@@ -1,5 +1,6 @@
 ---
 import { LAND_UI } from "../data/landings.js";
+import Kruislink142 from "./Kruislink142.astro";
 import { assessments } from "../data/assessments.js";
 import { assessmentsI18n } from "../data/assessments-i18n.js";
 import { localizePath, demoPath, navHref } from "../i18n/utils.js";
@@ -98,6 +99,7 @@ const MC_BEZIG = TOEP_MC_BEZIG;
   </div></section>
 )}
 
+<Kruislink142 pad={`/toepassingen/${l.slug}/`} lang={lang} />
 <section class="formsec" id="request"><div class="wrap">
   <div class="center"><div class="eyebrow">{ui.formEy}</div>
     <h2 class="section-title">{ui.formT}</h2>

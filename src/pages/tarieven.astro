@@ -1,11 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import Tarieven from "../components/Tarieven.astro";
+import Cluster146 from "../components/Cluster146.astro";
 import { tarievenContent } from "../data/tarieven-content.js";
 const t = tarievenContent.nl;
 ---
 <Base title={t.meta.title} description={t.meta.description} active="">
   <Tarieven t={t} lang="nl" />
+  <Cluster146 pad="/tarieven/" lang="nl" />
   <section class="roi-band"><div class="wrap">
     <div class="roi-band-inner">
       <div>

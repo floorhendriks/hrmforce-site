@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Tarieven from "../../components/Tarieven.astro";
+import Cluster146 from "../../components/Cluster146.astro";
 import { tarievenContent } from "../../data/tarieven-content.js";
 import { perTaal } from "../../i18n/paden.js";
 export function getStaticPaths() { return perTaal(); }
@@ -9,4 +10,5 @@ const t = tarievenContent[lang];
 ---
 <Base title={t.meta.title} description={t.meta.description} active="">
   <Tarieven t={t} lang={lang} />
+  <Cluster146 pad="/tarieven/" lang={lang} />
 </Base>

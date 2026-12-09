@@ -9,6 +9,9 @@ const DOEL = {
   "/assessments/leiderschapstest/": "/advies/executive-assessment/",
   "/advies/executive-assessment/": "/assessments/leiderschapstest/",
   "/assessments/big-five/": "/persoonlijkheidstest/",
+  // Patch 146: online test en adviestraject verwijzen naar elkaar; de toepassingspagina naar de hub.
+  "/assessments/ontwikkelassessment/": "/advies/ontwikkel-assessment/",
+  "/toepassingen/werving-en-selectie/": "/advies/selectie-assessment/",
 };
 // /persoonlijkheidstest/ bestaat alleen in het Nederlands.
 const ALLEEN_NL = new Set(["/assessments/big-five/"]);

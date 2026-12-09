@@ -800,7 +800,13 @@ export const EXACT = {"/assessments/cognitieve-test/":["/assessments/ability-sca
 "/de/motivation-de/":["/de/assessments/drijfverentest/",301],
 "/ro/personalitate/":["/ro/test-de-personalitate/",301],
 "/ro/politica/":["/ro/kenniscentrum/",301],
-"/producto/360-graden-feedback/":["/es/assessments/360-graden-feedback/",301]};
+"/producto/360-graden-feedback/":["/es/assessments/360-graden-feedback/",301],
+"/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
+"/en/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/en/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
+"/de/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/de/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
+"/fr/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/fr/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
+"/es/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/es/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
+"/ro/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/ro/kenniscentrum/big-five-persoonlijkheidsmodel/",301]};
 export const WILD = [["/pl/skills-framework/","/en/skills-framework/:splat",301],
 ["/da/skills-framework/","/en/skills-framework/:splat",301],
 ["/sv/skills-framework/","/en/skills-framework/:splat",301],

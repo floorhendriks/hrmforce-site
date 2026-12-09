@@ -19,7 +19,7 @@ const feat = (slug, title, goal) => ({ slug, image: IMG[slug], title, goal });
 
 export const homepageContent = {
   nl: {
-    meta: { title: "Talentmanagement software | Assessment bureau | hrmforce", description: "De talentmanagement software van hrmforce helpt HR-managers wereldwijd meer rendement halen uit medewerkers. Wetenschappelijk gevalideerde online assessments." },
+    meta: { title: "Online assessments en talentmanagement software | hrmforce", description: "De talentmanagement software van hrmforce helpt HR-managers wereldwijd meer rendement halen uit medewerkers. Wetenschappelijk gevalideerde online assessments." },
     sticky: { text: "ontdek vrijblijvend welke aanpak past bij jouw HR-vraag.", ghost: "Bekijk assessments", primary: "Plan een gratis demo" },
     hero: { eyebrow: "Talentmanagement software", h1pre: "Neem betere beslissingen over ", h1em: "mensen", h1post: "", sub: "Onderbouwd, snel en objectief. Wetenschappelijk gevalideerde assessments voor selectie, ontwikkeling en teams.", ctaPrimary: "Plan een gratis demo", ctaGhost: "Bekijk alle assessments", micro: "Binnen 24 uur reactie", chooseLabel: "Waar ben je naar op zoek?", chooseSelect: "Ik wil selecteren", chooseDevelop: "Ik wil ontwikkelen", badges: ["Gevalideerd", "NIP-psychologen", "AVG-proof (EU)"], trustlink: "Zo borgen we validiteit en AVG" },
     glass: { head: "Competentieprofiel", live: "live data", stats: [{ b: "242.000", label: "tests afgelopen jaar" }, { b: "1.200+", label: "organisaties" }, { b: "4,9", label: "beoordeling" }], bars: [{ label: "Persoonlijkheid", w: "86%" }, { label: "Drijfveren", w: "72%" }, { label: "Cognitief", w: "64%" }, { label: "Potentieel", w: "91%" }], foot: "↑ Ontwikkeltrend · match met functie <b>88%</b>" },

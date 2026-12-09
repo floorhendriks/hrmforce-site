@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import OnlineAssessments from "../../components/OnlineAssessments.astro";
+import Cluster146 from "../../components/Cluster146.astro";
 import { oaContent } from "../../data/online-assessments-content.js";
 import { perTaal } from "../../i18n/paden.js";
 export function getStaticPaths() { return perTaal(); }
@@ -9,4 +10,5 @@ const c = oaContent[lang];
 ---
 <Base title={c.meta.title} description={c.meta.description} active="assessments">
   <OnlineAssessments c={c} lang={lang} />
+  <Cluster146 pad="/online-assessments/" lang={lang} />
 </Base>

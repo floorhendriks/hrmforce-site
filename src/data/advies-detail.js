@@ -161,8 +161,8 @@ const ADVIES_NL = [
   {
     slug: "ontwikkel-assessment",
     image: "/media/stock/pexels-2422293.webp",
-    title: "Ontwikkel-assessment / potentieelbeoordeling",
-    metaTitle: "Ontwikkel-assessment | Potentieel en ontwikkelrichting | hrmforce",
+    title: "Ontwikkel-assessment met assessor (potentieelbeoordeling)",
+    metaTitle: "Ontwikkel-assessment met assessor en potentieel | hrmforce",
     metaDescription: "Een ontwikkel-assessment brengt potentieel en ontwikkelrichting in kaart, als basis voor gerichte groei en loopbaanstappen.",
     intro: [
       "Waar komt iemand het best tot zijn recht en welke groei is haalbaar? Bij ontwikkeling, doorstroom en opvolging wil je die vraag onderbouwd beantwoorden, niet op gevoel.",
@@ -187,7 +187,7 @@ const ADVIES_NL = [
     slug: "executive-assessment",
     image: "/media/stock/pexels-3862130.webp",
     title: "Executive assessment",
-    metaTitle: "Executive assessment | Voor management- en directiefuncties | hrmforce",
+    metaTitle: "Executive assessment voor leidinggevenden en directie | hrmforce",
     metaDescription: "Een diepgaand executive assessment op maat voor management- en directiefuncties, met vertrouwelijke persoonlijke terugkoppeling.",
     intro: [
       "Bij benoemingen op management- en directieniveau reikt het gevolg van een misser ver en is de foutmarge klein. Een executive assessment geeft diepgaand, onafhankelijk inzicht in leiderschap, drijfveren en strategisch vermogen.",
@@ -197,6 +197,10 @@ const ADVIES_NL = [
       "Het traject is bedoeld voor hoger management, bestuurs- en directiefuncties. Desgewenst starten we met een face-to-face intake voor een maatwerkprogramma, begeleid door een senior consultant.",
       "Mogelijke onderdelen zijn een interview, tests voor intelligentie en persoonlijkheid, assessment-simulaties en 360 graden feedback. Je ontvangt een terugkoppeling aan de kandidaat en een schriftelijke rapportage met concrete ontwikkeltips, plus een terugkoppeling bij de opdrachtgever, desgewenst in een driegesprek.",
       "Doorlooptijd en diepgang stemmen we af op de zwaarte van de functie. Alles gebeurt strikt vertrouwelijk: de kandidaat ontvangt altijd eerst zelf de terugkoppeling, en pas daarna delen we, in overleg, de bevindingen met de opdrachtgever. Zo combineer je een zorgvuldige, respectvolle kandidaatbeleving met een onderbouwde basis voor een zware benoeming.",
+      "Wat meet het executive assessment? Persoonlijkheid en leiderschapsstijl, strategisch en analytisch denkvermogen, drijfveren en motivatie, en de competenties uit het functieprofiel, zoals visie, besluitvaardigheid, samenwerking en verandervermogen. Zo zie je hoe een kandidaat leiding geeft en waar de risico's en ontwikkelkansen liggen.",
+      "Zo verloopt het. Je start met een intake over de functie en het profiel. De kandidaat vult online de tests en vragenlijsten in, gevolgd door een assessmentdag met interview en simulaties. Daarna volgen de terugkoppeling aan de kandidaat, het schriftelijke rapport en een adviesgesprek met jou als opdrachtgever.",
+      "Wat kost het? Een executive assessment is maatwerk: de prijs hangt af van de onderdelen, zoals online tests, interview, simulaties en 360 graden feedback, en van het aantal kandidaten. Na de intake ontvang je een offerte op maat. Wil je alleen online tests afnemen, dan vind je de prijzen per assessment op de tarievenpagina.",
+      "Voorbeeldrapport. Wil je vooraf zien hoe een rapportage eruitziet? Vraag een voorbeeldrapport aan of plan een demo, dan lopen we er samen doorheen.",
       "Naast de online tests kan het assessment praktijksimulaties en rollenspellen bevatten, desgewenst met een getrainde acteur. In zo\u2019n simulatie roepen we het gedrag op dat er in de functie echt toe doet, want getoond gedrag is een betrouwbare voorspeller van toekomstig gedrag. Een assessor observeert en toetst de kerncompetenties in realistische situaties, aangevuld met een competentiegericht interview. Op de assessmentdag volgt een mondelinge nabespreking en binnen twee werkdagen ontvang je een heldere schriftelijke rapportage; conform de NIP-richtlijnen delen we die pas na akkoord van de kandidaat.",
     ],
     bullets: [
@@ -205,6 +209,7 @@ const ADVIES_NL = [
       "Maatwerk en vertrouwelijk, met begeleiding door een senior consultant",
       "Concrete ontwikkeltips en terugkoppeling bij de opdrachtgever",
       "Rollenspellen en assessment-simulaties met een getrainde acteur",
+      "Voor leidinggevenden, hoger management en directie",
     ],
     cta: "Bespreek een executive assessment",
   },

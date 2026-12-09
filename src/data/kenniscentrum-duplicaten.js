@@ -296,6 +296,13 @@ for (const [weg, blijft] of Object.entries(LAATSTE_DUBBELEN)) {
   DUBBELE_ARTIKELEN[weg] = blijft;
 }
 
+// Patch 146 (verbeterpunt Dion, akkoord Floor 9 dec): twee Big Five-artikelen
+// concurreerden. Het uitgebreide artikel blijft, het korte verdwijnt in alle talen
+// en verwijst met een 301 door (src/data/redirects.txt).
+for (const taal of ["", "/en", "/de", "/fr", "/es", "/ro"]) {
+  DUBBELE_ARTIKELEN[taal + "/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/"] = taal + "/kenniscentrum/big-five-persoonlijkheidsmodel/";
+}
+
 // De paden zoals de catch-all route ze kent: zonder schuine streep ervoor en erachter.
 export const DUBBELE_PADEN = new Set(
   Object.keys(DUBBELE_ARTIKELEN).map((p) => p.replace(/^\/+|\/+$/g, ""))

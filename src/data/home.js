@@ -4,7 +4,7 @@ import { vulAan } from "./vertaal-inhoud.js";
 
 export const home = {
   nl: {
-    metaTitle: "Talentmanagement software | Assessment bureau | hrmforce",
+    metaTitle: "Online assessments en talentmanagement software | hrmforce",
     metaDescription: "De talentmanagement software van hrmforce helpt HR managers meer rendement halen uit medewerkers.",
     hero: {
       pre: "Laat personeel beter renderen met ", em: "talentmanagement", post: " software",
@@ -63,7 +63,7 @@ export const home = {
   },
 
   en: {
-    metaTitle: "Talent management software | Assessment agency | hrmforce",
+    metaTitle: "Talent management software | Assessments | hrmforce",
     metaDescription: "hrmforce talent management software helps HR managers get more out of their people.",
     hero: {
       pre: "Make your people perform better with ", em: "talent management", post: " software",

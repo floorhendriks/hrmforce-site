@@ -6,6 +6,7 @@ import ReviewSlider from "./ReviewSlider.astro";
 import SocialProof from "./SocialProof.astro";
 import PlanBlock from "./PlanBlock.astro";
 import Kruislink142 from "./Kruislink142.astro";
+import Cluster146 from "./Cluster146.astro";
 import { adviesPlanFor, adviesRollenVoor } from "../data/advies-plan.js";
 import { adviesUiVoor, planblokUiVoor } from "../data/detailpagina-ui.js";
 import { localizePath, demoPath } from "../i18n/utils.js";
@@ -68,6 +69,7 @@ const roles = a.roles || adviesRollenVoor(lang);
 
   <ReviewSlider headingKey="clients" />
 
+  <Cluster146 pad={`/advies/${a.slug}/`} lang={lang} />
   <Kruislink142 pad={`/advies/${a.slug}/`} lang={lang} />
   <section class="cta">
     <div class="wrap">

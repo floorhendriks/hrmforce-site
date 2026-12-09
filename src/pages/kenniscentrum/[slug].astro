@@ -2,6 +2,7 @@
 import { BASE_DATUM_LOCALE } from "../../data/component-teksten.js";
 import Base from "../../layouts/Base.astro";
 import VoorkeursbronKnop from "../../components/VoorkeursbronKnop.astro";
+import { seo146Content, LEES146_DOEL } from "../../data/seo146-content.js";
 import { posts as localPosts } from "../../data/blog.js";
 import { getLangFromUrl, localizePath, navHref } from "../../i18n/utils.js";
 import { assessments } from "../../data/assessments.js";
@@ -52,6 +53,9 @@ const relArticles = (allPosts||[])
   .map((q)=>{ const w=new Set([..._kw(q.title),..._kw(q.category),..._kw(q.excerpt)]); let sc=0; w.forEach((x)=>{ if(_hay.includes(x)) sc++; }); return {q,sc}; })
   .sort((x,y)=>y.sc-x.sc).slice(0,3).filter((x)=>x.sc>0).map((x)=>x.q);
 const RL = {nl:{a:"Gerelateerde assessments",art:"Verder lezen",view:"Bekijk assessment",read:"Lees artikel"},en:{a:"Related assessments",art:"Read more",view:"View assessment",read:"Read article"},de:{a:"Verwandte Assessments",art:"Weiterlesen",view:"Assessment ansehen",read:"Artikel lesen"},fr:{a:"Assessments liés",art:"Lire plus",view:"Voir l'assessment",read:"Lire l'article"},es:{a:"Evaluaciones relacionadas",art:"Leer más",view:"Ver evaluación",read:"Leer artículo"},ro:{a:"Evaluări conexe",art:"Citește mai mult",view:"Vezi evaluarea",read:"Citește articolul"}}[lang] || {a:"Gerelateerde assessments",art:"Verder lezen",view:"Bekijk assessment",read:"Lees artikel"};
+const _p146 = `/kenniscentrum/${Astro.params.slug}/`;
+const _t146 = ((seo146Content[lang] || seo146Content.nl).lees || {})[_p146];
+const lees146 = _t146 && LEES146_DOEL[_p146] ? { ..._t146, href: LEES146_DOEL[_p146] } : null;
 const KC_ALLE = KCSLUG_KC_ALLE;
 const KC = KC_ALLE[lang] ?? KC_ALLE.nl;
 const LOC = BASE_DATUM_LOCALE[lang] || BASE_DATUM_LOCALE.nl;
@@ -93,6 +97,7 @@ const _articleLd = {
   <section><div class="wrap" style="max-width:760px">
     <p class="lead" style="margin-bottom:24px">{p.excerpt}</p>
     {(p.body || []).map((para) => <p style="margin-bottom:16px;font-size:17px;color:var(--text)">{para}</p>)}
+    {lees146 && <div class="kc-lees146" data-b2b="kc-lees" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0;padding:18px 22px;border:1px solid #e3e9f2;border-radius:10px;background:#fff8e6"><span style="color:#1b3a6b">{lees146.tekst}</span><a href={lees146.href} style="font-weight:700">{lees146.knop} &rarr;</a></div>}
     <VoorkeursbronKnop lang={lang} />
     <aside class="kc-author">
       <img src="/media/team/floor-hendriks.webp" alt="Floor Hendriks, hrmforce" width="76" height="76" loading="lazy" />

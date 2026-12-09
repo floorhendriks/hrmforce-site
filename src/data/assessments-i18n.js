@@ -138,7 +138,7 @@ export const assessmentsI18n = {
     },
     "ontwikkelassessment": {
       title: "Development assessment",
-      metaTitle: "Development assessment | Growth and development | hrmforce", metaDescription: "A systematic method to map out development potential and growth direction.",
+      metaTitle: "Online development assessment: questionnaires and report | hrmforce", metaDescription: "A systematic method to map out development potential and growth direction.",
       phase: "Development", goal: "Determining strengths, development points and growth direction.",
       time: "Combination of instruments", form: "Multiple questionnaires", feedback: "Integral development report with concrete advice.", extra: "Often with a feedback conversation.",
       traits: ["Personality", "Abilities", "Drives"],
@@ -666,7 +666,7 @@ export const assessmentsI18n = {
     },
     "ontwikkelassessment": {
       title: "Entwicklungsassessment",
-      metaTitle: "Entwicklungsassessment | Wachstum und Entwicklung | hrmforce", metaDescription: "Eine systematische Methode, um Entwicklungspotenzial und Wachstumsrichtung zu erfassen.",
+      metaTitle: "Online-Entwicklungsassessment: Fragebögen und Bericht | hrmforce", metaDescription: "Eine systematische Methode, um Entwicklungspotenzial und Wachstumsrichtung zu erfassen.",
       phase: "Entwicklung", goal: "Stärken, Entwicklungspunkte und Wachstumsrichtung bestimmen.",
       time: "Kombination von Instrumenten", form: "Mehrere Fragebögen", feedback: "Integraler Entwicklungsbericht mit konkreten Empfehlungen.", extra: "Oft mit Rückkopplungsgespräch.",
       traits: ["Persönlichkeit", "Fähigkeiten", "Antriebe"],
@@ -1194,7 +1194,7 @@ export const assessmentsI18n = {
     },
     "ontwikkelassessment": {
       title: "Assessment de développement",
-      metaTitle: "Assessment de développement | Croissance et développement", metaDescription: "Une méthode systématique pour cartographier le potentiel de développement et la direction de croissance.",
+      metaTitle: "Assessment de développement en ligne : questionnaires et rapport", metaDescription: "Une méthode systématique pour cartographier le potentiel de développement et la direction de croissance.",
       phase: "Développement", goal: "Déterminer les points forts, les points de développement et la direction de croissance.",
       time: "Combinaison d'instruments", form: "Plusieurs questionnaires", feedback: "Rapport de développement intégral avec des conseils concrets.", extra: "Souvent avec un entretien de restitution.",
       traits: ["Personnalité", "Capacités", "Motivations"],
@@ -1722,7 +1722,7 @@ export const assessmentsI18n = {
     },
     "ontwikkelassessment": {
       title: "Assessment de desarrollo",
-      metaTitle: "Assessment de desarrollo | Crecimiento y desarrollo", metaDescription: "Un método sistemático para mapear el potencial de desarrollo y la dirección de crecimiento.",
+      metaTitle: "Assessment de desarrollo online: cuestionarios e informe", metaDescription: "Un método sistemático para mapear el potencial de desarrollo y la dirección de crecimiento.",
       phase: "Desarrollo", goal: "Determinar las fortalezas, los puntos de desarrollo y la dirección de crecimiento.",
       time: "Combinación de instrumentos", form: "Varios cuestionarios", feedback: "Informe de desarrollo integral con consejos concretos.", extra: "A menudo con una entrevista de devolución.",
       traits: ["Personalidad", "Capacidades", "Motivaciones"],
@@ -2250,7 +2250,7 @@ export const assessmentsI18n = {
     },
     "ontwikkelassessment": {
       title: "Assessment de dezvoltare",
-      metaTitle: "Assessment de dezvoltare | Creștere și dezvoltare | hrmforce", metaDescription: "O metodă sistematică pentru a cartografia potențialul de dezvoltare și direcția de creștere.",
+      metaTitle: "Assessment de dezvoltare online: chestionare și raport | hrmforce", metaDescription: "O metodă sistematică pentru a cartografia potențialul de dezvoltare și direcția de creștere.",
       phase: "Dezvoltare", goal: "Determinarea punctelor forte, a punctelor de dezvoltare și a direcției de creștere.",
       time: "Combinație de instrumente", form: "Mai multe chestionare", feedback: "Raport de dezvoltare integral cu recomandări concrete.", extra: "Deseori cu o discuție de feedback.",
       traits: ["Personalitate", "Capacități", "Motivații"],

@@ -270,6 +270,21 @@ for (const [taal, v] of Object.entries(P140)) {
   t.faqs = [...t.faqs, ...v.faqs];
 }
 
+// Patch 146 (verbeterpunt Dion, akkoord Floor 9 dec): /tarieven/ is de pagina voor
+// "wat kost een assessment"; dat staat nu in title en H1.
+const T146 = {
+  nl: ["Wat kost een assessment? Prijzen en tarieven | hrmforce", "Wat kost een assessment? Tarieven voor losse afname en licentie"],
+  en: ["What does an assessment cost? Pricing | hrmforce", "What does an assessment cost? Pricing for single use and licences"],
+  de: ["Was kostet ein Assessment? Preise | hrmforce", "Was kostet ein Assessment? Preise für Einzelabnahme und Lizenz"],
+  fr: ["Combien coûte un assessment ? Tarifs | hrmforce", "Combien coûte un assessment ? Tarifs à l'unité et en licence"],
+  es: ["¿Cuánto cuesta un assessment? Precios | hrmforce", "¿Cuánto cuesta un assessment? Precios por uso y por licencia"],
+  ro: ["Cât costă un assessment? Prețuri | hrmforce", "Cât costă un assessment? Prețuri per evaluare și licență"],
+};
+for (const [taal, [mt, h1]] of Object.entries(T146)) {
+  const x = tarievenContent[taal]; if (!x) continue;
+  x.meta = { ...x.meta, title: mt }; x.hero = { ...x.hero, title: h1 };
+}
+
 for (const taal of ["en", "de", "fr", "es", "ro"]) {
   tarievenContent[taal] = vulRest(tarievenContent[taal], tarievenContent.nl, taal);
 }

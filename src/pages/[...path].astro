@@ -25,6 +25,7 @@ import { OPLOSSING_SLUGS } from "../data/oplossingen.js";
 import { SANITY_PAGINAS } from "../data/sanity-paginas.js";
 import { VERTAALNOOT } from "../data/sanity-noot.js";
 import { BRONTALEN } from "../i18n/ui.js";
+import { seo146Content, LEES146_DOEL } from "../data/seo146-content.js";
 import { BASE_RUBRIEK, SANITY_INTEG, SANITY_KC, SANITY_RECI18N, SANITY_T, SANITY__descFallback, SANITY__sliderH } from "../data/component-teksten.js";
 
 // Gemigreerde kenniscentrum-artikelen uit WordPress. Elk artikel-document in
@@ -305,6 +306,10 @@ const _cl142 = isKennisbank ? clusterVan({ title: article.title, path: article.p
 const hub142 = _cl142 && HUBS[_cl142] && _kt142.hubs && _kt142.hubs[_cl142]
   ? { href: localizeExisting(HUBS[_cl142], lang, validPaths), label: _kt142.hubs[_cl142], cl: (_kt142.clusters || {})[_cl142] || "" }
   : null;
+// Patch 146: gerichte link naar de pagina die op de zoekvraag mikt (verbeterpunt Dion).
+const _pad146 = String(article.path || "").replace(/^\/[a-z]{2}\//, "/").replace(/\/?$/, "/");
+const _t146 = ((seo146Content[lang] || seo146Content.en || {}).lees || {})[_pad146];
+const lees146 = _t146 && LEES146_DOEL[_pad146] ? { ..._t146, href: localizeExisting(LEES146_DOEL[_pad146], lang, validPaths) } : null;
 if (_seo130) metaDesc = _seo130.description;
 
 // Video in de body: markeren als VideoObject, zodat Google er een
@@ -442,6 +447,12 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
 
       {bodyBottom && <div class="kc-body" set:html={bodyBottom}></div>}
 
+      {lees146 && (
+        <div class="kc-lees146" data-b2b="kc-lees" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0;padding:18px 22px;border:1px solid #e3e9f2;border-radius:10px;background:#fff8e6">
+          <span style="color:#1b3a6b">{lees146.tekst}</span>
+          <a href={lees146.href} style="font-weight:700">{lees146.knop} &rarr;</a>
+        </div>
+      )}
       {hub142 && (
         <div class="kc-hub142" data-b2b="kc-hub" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0;padding:18px 22px;border:1px solid #e3e9f2;border-left:4px solid #037ACB;border-radius:10px;background:#f4f7fb">
           <span style="font-weight:700;color:#1b3a6b">{hub142.cl}</span>
