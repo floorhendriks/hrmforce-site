@@ -30,6 +30,7 @@ const NL = {
         { h: "Certificatietraining", icon: "cap", p: "Word gecertificeerd gebruiker: vragenlijsten kiezen, resultaten correct interpreteren en zorgvuldig terugkoppelen. Inclusief e-learning psychometrie en toets.", href: "/advies/trainingen/", cta: "Bekijk trainingen" },
         { h: "Training Het goede gesprek", icon: "chat", p: "Voor leidinggevenden die hun bila's, ontwikkel- en jaargesprekken concreter willen maken. Oefenen met eigen casuïstiek en een terugkomsessie.", href: "/advies/training-het-goede-gesprek/", cta: "Bekijk de training" },
         { h: "Teamtraining", icon: "users", p: "Een sessie met het hele team op basis van de teamanalyse: hoe vul je elkaar aan, waar botst het en welke afspraken maak je daarover.", href: "/advies/team-training/", cta: "Bekijk de teamtraining" },
+        { h: "Kleurentest voor teams", icon: "users", p: "Een toegankelijke start voor het teamgesprek: ieder teamlid een kleurprofiel, de leidinggevende een teamoverzicht, samen een sessie.", href: "/advies/kleurentest-voor-teams/", cta: "Meer over de kleurentest voor teams" },
       ],
     },
     {
@@ -43,6 +44,8 @@ const NL = {
         { h: "Loopbaan-assessment", icon: "compass", p: "Voor de vraag 'wat wil ik?'. Een traject gericht op richting geven, met persoonlijkheid, drijfveren en interesses als vertrekpunt.", href: "/advies/loopbaan-assessment/", cta: "Meer over loopbaan" },
         { h: "Teamanalyse", icon: "users", p: "Breng in kaart hoe een team is samengesteld: welke rollen zijn sterk vertegenwoordigd, wat ontbreekt en waar zit de spanning.", href: "/advies/teamanalyse/", cta: "Meer over teamanalyse" },
         { h: "Medezeggenschap", icon: "grid", p: "Ondersteuning bij OR- en medezeggenschapstrajecten, van selectie van leden tot ontwikkeling van het orgaan als geheel.", href: "/advies/medezeggenschap/", cta: "Meer over medezeggenschap" },
+        { h: "Reorganisatie-assessment", icon: "route", p: "Objectief en uitlegbaar herplaatsen bij een reorganisatie, afgestemd op de nieuwe functieprofielen en met zorgvuldige terugkoppeling.", href: "/advies/reorganisatie-assessment/", cta: "Meer over reorganisatie-assessment" },
+        { h: "Assessmentbureau", icon: "clip", p: "Gevalideerde online assessments met begeleiding door adviseurs en NIP-psychologen: zelf doen of volledig uitbesteden.", href: "/advies/assessmentbureau/", cta: "Meer over ons als assessmentbureau" },
       ],
     },
     {

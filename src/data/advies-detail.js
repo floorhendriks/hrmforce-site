@@ -283,6 +283,82 @@ const ADVIES_NL = [
     ],
     cta: "Zet vooraf op een rij welke functies het zwaarst wegen voor je resultaten",
   },
+  // Patch 143 (9 dec 2026, akkoord Floor): nieuwe hoofdpagina's, niet in het hoofdmenu.
+  {
+    slug: "assessmentbureau",
+    image: "/media/stock/pexels-3184360.webp",
+    title: "Assessmentbureau",
+    metaTitle: "Assessmentbureau: online assessments met begeleiding | hrmforce",
+    metaDescription: "Een assessmentbureau met gevalideerde online assessments, NIP-psychologen en een eigen portal. Voor selectie, ontwikkeling en teams, in 29 taalversies.",
+    intro: [
+      "Zoek je een assessmentbureau? Dan wil je een betrouwbaar oordeel over een kandidaat of medewerker, snel en onderbouwd. hrmforce combineert gevalideerde online assessments met begeleiding door ervaren adviseurs en NIP-geregistreerde psychologen.",
+      "Je kiest zelf hoeveel je uitbesteedt: van losse afname via de shop tot een volledig traject met interview, simulaties en persoonlijke terugkoppeling.",
+    ],
+    body: [
+      "Wat doet een assessmentbureau? Een assessmentbureau meet met tests, vragenlijsten en gesprekken hoe goed iemand past bij een functie of waar ontwikkelkansen liggen. De uitkomst is een rapport met een onderbouwd advies voor selectie, ontwikkeling of loopbaan.",
+      "Online of op locatie. De meeste trajecten starten online: kandidaten vullen de vragenlijsten in hun eigen taal in. Waar nodig volgen een interview, een rollenspel of een praktijksimulatie met een getrainde acteur, en een persoonlijke terugkoppeling.",
+      "Zelf doen of uitbesteden. Met een eigen hrmforce-portal nodig je kandidaten zelf uit en lees je de rapporten direct. Wil je een onafhankelijk oordeel, dan neemt een adviseur van hrmforce het traject over, van functieprofiel tot eindadvies.",
+      "Kwaliteit en privacy. De instrumenten zijn wetenschappelijk onderbouwd en gereviewd door NIP-geregistreerde psychologen. Gegevens blijven binnen de EU en je legt de afspraken vast in een verwerkersovereenkomst.",
+    ],
+    bullets: [
+      "Gevalideerde assessments voor selectie, ontwikkeling en teams",
+      "Begeleiding door ervaren adviseurs en NIP-psychologen",
+      "Online in 29 taalversies, waar nodig met interview en simulatie",
+      "Van losse afname tot een volledig uitbesteed traject",
+      "Gegevens binnen de EU, met verwerkersovereenkomst",
+    ],
+    cta: "Bespreek je assessmentvraag",
+  },
+  {
+    slug: "reorganisatie-assessment",
+    image: "/media/stock/pexels-3183150.webp",
+    title: "Reorganisatie-assessment",
+    metaTitle: "Reorganisatie-assessment: objectief herplaatsen | hrmforce",
+    metaDescription: "Bij een reorganisatie objectief en uitlegbaar plaatsen? Een reorganisatie-assessment brengt competenties, capaciteiten en drijfveren in kaart.",
+    intro: [
+      "Bij een reorganisatie worden functies opnieuw bezet. Medewerkers en ondernemingsraad willen dat dit eerlijk en uitlegbaar gebeurt. Een reorganisatie-assessment geeft een objectief beeld van wie past bij welke nieuwe rol.",
+      "hrmforce stelt het traject samen op basis van de nieuwe functieprofielen en zorgt voor een zorgvuldige terugkoppeling aan iedere deelnemer.",
+    ],
+    body: [
+      "Van nieuwe functieprofielen naar meetplan. We vertalen de nieuwe functies naar competenties en kiezen daar de passende instrumenten bij, bijvoorbeeld een persoonlijkheidsvragenlijst, een capaciteitentest en een drijfverentest.",
+      "Eerlijk en uitlegbaar. Iedere medewerker doorloopt hetzelfde traject en wordt vergeleken met een passende normgroep. Zo onderbouw je plaatsingsbesluiten en kun je ze toelichten aan medewerkers en de ondernemingsraad.",
+      "Zorgvuldige terugkoppeling. Medewerkers krijgen hun uitkomsten eerst zelf te zien en te horen, ook als ze niet in de gewenste functie terechtkomen. Het rapport bevat ontwikkeltips die bruikbaar blijven, binnen of buiten de organisatie.",
+      "Ook voor mobiliteit en loopbaan. Dezelfde uitkomsten helpen bij interne mobiliteit, loopbaangesprekken en een eventueel vervolgtraject buiten de organisatie.",
+    ],
+    bullets: [
+      "Objectieve basis voor plaatsingsbesluiten",
+      "Gelijke behandeling van alle medewerkers",
+      "Uitlegbaar richting medewerkers en ondernemingsraad",
+      "Afgestemd op de nieuwe functieprofielen",
+      "Ontwikkeltips voor iedere deelnemer",
+    ],
+    cta: "Bespreek je reorganisatie",
+  },
+  {
+    slug: "kleurentest-voor-teams",
+    image: "/media/stock/pexels-1367271.webp",
+    title: "Kleurentest voor teams",
+    metaTitle: "Kleurentest voor teams: samenwerking in kaart | hrmforce",
+    metaDescription: "Een kleurentest voor je hele team: zie hoe collega's communiceren en samenwerken, en bespreek het in een teamsessie. Op basis van de typologie van Jung.",
+    intro: [
+      "Een kleurentest is een toegankelijke manier om verschillen in een team bespreekbaar te maken. Ieder teamlid krijgt een eigen kleurprofiel, en samen zie je hoe het team is samengesteld.",
+      "Voor werkgevers zetten we de kleurentest in als teaminstrument: met een teamoverzicht, een begeleide sessie en concrete afspraken over samenwerken.",
+    ],
+    body: [
+      "Zo werkt het. Teamleden vullen online een korte vragenlijst in, gebaseerd op de typologie van Jung. Ieder krijgt een persoonlijk profiel; de leidinggevende krijgt een overzicht van de verdeling in het team.",
+      "Van profiel naar gesprek. De kleuren geven een gemeenschappelijke taal: wie wil eerst de feiten, wie zoekt verbinding, wie wil snel beslissen. In een teamsessie vertaal je dat naar afspraken over overleg, feedback en taakverdeling.",
+      "Verder dan vier kleuren. Wil je dieper inzicht, bijvoorbeeld in teamrollen of in de vijf lagen waarop teams vastlopen, dan combineer je de kleurentest met een teamanalyse of de Lencioni teamscan.",
+      "Probeer het eerst zelf. Met de gratis kleurentest op onze site ontdek je je eigen kleur. Voor een team gebruik je de zakelijke versie met teamoverzicht.",
+    ],
+    bullets: [
+      "Toegankelijke start voor een teamgesprek",
+      "Persoonlijk profiel voor ieder teamlid",
+      "Teamoverzicht voor de leidinggevende",
+      "Gemeenschappelijke taal voor samenwerken",
+      "Uit te breiden met teamanalyse of Lencioni teamscan",
+    ],
+    cta: "Plan een teamsessie",
+  },
 ];
 
 // { nl: [...], en: [...], de: [...], ... } Gebruik adviesDetailVoor(taal).

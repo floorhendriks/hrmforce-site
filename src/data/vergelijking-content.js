@@ -471,6 +471,17 @@ export const COMPETITORS = {
    "ro": "Selection Lab este o platformă olandeză de evaluare din Amsterdam care oferă, printre altele, un test de inteligență adaptiv, un chestionar Big Five și un chatbot AI pentru preselecție, în special pentru recrutare. hrmforce oferă în plus instrumente pentru dezvoltare și echipe, 29 de versiuni lingvistice, prețuri transparente în magazin și integrări cu sisteme HR."
   }
  },
+ "testgroup": {
+  "name": "Testgroup",
+  "intro": {
+   "nl": "Testgroup is een Nederlandse aanbieder van online tests en assessments met een webshop, waar werkgevers losse tests, tegoed of een abonnement afnemen. hrmforce biedt daarnaast ontwikkeling, 360 graden feedback, teamanalyse en matchprofielen op één platform, met begeleiding door NIP-psychologen, 29 taalversies en datahosting binnen de EU.",
+   "en": "Testgroup is a Dutch provider of online tests and assessments with a web shop, where employers buy single tests, credits or a subscription. hrmforce also offers development, 360-degree feedback, team analysis and match profiles on one platform, with support from registered (NIP) psychologists, 29 language versions and data hosting within the EU.",
+   "de": "Testgroup ist ein niederländischer Anbieter von Online-Tests und Assessments mit Webshop, in dem Arbeitgeber einzelne Tests, Guthaben oder ein Abonnement kaufen. hrmforce bietet zusätzlich Entwicklung, 360-Grad-Feedback, Teamanalyse und Match-Profile auf einer Plattform, begleitet von registrierten (NIP) Psychologen, mit 29 Sprachversionen und Datenhosting in der EU.",
+   "fr": "Testgroup est un fournisseur néerlandais de tests et d'assessments en ligne avec une boutique en ligne, où les employeurs achètent des tests à l'unité, des crédits ou un abonnement. hrmforce propose en plus le développement, le feedback à 360 degrés, l'analyse d'équipe et les profils de correspondance sur une seule plateforme, avec l'appui de psychologues enregistrés (NIP), 29 versions linguistiques et un hébergement des données dans l'UE.",
+   "es": "Testgroup es un proveedor neerlandés de pruebas y assessments online con una tienda web, donde los empleadores compran pruebas sueltas, créditos o una suscripción. hrmforce ofrece además desarrollo, feedback 360 grados, análisis de equipo y perfiles de coincidencia en una sola plataforma, con el apoyo de psicólogos registrados (NIP), 29 versiones de idioma y alojamiento de datos dentro de la UE.",
+   "ro": "Testgroup este un furnizor olandez de teste și evaluări online cu un magazin web, de unde angajatorii cumpără teste individuale, credite sau un abonament. hrmforce oferă în plus dezvoltare, feedback 360 de grade, analiză de echipă și profiluri de potrivire pe o singură platformă, cu sprijinul psihologilor înregistrați (NIP), 29 de versiuni lingvistice și găzduirea datelor în UE."
+  }
+ },
  "equalture": {
   "name": "Equalture",
   "intro": {
