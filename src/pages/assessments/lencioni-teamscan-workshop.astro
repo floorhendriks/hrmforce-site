@@ -1,0 +1,11 @@
+---
+// Lencioni teamscan met workshop. Extra pagina naast /assessments/lencioni-teamdynamiek/.
+// Niet in het menu (patch 141).
+import Base from "../../layouts/Base.astro";
+import LencioniTeamscan from "../../components/LencioniTeamscan.astro";
+const title = "Lencioni teamscan met workshop | hrmforce";
+const description = "Lencioni vragenlijst voor teams met een workshop van één dagdeel. Het team zet de scores op vertrouwen, conflict, betrokkenheid, verantwoordelijkheid en resultaat om in afspraken. Vanaf € 19 per deelnemer.";
+---
+<Base title={title} description={description} titelExact={true}>
+  <LencioniTeamscan />
+</Base>
