@@ -65,6 +65,39 @@ function categorize(title) {
   for (const c of CATS) if (c.kw.some((k) => s.includes(k))) return c.key;
   return "overig";
 }
+// Patch 139: indeling variant C. Hoofdindeling per toepassing (clusters voor
+// werkgevers), plus "Voor kandidaten" en "Nieuws". Tweede filter: meetdomein.
+// De oude CATS blijven alleen voor de getekende omslag. Volgorde: specifiek
+// naar algemeen; het eerste cluster dat matcht wint. Titel en pad tellen mee.
+const CLUSTERS = [
+  { key: "nieuws", kw: ["- week", "wekelijkse update", "in hrmforce", "hrmforce portal", "nieuw in", "release", "update", "lancering", "white label", "superuser", "facturatie", "authenticatie", "kandidatenaccount", "rapportagepublicatie", "new in", "neu in", "nouveau", "novedad"] },
+  { key: "kandidaten", kw: ["oefentest", "oefenen", "oefen-assessment", "oefenvragen", "voorbereid", "slagen", "hoe maak je", "hoe bereid", " iq ", " iq-", "mbti", "16 types", "16 persoonlijkheid", "kleurentest", "kleuren test", "enneagram", "studiekeuze", "beroepskeuze", "jouw persoonlijkheid", "practice test", "prepare for", "study choice", "üben", "vorbereit", "studienwahl", "préparer", "preparar", "pregăt"] },
+  { key: "kosten", kw: ["kost", "prijs", "tarie", "budget", "roi", "rendement", "kiezen", "vergelijk", "bureau", "aanbieder", "leverancier", "avg", "privacy", "gdpr", "cost", "price", "pricing", "choose", "compare", "kosten", "preis", "auswahl eines", "coût", "prix", "coste", "precio", "cost", "preț"] },
+  { key: "platform", kw: ["online assessment", "platform", "software", "portal", "koppeling", "integratie", " api ", " ai ", " ai-", "(ai)", "kunstmatige", "algoritme", "digitaal", "digitale", "tool", "integration", "plattform", "plateforme", "plataforma", "platformă"] },
+  { key: "leiderschap", kw: ["leider", "leidinggev", "management", "manager", "executive", "directie", "bestuur", "leadership", "führ", "leader", "liderazgo", "lider"] },
+  { key: "teams", kw: ["team", "samenwerk", "groepsrol", "lencioni", "belbin", "groepsdynamiek", "conflict", "cultuur", "collaborat", "zusammenarbeit", "équipe", "equipo", "echip"] },
+  { key: "selectie", kw: ["selectie", "werving", "recruit", "sollicit", "kandidaat", "kandidaten", "matching", "matchprofiel", "aanname", "vacature", "functieprofiel", "hire", "hiring", "selection", "auswahl", "rekrutier", "sélection", "recrut", "selección", "reclut", "selecți"] },
+  { key: "ontwikkeling", kw: ["ontwikkel", "360", "feedback", "coaching", "competentie", "talent", "groei", "leren", "leerstijl", "training", "gesprek", "beoordel", "functioneren", "verzuim", "veerkracht", "welzijn", "stress", "burn-out", "burnout", "drijfveer", "motivat", "engagement", "betrokkenheid", "development", "learning", "entwicklung", "développement", "desarrollo", "dezvoltare"] },
+];
+const DOMEINEN = [
+  { key: "feedback360", kw: ["360", "feedback"] },
+  { key: "capaciteiten", kw: ["capaciteit", "cognit", "intelligentie", " iq ", " iq-", "abstract", "numeriek", "verbaal", "redeneer", "ability", "aptitude", "fähigkeit", "cognici", "cogniți"] },
+  { key: "drijfveren", kw: ["drijfveer", "drijfveren", "motivat", "waarden", "engagement", "drives", "antrieb", "motivaci", "motivați"] },
+  { key: "competenties", kw: ["competentie", "competenc", "kompetenz", "vaardighe", "skills"] },
+  { key: "persoonlijkheid", kw: ["persoonlijk", "big five", "big 5", "big fifty", "disc", "karakter", "temperament", "typolog", "jung", "kleuren", "personality", "persönlich", "personnalit", "personalidad", "personalitate"] },
+  { key: "welzijn", kw: ["veerkracht", "stress", "burn-out", "burnout", "vitaliteit", "verzuim", "welzijn", "mentale", "resilien", "wellbeing", "well-being"] },
+];
+// Hoofdpagina per cluster: elk cluster linkt naar de pagina met koopintentie.
+const HUBS = { selectie: "/advies/selectie-assessment/", ontwikkeling: "/assessments/ontwikkelassessment/", leiderschap: "/advies/executive-assessment/", teams: "/assessments/teamanalyse/", kosten: "/tarieven/", platform: "/online-assessments/", kandidaten: "/voorbereiding/" };
+function kies(lijst, tekst, standaard) {
+  const s = (tekst || "").toLowerCase();
+  for (const c of lijst) if (c.kw.some((k) => s.includes(k))) return c.key;
+  return standaard;
+}
+const domeinVan = (a) => kies(DOMEINEN, " " + (a.title || "") + " ", "");
+// Zonder treffer beslist het meetdomein: competenties, drijfveren, 360 en welzijn
+// horen bij ontwikkeling, de rest bij selectie.
+const clusterVan = (a) => kies(CLUSTERS, " " + (a.title || "") + " " + String(a.path || "").replace(/[-/]/g, " ") + " ", ["competenties", "drijfveren", "feedback360", "welzijn"].includes(domeinVan(a)) ? "ontwikkeling" : "selectie");
 function firstImage(body) {
   const m = eigenMedia(body || "").match(/<img[^>]+src=["']([^"']+)["']/i);
   return m ? m[1] : null;
@@ -85,7 +118,8 @@ const list = raw
     const key = categorize(p.title);
     // Artikelen zonder beeld in de tekst krijgen een getekende omslag per thema,
     // zodat er in het overzicht geen leeg vlak staat.
-    return { title: p.title, path: p.path, date: p.date, cat: key, catLabel: t.cats[key] || t.cats.overig, img: webpPad(firstImage(p.body)) || omslagUrl(key, p.title), excerpt: excerpt(p.body) };
+    const cl = clusterVan(p); const dom = domeinVan(p);
+    return { title: p.title, path: p.path, date: p.date, cat: key, cl, dom, catLabel: (t.clusters && t.clusters[cl]) || t.cats[key] || t.cats.overig, img: webpPad(firstImage(p.body)) || omslagUrl(key, p.title), excerpt: excerpt(p.body) };
   });
 
 const featured = list[0] || null;
@@ -95,6 +129,12 @@ const rest = list.slice(1);
 const catCounts = {};
 rest.forEach((p) => { catCounts[p.cat] = (catCounts[p.cat] || 0) + 1; });
 const activeCats = CATS.concat([{ key: "overig" }]).filter((c) => catCounts[c.key]).map((c) => ({ key: c.key, label: t.cats[c.key] }));
+// Patch 139: tellingen per cluster en per meetdomein, en de hoofdpagina per cluster.
+const clCounts = {}; const domCounts = {};
+rest.forEach((p) => { clCounts[p.cl] = (clCounts[p.cl] || 0) + 1; if (p.dom) domCounts[p.dom] = (domCounts[p.dom] || 0) + 1; });
+const activeClusters = CLUSTERS.map((c) => c.key).sort((a, b) => ["selectie","ontwikkeling","leiderschap","teams","kosten","platform","kandidaten","nieuws"].indexOf(a) - ["selectie","ontwikkeling","leiderschap","teams","kosten","platform","kandidaten","nieuws"].indexOf(b)).filter((k) => clCounts[k]).map((k) => ({ key: k, label: (t.clusters || {})[k] || k }));
+const activeDomeinen = DOMEINEN.map((d) => d.key).filter((k) => domCounts[k]).map((k) => ({ key: k, label: (t.domeinen || {})[k] || k }));
+const hubLinks = Object.entries(HUBS).map(([k, pad]) => ({ key: k, href: localizeExisting(pad, lang, validPaths), label: (t.hubs || {})[k] || "" })).filter((h) => h.label);
 
 const fmt = (d) => (d ? new Date(d).toLocaleDateString(t.dateLocale, { day: "numeric", month: "long", year: "numeric" }) : "");
 
@@ -143,14 +183,21 @@ const isEmpty = list.length === 0;
           <div class="kc-search"><input type="search" id="kcq" placeholder={t.search} aria-label={t.search} /></div>
           <div class="kc-chips" role="group" aria-label={t.allThemes}>
             <button class="chip is-active" data-cat="">{t.allThemes} ({rest.length})</button>
-            {activeCats.map((c) => <button class="chip" data-cat={c.key}>{c.label} ({catCounts[c.key]})</button>)}
+            {activeClusters.map((c) => <button class="chip" data-cat={c.key}>{c.label} ({clCounts[c.key]})</button>)}
           </div>
+          {activeDomeinen.length > 0 && (
+            <div class="kc-chips kc-dom" role="group" aria-label={t.domeinLabel || ""}>
+              <span class="kc-domlabel">{t.domeinLabel}</span>
+              {activeDomeinen.map((d) => <button class="chip chip-sm" data-dom={d.key}>{d.label} ({domCounts[d.key]})</button>)}
+            </div>
+          )}
+          {hubLinks.map((h) => <a class="kc-hub" href={h.href} data-hub={h.key} hidden>{h.label} &rarr;</a>)}
         </div>
         <p class="result-count" id="kccount" data-unit={t.articles}></p>
 
         <div class="posts" id="kcgrid">
           {rest.map((p) => (
-            <a class="post" href={artikelHref(p.path)} data-cat={p.cat} data-title={p.title.toLowerCase()}>
+            <a class="post" href={artikelHref(p.path)} data-cat={p.cl} data-dom={p.dom} data-title={p.title.toLowerCase()}>
               <div class="img">{p.img && <img src={p.img} alt={p.title} width="400" height="160" loading="lazy" decoding="async" />}</div>
               <div class="body">
                 <span class="post-cat">{p.catLabel}</span>
@@ -187,6 +234,12 @@ const isEmpty = list.length === 0;
   .chip:hover{border-color:var(--navy)}
   .chip.is-active{background:var(--navy);color:#fff;border-color:var(--navy)}
   .result-count{color:var(--muted);font-size:14px;margin:0 2px 18px}
+  .kc-dom{align-items:center}
+  .kc-domlabel{color:var(--muted);font-size:13px;font-weight:700;margin-right:4px}
+  .chip-sm{font-size:12.5px;padding:6px 12px;font-weight:600}
+  .chip-sm.is-active{background:var(--blue);border-color:var(--blue)}
+  .kc-hub{display:inline-block;color:var(--accent);font-weight:700;font-size:15px;text-decoration:none}
+  .kc-hub:hover{text-decoration:underline}
 
   .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
   @media(max-width:900px){.posts{grid-template-columns:1fr 1fr}}
@@ -210,6 +263,9 @@ const isEmpty = list.length === 0;
     const posts = Array.from(grid.querySelectorAll(".post"));
     const q = document.getElementById("kcq");
     const chips = Array.from(document.querySelectorAll(".chip[data-cat]"));
+    const domChips = Array.from(document.querySelectorAll(".chip[data-dom]"));
+    const hubs = Array.from(document.querySelectorAll(".kc-hub"));
+    let dom = "";
     const countEl = document.getElementById("kccount");
     const noResult = document.getElementById("kcnoresult");
     const unit = countEl.getAttribute("data-unit") || "";
@@ -218,7 +274,7 @@ const isEmpty = list.length === 0;
       const term = (q.value || "").trim().toLowerCase();
       let shown = 0;
       posts.forEach((p) => {
-        const okCat = !cat || p.dataset.cat === cat;
+        const okCat = (!cat || p.dataset.cat === cat) && (!dom || p.dataset.dom === dom);
         const okTerm = !term || p.dataset.title.includes(term);
         const show = okCat && okTerm;
         p.style.display = show ? "flex" : "none";
@@ -226,7 +282,15 @@ const isEmpty = list.length === 0;
       });
       countEl.textContent = shown + " " + unit;
       noResult.hidden = shown !== 0;
+      hubs.forEach((h) => { h.hidden = !cat || h.dataset.hub !== cat; });
     }
+    domChips.forEach((ch) => ch.addEventListener("click", () => {
+      const aan = !ch.classList.contains("is-active");
+      domChips.forEach((x) => x.classList.remove("is-active"));
+      if (aan) ch.classList.add("is-active");
+      dom = aan ? ch.dataset.dom : "";
+      apply();
+    }));
     chips.forEach((ch) => ch.addEventListener("click", () => {
       chips.forEach((x) => x.classList.remove("is-active"));
       ch.classList.add("is-active");
@@ -235,7 +299,7 @@ const isEmpty = list.length === 0;
     }));
     q.addEventListener("input", apply);
     document.getElementById("kcreset").addEventListener("click", () => {
-      q.value = ""; cat = ""; chips.forEach((x) => x.classList.remove("is-active")); chips[0].classList.add("is-active"); apply();
+      q.value = ""; cat = ""; dom = ""; domChips.forEach((x) => x.classList.remove("is-active")); chips.forEach((x) => x.classList.remove("is-active")); chips[0].classList.add("is-active"); apply();
     });
     apply();
   }
