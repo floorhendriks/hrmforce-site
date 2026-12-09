@@ -129,6 +129,13 @@ export async function terugvalRedirect(pathname, bestaat, diepte = 0) {
       if (e) return e;
       if (await bestaat(kandidaat)) return { naar: kandidaat, code: 301 };
     }
+    // Patch 142: bestaat het artikel (nog) niet in deze taal maar wel in het
+    // Engels, dan tijdelijk naar de Engelse versie (Roemeens krijgt geen eigen
+    // vertaling van nieuwe artikelen; DE, FR en ES volgen kort na publicatie).
+    if (taal && taal !== "en") {
+      const en142 = `/en/kenniscentrum/${kc[1]}/`;
+      if (!zelfde(en142, p) && (await bestaat(en142))) return { naar: en142, code: 302 };
+    }
     return { naar: metTaal(taal, "/kenniscentrum/"), code: 301 };
   }
 

@@ -30,7 +30,7 @@ export const assessmentsI18n = {
     },
     "big-five": {
       title: "Personality test: Big Five",
-      metaTitle: "Take a personality test? | BIG FIVE TEST | Valid | hrmforce",
+      metaTitle: "Big Five personality test for work (Big Fifty) | hrmforce",
       metaDescription: "The Big Fifty (5) personality test gives insight into the personality profile of the employee and translates it into work-related competencies.",
       phase: "Selection → development → performance → appraisal",
       goal: "Translating personality traits into skills and discovering where someone can grow.",
@@ -558,7 +558,7 @@ export const assessmentsI18n = {
     },
     "big-five": {
       title: "Persönlichkeitstest: Big Five",
-      metaTitle: "Persönlichkeitstest machen? | BIG FIVE TEST | Valide",
+      metaTitle: "Big-Five-Persönlichkeitstest für den Beruf (Big Fifty) | hrmforce",
       metaDescription: "Der Big Fifty (5) Persönlichkeitstest gibt Einblick in das Persönlichkeitsprofil des Mitarbeiters und übersetzt es in arbeitsbezogene Kompetenzen.",
       phase: "Auswahl → Entwicklung → Leistung → Beurteilung",
       goal: "Persönlichkeitsmerkmale in Fähigkeiten übersetzen und so entdecken, wo jemand wachsen kann.",
@@ -1086,7 +1086,7 @@ export const assessmentsI18n = {
     },
     "big-five": {
       title: "Test de personnalité : Big Five",
-      metaTitle: "Faire un test de personnalité ? | TEST BIG FIVE | Valide",
+      metaTitle: "Test de personnalité Big Five pour le travail (Big Fifty) | hrmforce",
       metaDescription: "Le test de personnalité Big Fifty (5) donne un aperçu du profil de personnalité du collaborateur et le traduit en compétences liées au travail.",
       phase: "Sélection → développement → performance → évaluation",
       goal: "Traduire les traits de personnalité en compétences et ainsi découvrir où quelqu'un peut évoluer.",
@@ -1614,7 +1614,7 @@ export const assessmentsI18n = {
     },
     "big-five": {
       title: "Test de personalidad: Big Five",
-      metaTitle: "¿Hacer un test de personalidad? | TEST BIG FIVE | Válido",
+      metaTitle: "Test de personalidad Big Five para el trabajo (Big Fifty) | hrmforce",
       metaDescription: "El test de personalidad Big Fifty (5) ofrece una visión del perfil de personalidad del empleado y lo traduce en competencias relacionadas con el trabajo.",
       phase: "Selección → desarrollo → desempeño → evaluación",
       goal: "Traducir los rasgos de personalidad en habilidades y así descubrir dónde puede crecer alguien.",
@@ -2142,7 +2142,7 @@ export const assessmentsI18n = {
     },
     "big-five": {
       title: "Test de personalitate: Big Five",
-      metaTitle: "Faci un test de personalitate? | TEST BIG FIVE | Valid",
+      metaTitle: "Test de personalitate Big Five pentru muncă (Big Fifty) | hrmforce",
       metaDescription: "Testul de personalitate Big Fifty (5) oferă o imagine a profilului de personalitate al angajatului și îl traduce în competențe legate de muncă.",
       phase: "Selecție → dezvoltare → performanță → evaluare",
       goal: "Traducerea trăsăturilor de personalitate în abilități și astfel descoperirea locului în care cineva poate crește.",

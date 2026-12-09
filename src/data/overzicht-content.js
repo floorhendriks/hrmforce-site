@@ -6,9 +6,9 @@ import { vulAan } from "./vertaal-inhoud.js";
 
 export const ovContent = {
   nl: {
-    meta: { title: "Assessment Overzicht - hrmforce", description: "Bekijk het assessment overzicht met meer dan 35 online assessments. Filter op HR-cyclus, segment en uitgever en vind direct het juiste instrument." },
+    meta: { title: "Alle assessments op een rij: kies per doel en fase | hrmforce", description: "Bekijk het assessment overzicht met 36+ online assessments. Filter op HR-cyclus, segment en uitgever en vind direct het juiste instrument." },
     crumb: "Assessment overzicht",
-    hero: { eyebrow: "online assessments", title: "Overzicht", intro: "Met hrmforce heeft u de beschikking over een groot aantal <strong>online assessments</strong>. Krijg inzicht in de kennis, capaciteiten, persoonlijkheid, tevredenheid en motivatie van uw personeel. Er zijn tests voor iedere HR fase: (pre)selectie, ontwikkeling, functioneren en beoordelen.", cta: "Gratis demo aanvragen" },
+    hero: { eyebrow: "online assessments", title: "Alle assessments op een rij", intro: "Met hrmforce heeft u de beschikking over een groot aantal <strong>online assessments</strong>. Krijg inzicht in de kennis, capaciteiten, persoonlijkheid, tevredenheid en motivatie van uw personeel. Er zijn tests voor iedere HR fase: (pre)selectie, ontwikkeling, functioneren en beoordelen.", cta: "Gratis demo aanvragen" },
     ui: { search: "Zoek een assessment…", searchAria: "Zoek een assessment", allPhases: "Alle fases", segmentLabel: "Segment", allSegments: "Alle segmenten", uitgeverLabel: "Uitgever", allUitgevers: "Alle uitgevers", reset: "Wissen", countMid: " van ", countSuffix: " assessments", noResult: "Geen assessments gevonden.", clearFilters: "Wis de filters", goalLabel: "Doel:", readmore: "Lees meer", inShop: "In de shop" },
     cyclus: ["(Pre)Selectie", "Evalueren", "Ontwikkeling", "Studiekeuze"],
     items: [
@@ -67,9 +67,9 @@ function applyLang(o, cyc, rows) {
 }
 
 ovContent.en = clone(ovContent.nl);
-ovContent.en.meta = { title: "Assessment Overview - hrmforce", description: "View the assessment overview with more than 35 online assessments. Filter by HR cycle, segment and publisher and find the right instrument straight away." };
+ovContent.en.meta = { title: "All assessments at a glance: choose by goal and phase | hrmforce", description: "View the assessment overview with 36+ online assessments. Filter by HR cycle, segment and publisher and find the right instrument straight away." };
 ovContent.en.crumb = "Assessment overview";
-ovContent.en.hero = { eyebrow: "online assessments", title: "Overview", intro: "With hrmforce you have access to a large number of <strong>online assessments</strong>. Gain insight into the knowledge, abilities, personality, satisfaction and motivation of your staff. There are tests for every HR phase: (pre)selection, development, performance and appraisal.", cta: "Request a free demo" };
+ovContent.en.hero = { eyebrow: "online assessments", title: "All assessments at a glance", intro: "With hrmforce you have access to a large number of <strong>online assessments</strong>. Gain insight into the knowledge, abilities, personality, satisfaction and motivation of your staff. There are tests for every HR phase: (pre)selection, development, performance and appraisal.", cta: "Request a free demo" };
 ovContent.en.ui = { search: "Search an assessment…", searchAria: "Search an assessment", allPhases: "All phases", segmentLabel: "Segment", allSegments: "All segments", uitgeverLabel: "Publisher", allUitgevers: "All publishers", reset: "Clear", countMid: " of ", countSuffix: " assessments", noResult: "No assessments found.", clearFilters: "Clear the filters", goalLabel: "Goal:", readmore: "Read more", inShop: "In the shop" };
 applyLang(ovContent.en, ["(Pre)Selection", "Evaluation", "Development", "Study choice"], [
   ["DISC test", "Insight into behaviour, communication and collaboration, so you know how someone performs, collaborates and wants to be managed best."],
@@ -112,9 +112,9 @@ applyLang(ovContent.en, ["(Pre)Selection", "Evaluation", "Development", "Study c
 ]);
 
 ovContent.de = clone(ovContent.nl);
-ovContent.de.meta = { title: "Assessment-Übersicht - hrmforce", description: "Sehen Sie die Assessment-Übersicht mit mehr als 35 Online-Assessments. Filtern Sie nach HR-Zyklus, Segment und Herausgeber und finden Sie sofort das richtige Instrument." };
+ovContent.de.meta = { title: "Alle Assessments im Überblick: nach Ziel und Phase wählen | hrmforce", description: "Sehen Sie die Assessment-Übersicht mit 36+ Online-Assessments. Filtern Sie nach HR-Zyklus, Segment und Herausgeber und finden Sie sofort das richtige Instrument." };
 ovContent.de.crumb = "Assessment-Übersicht";
-ovContent.de.hero = { eyebrow: "online-assessments", title: "Übersicht", intro: "Mit hrmforce steht Ihnen eine große Anzahl von <strong>Online-Assessments</strong> zur Verfügung. Gewinnen Sie Einblick in Wissen, Fähigkeiten, Persönlichkeit, Zufriedenheit und Motivation Ihrer Mitarbeitenden. Es gibt Tests für jede HR-Phase: (Vor-)Auswahl, Entwicklung, Leistung und Beurteilung.", cta: "Kostenlose Demo anfragen" };
+ovContent.de.hero = { eyebrow: "online-assessments", title: "Alle Assessments im Überblick", intro: "Mit hrmforce steht Ihnen eine große Anzahl von <strong>Online-Assessments</strong> zur Verfügung. Gewinnen Sie Einblick in Wissen, Fähigkeiten, Persönlichkeit, Zufriedenheit und Motivation Ihrer Mitarbeitenden. Es gibt Tests für jede HR-Phase: (Vor-)Auswahl, Entwicklung, Leistung und Beurteilung.", cta: "Kostenlose Demo anfragen" };
 ovContent.de.ui = { search: "Assessment suchen…", searchAria: "Assessment suchen", allPhases: "Alle Phasen", segmentLabel: "Segment", allSegments: "Alle Segmente", uitgeverLabel: "Herausgeber", allUitgevers: "Alle Herausgeber", reset: "Zurücksetzen", countMid: " von ", countSuffix: " Assessments", noResult: "Keine Assessments gefunden.", clearFilters: "Filter zurücksetzen", goalLabel: "Ziel:", readmore: "Mehr erfahren", inShop: "Im Shop" };
 applyLang(ovContent.de, ["(Vor)Auswahl", "Bewertung", "Entwicklung", "Studienwahl"], [
   ["DISC-Test", "Einblick in Verhalten, Kommunikation und Zusammenarbeit, damit Sie wissen, wie jemand am besten arbeitet, zusammenarbeitet und geführt werden möchte."],
@@ -157,9 +157,9 @@ applyLang(ovContent.de, ["(Vor)Auswahl", "Bewertung", "Entwicklung", "Studienwah
 ]);
 
 ovContent.fr = clone(ovContent.nl);
-ovContent.fr.meta = { title: "Aperçu des assessments - hrmforce", description: "Consultez l'aperçu des assessments avec plus de 35 assessments en ligne. Filtrez par cycle RH, segment et éditeur et trouvez immédiatement le bon instrument." };
+ovContent.fr.meta = { title: "Tous les assessments en un coup d'œil | hrmforce", description: "Consultez l'aperçu des assessments avec 36+ assessments en ligne. Filtrez par cycle RH, segment et éditeur et trouvez immédiatement le bon instrument." };
 ovContent.fr.crumb = "Aperçu des assessments";
-ovContent.fr.hero = { eyebrow: "assessments en ligne", title: "Aperçu", intro: "Avec hrmforce, vous disposez d'un grand nombre d'<strong>assessments en ligne</strong>. Obtenez un aperçu des connaissances, des aptitudes, de la personnalité, de la satisfaction et de la motivation de votre personnel. Il existe des tests pour chaque phase RH : (pré)sélection, développement, performance et évaluation.", cta: "Demander une démo gratuite" };
+ovContent.fr.hero = { eyebrow: "assessments en ligne", title: "Tous les assessments en un coup d'œil", intro: "Avec hrmforce, vous disposez d'un grand nombre d'<strong>assessments en ligne</strong>. Obtenez un aperçu des connaissances, des aptitudes, de la personnalité, de la satisfaction et de la motivation de votre personnel. Il existe des tests pour chaque phase RH : (pré)sélection, développement, performance et évaluation.", cta: "Demander une démo gratuite" };
 ovContent.fr.ui = { search: "Rechercher un assessment…", searchAria: "Rechercher un assessment", allPhases: "Toutes les phases", segmentLabel: "Segment", allSegments: "Tous les segments", uitgeverLabel: "Éditeur", allUitgevers: "Tous les éditeurs", reset: "Effacer", countMid: " sur ", countSuffix: " assessments", noResult: "Aucun assessment trouvé.", clearFilters: "Effacer les filtres", goalLabel: "Objectif :", readmore: "En savoir plus", inShop: "Dans la boutique" };
 applyLang(ovContent.fr, ["(Pré)Sélection", "Évaluation", "Développement", "Orientation"], [
   ["Test DISC", "Comprendre le comportement, la communication et la collaboration, afin de savoir comment une personne performe, collabore et souhaite être managée."],
@@ -202,9 +202,9 @@ applyLang(ovContent.fr, ["(Pré)Sélection", "Évaluation", "Développement", "O
 ]);
 
 ovContent.es = clone(ovContent.nl);
-ovContent.es.meta = { title: "Resumen de assessments - hrmforce", description: "Consulte el resumen de assessments con más de 35 assessments en línea. Filtre por ciclo de RR. HH., segmento y editor y encuentre de inmediato el instrumento adecuado." };
+ovContent.es.meta = { title: "Todos los assessments de un vistazo | hrmforce", description: "Consulte el resumen de assessments con 36+ assessments en línea. Filtre por ciclo de RR. HH., segmento y editor y encuentre de inmediato el instrumento adecuado." };
 ovContent.es.crumb = "Resumen de assessments";
-ovContent.es.hero = { eyebrow: "assessments en línea", title: "Resumen", intro: "Con hrmforce dispone de un gran número de <strong>assessments en línea</strong>. Obtenga información sobre los conocimientos, las capacidades, la personalidad, la satisfacción y la motivación de su personal. Hay pruebas para cada fase de RR. HH.: (pre)selección, desarrollo, desempeño y evaluación.", cta: "Solicitar una demo gratuita" };
+ovContent.es.hero = { eyebrow: "assessments en línea", title: "Todos los assessments de un vistazo", intro: "Con hrmforce dispone de un gran número de <strong>assessments en línea</strong>. Obtenga información sobre los conocimientos, las capacidades, la personalidad, la satisfacción y la motivación de su personal. Hay pruebas para cada fase de RR. HH.: (pre)selección, desarrollo, desempeño y evaluación.", cta: "Solicitar una demo gratuita" };
 ovContent.es.ui = { search: "Buscar un assessment…", searchAria: "Buscar un assessment", allPhases: "Todas las fases", segmentLabel: "Segmento", allSegments: "Todos los segmentos", uitgeverLabel: "Editor", allUitgevers: "Todos los editores", reset: "Borrar", countMid: " de ", countSuffix: " assessments", noResult: "No se han encontrado assessments.", clearFilters: "Borrar los filtros", goalLabel: "Objetivo:", readmore: "Leer más", inShop: "En la tienda" };
 applyLang(ovContent.es, ["(Pre)Selección", "Evaluación", "Desarrollo", "Orientación"], [
   ["Test DISC", "Comprender el comportamiento, la comunicación y la colaboración, para saber cómo rinde, colabora y quiere ser dirigida una persona."],
@@ -247,9 +247,9 @@ applyLang(ovContent.es, ["(Pre)Selección", "Evaluación", "Desarrollo", "Orient
 ]);
 
 ovContent.ro = clone(ovContent.nl);
-ovContent.ro.meta = { title: "Prezentare generală a assessment-elor - hrmforce", description: "Consultați prezentarea generală a assessment-elor cu peste 35 de assessment-e online. Filtrați după ciclul HR, segment și editor și găsiți imediat instrumentul potrivit." };
+ovContent.ro.meta = { title: "Toate assessment-ele pe scurt: alege după scop | hrmforce", description: "Consultați prezentarea generală a assessment-elor cu 36+ assessment-e online. Filtrați după ciclul HR, segment și editor și găsiți imediat instrumentul potrivit." };
 ovContent.ro.crumb = "Prezentare generală a assessment-elor";
-ovContent.ro.hero = { eyebrow: "assessment-e online", title: "Prezentare generală", intro: "Cu hrmforce aveți la dispoziție un număr mare de <strong>assessment-e online</strong>. Obțineți o imagine asupra cunoștințelor, capacităților, personalității, satisfacției și motivației personalului dvs. Există teste pentru fiecare fază HR: (pre)selecție, dezvoltare, performanță și evaluare.", cta: "Solicitați o demonstrație gratuită" };
+ovContent.ro.hero = { eyebrow: "assessment-e online", title: "Toate assessment-ele pe scurt", intro: "Cu hrmforce aveți la dispoziție un număr mare de <strong>assessment-e online</strong>. Obțineți o imagine asupra cunoștințelor, capacităților, personalității, satisfacției și motivației personalului dvs. Există teste pentru fiecare fază HR: (pre)selecție, dezvoltare, performanță și evaluare.", cta: "Solicitați o demonstrație gratuită" };
 ovContent.ro.ui = { search: "Căutați un assessment…", searchAria: "Căutați un assessment", allPhases: "Toate fazele", segmentLabel: "Segment", allSegments: "Toate segmentele", uitgeverLabel: "Editor", allUitgevers: "Toți editorii", reset: "Ștergeți", countMid: " din ", countSuffix: " assessment-e", noResult: "Nu s-au găsit assessment-e.", clearFilters: "Ștergeți filtrele", goalLabel: "Obiectiv:", readmore: "Aflați mai multe", inShop: "În magazin" };
 applyLang(ovContent.ro, ["(Pre)Selecție", "Evaluare", "Dezvoltare", "Orientare"], [
   ["Test DISC", "Înțelegerea comportamentului, comunicării și colaborării, astfel încât să știți cum performează, colaborează și dorește să fie coordonată o persoană."],

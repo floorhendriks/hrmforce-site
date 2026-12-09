@@ -1,0 +1,32 @@
+---
+// Patch 142: kruislink tussen pagina's die op elkaar lijken (kannibalisatie).
+// Elke pagina mikt op een eigen zoekvraag en verwijst naar de andere.
+import { kruislinksContent } from "../data/kruislinks-content.js";
+import { localizeExisting } from "../i18n/utils.js";
+import validPaths from "../data/valid-paths.js";
+const { pad, lang = "nl" } = Astro.props;
+const DOEL = {
+  "/assessments/leiderschapstest/": "/advies/executive-assessment/",
+  "/advies/executive-assessment/": "/assessments/leiderschapstest/",
+  "/assessments/big-five/": "/persoonlijkheidstest/",
+};
+// /persoonlijkheidstest/ bestaat alleen in het Nederlands.
+const ALLEEN_NL = new Set(["/assessments/big-five/"]);
+const t = (kruislinksContent[lang] || kruislinksContent.en || {})[pad];
+const doel = DOEL[pad];
+const toon = !!(t && doel && (!ALLEEN_NL.has(pad) || lang === "nl"));
+const href = toon ? (lang === "nl" ? doel : localizeExisting(doel, lang, validPaths)) : "";
+---
+{toon && (
+  <section class="kl142" data-b2b="kruislink">
+    <div class="wrap">
+      <p>{t.tekst}</p>
+      <a class="btn btn-light" href={href}>{t.knop} &rarr;</a>
+    </div>
+  </section>
+)}
+<style>
+  .kl142 { background: #f4f7fb; border-top: 1px solid #e3e9f2; border-bottom: 1px solid #e3e9f2; }
+  .kl142 .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
+  .kl142 p { margin: 0; font-size: 16px; color: #1b3a6b; max-width: 720px; }
+</style>

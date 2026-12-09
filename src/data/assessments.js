@@ -8,7 +8,7 @@ export const assessments = [
     image: "/media/wp-content/uploads/2021/01/big-fifty.svg",
     dimImage: "/media/stock/pexels-1181605.webp",
     slug: "big-five", title: "Persoonlijkheidstest: Big Five",
-    metaTitle: "Persoonlijkheidstest Big Five voor werk | hrmforce",
+    metaTitle: "Big Five test voor werk: de Big Fifty vragenlijst | hrmforce",
     metaDescription: "De Big Five brengt persoonlijkheid terug tot vijf factoren en vertaalt die naar werkgerelateerde competenties. Rapport met scores en ontwikkeltips.",
     phase: "Selectie → ontwikkeling → functioneren → beoordelen",
     goal: "Persoonlijkheidskenmerken omzetten naar vaardigheden en zo ontdekken waar iemand kan groeien.",

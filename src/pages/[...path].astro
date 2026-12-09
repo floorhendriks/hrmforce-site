@@ -14,6 +14,10 @@ import GratisTests from "../components/GratisTests.astro";
 import VoorkeursbronKnop from "../components/VoorkeursbronKnop.astro";
 import { ONDERDELEN } from "../data/oefentest-ui.js";
 import validPaths from "../data/valid-paths.js";
+// Patch 142: hublink per cluster (variant C).
+import { clusterVan, HUBS } from "../lib/kc-cluster.js";
+import { kenniscentrumContent } from "../data/kenniscentrum-content.js";
+import { localizeExisting } from "../i18n/utils.js";
 import { DUBBELE_PADEN } from "../data/kenniscentrum-duplicaten.js";
 import { metEigenArtikelen } from "../data/eigen-artikelen.js";
 import { ADVIES_SLUGS } from "../data/advies-detail.js";
@@ -291,6 +295,16 @@ const SEO_130 = { "/kenniscentrum/wat-is-een-online-assessment/": {
   title: "Online assessment: wat is het en hoe werkt het? | hrmforce",
   description: "Wat is een online assessment en wat levert het op bij selectie en ontwikkeling? Zo meet je persoonlijkheid, drijfveren en capaciteiten. Plan een gratis demo." } };
 const _seo130 = SEO_130[Astro.url.pathname.replace(/\/?$/, "/")];
+// Patch 142 (kannibalisatie): het artikel over het ontwikkelassessment mikt op de
+// vraag, de pagina /assessments/ontwikkelassessment/ houdt de hoofdterm.
+const H1_142 = { nl: "Waarom is een ontwikkelassessment belangrijk?", en: "Why is a development assessment important?", de: "Warum ist ein Entwicklungs-Assessment wichtig?", fr: "Pourquoi un assessment de développement est-il important ?", es: "¿Por qué es importante un assessment de desarrollo?", ro: "De ce este important un assessment de dezvoltare?" };
+const _h142 = /ontwikkelassessment-belangrijk\/?$/.test(String(article.path || "")) ? (H1_142[lang] || null) : null;
+// Patch 142: elk kennisartikel linkt naar de hoofdpagina van zijn cluster.
+const _kt142 = kenniscentrumContent[lang] || kenniscentrumContent.en || {};
+const _cl142 = isKennisbank ? clusterVan({ title: article.title, path: article.path }) : "";
+const hub142 = _cl142 && HUBS[_cl142] && _kt142.hubs && _kt142.hubs[_cl142]
+  ? { href: localizeExisting(HUBS[_cl142], lang, validPaths), label: _kt142.hubs[_cl142], cl: (_kt142.clusters || {})[_cl142] || "" }
+  : null;
 if (_seo130) metaDesc = _seo130.description;
 
 // Video in de body: markeren als VideoObject, zodat Google er een
@@ -366,7 +380,7 @@ const cut = body.indexOf("</h2>");
 const bodyTop = cut !== -1 ? body.slice(0, cut + 5) : body;
 const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
 ---
-<Base title={_seo130 ? _seo130.title : (_artikel.seoTitle || titel(article.title))} titelExact={!!_seo130 || !!_artikel.seoTitle} description={omschrijving(metaDesc)} noindex={isWekelijkseUpdate}>
+<Base title={_h142 ? _h142 + " | hrmforce" : (_seo130 ? _seo130.title : (_artikel.seoTitle || titel(article.title)))} titelExact={!!_h142 || !!_seo130 || !!_artikel.seoTitle} description={omschrijving(metaDesc)} noindex={isWekelijkseUpdate}>
   {videoLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(videoLd)} />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(_articleLd)}></script>
   <div class="crumb">
@@ -377,7 +391,7 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
     {headerImg && <img class="kc-hero-img" src={headerImg} alt="" aria-hidden="true" loading="eager" />}
     <div class="wrap">
       <div class="eyebrow">{K.eyebrow}</div>
-      <h1>{article.title}</h1>
+      <h1>{_h142 || article.title}</h1>
       <div class="kc-meta">
         {dateLabel && <span class="kc-mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>{K.published} {dateLabel}</span>}
 {gewijzigdLabel && <span class="kc-mi kc-gewijzigd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>{BIJGEWERKT_T[lang] || BIJGEWERKT_T.en} <time datetime={_gewijzigd}>{gewijzigdLabel}</time></span>}
@@ -428,6 +442,12 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
 
       {bodyBottom && <div class="kc-body" set:html={bodyBottom}></div>}
 
+      {hub142 && (
+        <div class="kc-hub142" data-b2b="kc-hub" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0;padding:18px 22px;border:1px solid #e3e9f2;border-left:4px solid #037ACB;border-radius:10px;background:#f4f7fb">
+          <span style="font-weight:700;color:#1b3a6b">{hub142.cl}</span>
+          <a href={hub142.href} style="font-weight:700">{hub142.label} &rarr;</a>
+        </div>
+      )}
       {isKennisbank && <VoorkeursbronKnop lang={lang} />}
 
       <aside class="kc-author">

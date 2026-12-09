@@ -4,6 +4,7 @@ import Datavisual from "../../../components/Datavisual.astro";
 import Sterren from "../../../components/Sterren.astro";
 import Img from "../../../components/Img.astro";
 import Base from "../../../layouts/Base.astro";
+import Kruislink142 from "../../../components/Kruislink142.astro";
 import { assessments } from "../../../data/assessments.js";
 import { assessmentsI18n } from "../../../data/assessments-i18n.js";
 import { detailUi } from "../../../data/assessment-detail-ui.js";
@@ -373,6 +374,7 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
     </div>
   </section>
 
+  <Kruislink142 pad={`/assessments/${a.slug}/`} lang={lang} />
   {related.length > 0 && (
     <section style="background:var(--bg)">
       <div class="wrap">
