@@ -129,6 +129,15 @@ export const VOORB_PREP_UI = {
   es: { title: "Prepárate por test", intro: "Encuentra tu test y practica con preguntas de ejemplo reales, para saber exactamente qué esperar.", search: "Busca tu test...", none: "No se encontró el test.", practice: "Practica este test" },
   ro: { title: "Pregătește-te pe test", intro: "Găsește-ți testul și exersează cu întrebări exemplu reale, ca să știi exact la ce să te aștepți.", search: "Caută-ți testul...", none: "Niciun test găsit.", practice: "Exersează acest test" },
 };
+// Patch 145: veelgestelde vragen en snelkoppelingen op de voorbereidingspagina.
+export const VOORB_FAQ_UI = {
+  nl: { title: "Veelgestelde vragen", oefenen: "Oefenen", g1: "Over het assessment", g2: "De onderdelen", g3: "De assessment-dag" },
+  en: { title: "Frequently asked questions", oefenen: "Practise", g1: "About the assessment", g2: "The components", g3: "The assessment day" },
+  de: { title: "Häufig gestellte Fragen", oefenen: "Üben", g1: "Über das Assessment", g2: "Die Bestandteile", g3: "Der Assessment-Tag" },
+  fr: { title: "Questions fréquentes", oefenen: "S'entraîner", g1: "À propos de l'assessment", g2: "Les composantes", g3: "La journée d'assessment" },
+  es: { title: "Preguntas frecuentes", oefenen: "Practicar", g1: "Sobre el assessment", g2: "Las partes", g3: "El día de assessment" },
+  ro: { title: "Întrebări frecvente", oefenen: "Exersare", g1: "Despre assessment", g2: "Componentele", g3: "Ziua de assessment" },
+};
 export const OTOVER_MEER = {
   nl: { kop: "Meer voorbereiding", link: "Naar de voorbereidingspagina" },
   en: { kop: "More preparation", link: "To the preparation page" },
@@ -580,6 +589,7 @@ Object.assign(VOORB_CT_UI, vulAan(VOORB_CT_UI));
 Object.assign(VOORB_OT_BLOK, vulAan(VOORB_OT_BLOK));
 Object.assign(VOORB_BOOK_UI, vulAan(VOORB_BOOK_UI));
 Object.assign(VOORB_PREP_UI, vulAan(VOORB_PREP_UI));
+Object.assign(VOORB_FAQ_UI, vulAan(VOORB_FAQ_UI));
 Object.assign(OTOVER_MEER, vulAan(OTOVER_MEER));
 Object.assign(OTOVER_KLEUREN, vulAan(OTOVER_KLEUREN));
 Object.assign(OTOVER_KOPPEN, vulAan(OTOVER_KOPPEN));
