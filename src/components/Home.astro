@@ -7,6 +7,13 @@ import Img from "./Img.astro";
 // Gedeelde homepage-component. Wordt per taal gevuld via `c` (content) + `lang`.
 import { clients } from "../data/home.js";
 import { localizePath, sanitizeBodyLinks, navHref } from "../i18n/utils.js";
+// Patch 140: ingangen per HR-vraag en nieuwste artikelen uit Sanity.
+import { createClient } from "@sanity/client";
+import { localizeExisting } from "../i18n/utils.js";
+import { BRONTALEN } from "../i18n/ui.js";
+import { kenniscentrumContent } from "../data/kenniscentrum-content.js";
+import { DUBBELE_ARTIKELEN } from "../data/kenniscentrum-duplicaten.js";
+import { merknaam } from "../lib/merknaam.js";
 import validPaths from "../data/valid-paths.js";
 import LogoSlider from "./LogoSlider.astro";
 import ReviewSlider from "./ReviewSlider.astro";
@@ -47,6 +54,23 @@ const GOOG = GOOG_ALLE[lang] ?? GOOG_ALLE.nl;
 const ITC_ALLE = HOME_ITC_ALLE;
 const ITC = ITC_ALLE[lang] ?? ITC_ALLE.nl;
 const trustHref = lp("/trust/");
+// Patch 140: hubs per HR-vraag (zelfde als het kenniscentrum, variant C).
+const HUBS140 = ["/advies/selectie-assessment/", "/assessments/ontwikkelassessment/", "/advies/executive-assessment/", "/assessments/teamanalyse/"];
+const vragen140 = c.vragen140 ? c.vragen140.items.map((it, i) => ({ ...it, href: localizeExisting(HUBS140[i], lang, validPaths) })) : [];
+let nieuw140 = [];
+try {
+  const kt140 = kenniscentrumContent[lang] || kenniscentrumContent.en;
+  const sc140 = createClient({ projectId: "hqo56w28", dataset: "production", apiVersion: "2024-01-01", useCdn: false });
+  const ruw140 = await sc140.fetch(`*[_type == "article" && defined(path) && defined(body) && (${kt140.sanityMatch})] | order(date desc)[0...80]{title, path, date}`);
+  const verv140 = new Set(Object.keys(DUBBELE_ARTIKELEN));
+  const NIEUWS140 = /wekelijkse-update|weekly-update|wochen-update|update-hebdo|actualizacion-semanal|actualizare-saptamanala/i;
+  const NIEUWSTITEL140 = /\bweek\s*\d|wekelijkse|weekly|wöchentlich|hebdomadaire|semanal|săptămânal/i;
+  nieuw140 = ruw140
+    .filter((a) => { const p = String(a.path || ""); return a.title && !verv140.has(p) && !verv140.has(p + "/") && !NIEUWS140.test(p) && !NIEUWSTITEL140.test(a.title); })
+    .slice(0, 3)
+    .map((a) => ({ title: merknaam(a.title), href: BRONTALEN.includes(lang) ? localizeExisting(a.path, lang, validPaths) : a.path }));
+} catch (e) { nieuw140 = []; }
+const kcHref140 = lp("/kenniscentrum/");
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -109,6 +133,24 @@ const faqLd = {
 <LogoSlider lang={lang} />
 
 <Hulpmiddelen lang={lang} />
+
+{vragen140.length > 0 && (
+<section class="vragen140" data-b2b="home-vragen">
+  <div class="wrap" style="display:block">
+    <h2 class="section-title center">{c.vragen140.title}</h2>
+    <p class="lead center" style="margin:0 0 32px">{c.vragen140.lead}</p>
+    <div class="v140-grid">
+      {vragen140.map((v) => (
+        <a class="v140-card" href={v.href}>
+          <h3>{v.h}</h3>
+          <p>{v.p}</p>
+          <span class="readmore">{c.vragen140.cta} &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+)}
 
 <section class="bg-soft">
   <div class="wrap" style="display:block">
@@ -238,6 +280,24 @@ const faqLd = {
   </div>
 </section>
 
+{nieuw140.length > 0 && c.nieuw140 && (
+<section class="nieuw140 bg-soft">
+  <div class="wrap" style="display:block">
+    <h2 class="section-title center">{c.nieuw140.title}</h2>
+    <p class="lead center" style="margin:0 0 32px">{c.nieuw140.lead}</p>
+    <div class="n140-grid">
+      {nieuw140.map((a) => (
+        <a class="n140-card" href={a.href}>
+          <h3>{a.title}</h3>
+          <span class="readmore">{c.nieuw140.more} &rarr;</span>
+        </a>
+      ))}
+    </div>
+    <div class="center" style="margin-top:28px"><a class="btn btn-light" href={kcHref140}>{c.nieuw140.all}</a></div>
+  </div>
+</section>
+)}
+
 <section class="itc-sec">
   <div class="wrap" style="display:block">
     <div class="itc-bar">
@@ -356,7 +416,13 @@ const faqLd = {
   .glass-head { display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 700; font-size: 15px; margin-bottom: 16px; }
   .glass-head .live { font-size: 11px; font-weight: 700; color: #7ef0c0; display: flex; align-items: center; gap: 6px; }
   .glass-head .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #7ef0c0; box-shadow:none; }
-  .glass-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .glass-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .v140-grid, .n140-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .v140-card, .n140-card { display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #e3e9f2; border-radius: var(--radius); padding: 22px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+  .v140-card:hover, .n140-card:hover { border-color: var(--blue, #037ACB); transform: translateY(-2px); }
+  .v140-card h3, .n140-card h3 { font-size: 18px; margin: 0; }
+  .v140-card p { font-size: 15px; color: #4a5a70; margin: 0; flex: 1; }
+  .n140-card h3 { flex: 1; font-size: 17px; line-height: 1.35; }
   .gs { background: rgba(255,255,255,.06); border-radius: var(--radius); padding: 14px 10px; text-align: center; }
   .gs b { display: block; font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
   .gs span { font-size: 11.5px; color: #bcd0ec; }

@@ -333,4 +333,78 @@ export const homepageContent = {
 
 // Talen zonder eigen tekst in dit bestand worden aangevuld uit
 // src/data/translations-content/<taal>.json. Zie vertaal-inhoud.js.
+// Patch 140 (9 dec 2026, akkoord Floor): cijferbalk met 4 cijfers, onderbouwde
+// rendementsclaim (hrmforce-handboek par. 9.3, Schmidt e.a. 1979), ingangen per
+// HR-vraag (naar de clusterhubs) en de nieuwste werkgeversartikelen.
+const P140 = {
+  nl: {
+    stats: [{ b: "242.000", label: "afnames per jaar" }, { b: "1.200+", label: "organisaties" }, { b: "29", label: "taalversies" }, { b: "4,9", label: "op Google" }],
+    outcome: { statBold: "40% tot 70% van het jaarsalaris", statRest: "is het verschil in opbrengst tussen een goed presterende en een gemiddelde medewerker in dezelfde functie.", note: "Bron: Schmidt, Hunter, McKenzie en Muldrow (1979), Journal of Applied Psychology 64(6). In het hrmforce-handboek rekenen we voorzichtig met 40%." },
+    vragen: { title: "Waar wil je mee aan de slag?", lead: "Kies je HR-vraag en zie welke assessments en aanpak daarbij passen.", cta: "Bekijk de aanpak", items: [
+      { h: "Selectie en werving", p: "Objectief kiezen tussen kandidaten, met een match-score op je eigen functieprofiel." },
+      { h: "Ontwikkeling", p: "Talenten en ontwikkelpunten in kaart, met concrete acties per competentie." },
+      { h: "Leiderschap", p: "Leiderschapspotentieel meten met persoonlijkheid, capaciteiten en 360 graden feedback." },
+      { h: "Teams", p: "Inzicht in rollen en samenwerking, en in wat een team nodig heeft om beter te presteren." } ] },
+    nieuw: { title: "Nieuw in het kenniscentrum", lead: "Praktische artikelen voor werkgevers en HR over selectie, ontwikkeling, leiderschap en teams.", more: "Lees het artikel", all: "Naar het kenniscentrum" },
+  },
+  en: {
+    stats: [{ b: "242,000", label: "assessments a year" }, { b: "1,200+", label: "organisations" }, { b: "29", label: "language versions" }, { b: "4.9", label: "on Google" }],
+    outcome: { statBold: "40% to 70% of the annual salary", statRest: "is the difference in output between a strong performer and an average employee in the same role.", note: "Source: Schmidt, Hunter, McKenzie and Muldrow (1979), Journal of Applied Psychology 64(6). In the hrmforce handbook we take a cautious 40%." },
+    vragen: { title: "What do you want to work on?", lead: "Choose your HR question and see which assessments and approach fit.", cta: "See the approach", items: [
+      { h: "Recruitment and selection", p: "Choose objectively between candidates, with a match score on your own job profile." },
+      { h: "Development", p: "Strengths and development areas mapped, with concrete actions per competency." },
+      { h: "Leadership", p: "Measure leadership potential with personality, ability and 360-degree feedback." },
+      { h: "Teams", p: "Insight into roles and collaboration, and into what a team needs to perform better." } ] },
+    nieuw: { title: "New in the knowledge centre", lead: "Practical articles for employers and HR on selection, development, leadership and teams.", more: "Read the article", all: "Go to the knowledge centre" },
+  },
+  de: {
+    stats: [{ b: "242.000", label: "Tests pro Jahr" }, { b: "1.200+", label: "Organisationen" }, { b: "29", label: "Sprachversionen" }, { b: "4,9", label: "bei Google" }],
+    outcome: { statBold: "40% bis 70% des Jahresgehalts", statRest: "beträgt der Unterschied im Ertrag zwischen einem leistungsstarken und einem durchschnittlichen Mitarbeiter in derselben Funktion.", note: "Quelle: Schmidt, Hunter, McKenzie und Muldrow (1979), Journal of Applied Psychology 64(6). Im hrmforce-Handbuch rechnen wir vorsichtig mit 40%." },
+    vragen: { title: "Woran möchten Sie arbeiten?", lead: "Wählen Sie Ihre HR-Frage und sehen Sie, welche Assessments und welcher Ansatz passen.", cta: "Zum Ansatz", items: [
+      { h: "Auswahl und Recruiting", p: "Objektiv zwischen Kandidaten wählen, mit einem Match-Score auf Ihr eigenes Stellenprofil." },
+      { h: "Entwicklung", p: "Stärken und Entwicklungsfelder im Blick, mit konkreten Maßnahmen je Kompetenz." },
+      { h: "Führung", p: "Führungspotenzial messen mit Persönlichkeit, Fähigkeiten und 360-Grad-Feedback." },
+      { h: "Teams", p: "Einblick in Rollen und Zusammenarbeit und in das, was ein Team braucht, um besser zu arbeiten." } ] },
+    nieuw: { title: "Neu im Wissenszentrum", lead: "Praxisnahe Artikel für Arbeitgeber und HR zu Auswahl, Entwicklung, Führung und Teams.", more: "Artikel lesen", all: "Zum Wissenszentrum" },
+  },
+  fr: {
+    stats: [{ b: "242 000", label: "évaluations par an" }, { b: "1 200+", label: "organisations" }, { b: "29", label: "versions linguistiques" }, { b: "4,9", label: "sur Google" }],
+    outcome: { statBold: "40% à 70% du salaire annuel", statRest: "représente l'écart de rendement entre un collaborateur performant et un collaborateur moyen au même poste.", note: "Source : Schmidt, Hunter, McKenzie et Muldrow (1979), Journal of Applied Psychology 64(6). Dans le manuel hrmforce, nous retenons prudemment 40%." },
+    vragen: { title: "Sur quoi voulez-vous travailler ?", lead: "Choisissez votre question RH et découvrez les évaluations et l'approche adaptées.", cta: "Voir l'approche", items: [
+      { h: "Sélection et recrutement", p: "Choisir objectivement entre candidats, avec un score de correspondance sur votre propre profil de poste." },
+      { h: "Développement", p: "Talents et axes de progrès identifiés, avec des actions concrètes par compétence." },
+      { h: "Leadership", p: "Mesurer le potentiel de leadership avec la personnalité, les aptitudes et le feedback 360°." },
+      { h: "Équipes", p: "Comprendre les rôles et la collaboration, et ce dont une équipe a besoin pour mieux performer." } ] },
+    nieuw: { title: "Nouveau dans le centre de connaissances", lead: "Des articles pratiques pour les employeurs et les RH sur la sélection, le développement, le leadership et les équipes.", more: "Lire l'article", all: "Vers le centre de connaissances" },
+  },
+  es: {
+    stats: [{ b: "242.000", label: "evaluaciones al año" }, { b: "1.200+", label: "organizaciones" }, { b: "29", label: "versiones de idioma" }, { b: "4,9", label: "en Google" }],
+    outcome: { statBold: "Del 40% al 70% del salario anual", statRest: "es la diferencia de rendimiento entre un empleado de alto desempeño y uno medio en el mismo puesto.", note: "Fuente: Schmidt, Hunter, McKenzie y Muldrow (1979), Journal of Applied Psychology 64(6). En el manual de hrmforce calculamos con prudencia un 40%." },
+    vragen: { title: "¿En qué quiere trabajar?", lead: "Elija su pregunta de RR. HH. y vea qué evaluaciones y enfoque encajan.", cta: "Ver el enfoque", items: [
+      { h: "Selección y contratación", p: "Elegir objetivamente entre candidatos, con una puntuación de coincidencia con su propio perfil de puesto." },
+      { h: "Desarrollo", p: "Talentos y áreas de mejora identificados, con acciones concretas por competencia." },
+      { h: "Liderazgo", p: "Medir el potencial de liderazgo con personalidad, aptitudes y feedback 360°." },
+      { h: "Equipos", p: "Conocer los roles y la colaboración, y lo que un equipo necesita para rendir mejor." } ] },
+    nieuw: { title: "Novedades en el centro de conocimiento", lead: "Artículos prácticos para empleadores y RR. HH. sobre selección, desarrollo, liderazgo y equipos.", more: "Leer el artículo", all: "Ir al centro de conocimiento" },
+  },
+  ro: {
+    stats: [{ b: "242.000", label: "evaluări pe an" }, { b: "1.200+", label: "organizații" }, { b: "29", label: "versiuni lingvistice" }, { b: "4,9", label: "pe Google" }],
+    outcome: { statBold: "Între 40% și 70% din salariul anual", statRest: "este diferența de randament dintre un angajat performant și unul mediu pe același post.", note: "Sursa: Schmidt, Hunter, McKenzie și Muldrow (1979), Journal of Applied Psychology 64(6). În manualul hrmforce calculăm prudent cu 40%." },
+    vragen: { title: "La ce vrei să lucrezi?", lead: "Alege întrebarea ta de HR și vezi ce evaluări și ce abordare se potrivesc.", cta: "Vezi abordarea", items: [
+      { h: "Selecție și recrutare", p: "Alegi obiectiv între candidați, cu un scor de potrivire pe propriul profil de post." },
+      { h: "Dezvoltare", p: "Talente și puncte de dezvoltare identificate, cu acțiuni concrete pe competență." },
+      { h: "Leadership", p: "Măsori potențialul de leadership cu personalitate, aptitudini și feedback 360°." },
+      { h: "Echipe", p: "Înțelegi rolurile și colaborarea, și de ce are nevoie o echipă ca să performeze mai bine." } ] },
+    nieuw: { title: "Nou în centrul de cunoștințe", lead: "Articole practice pentru angajatori și HR despre selecție, dezvoltare, leadership și echipe.", more: "Citește articolul", all: "Spre centrul de cunoștințe" },
+  },
+};
+for (const [taal, v] of Object.entries(P140)) {
+  const c = homepageContent[taal];
+  if (!c) continue;
+  c.glass.stats = v.stats;
+  Object.assign(c.outcome, v.outcome);
+  c.vragen140 = v.vragen;
+  c.nieuw140 = v.nieuw;
+}
+
 Object.assign(homepageContent, vulAan(homepageContent));

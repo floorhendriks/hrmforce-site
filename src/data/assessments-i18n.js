@@ -39,7 +39,7 @@ export const assessmentsI18n = {
       extra: "Big Five Personality CanMeds test, especially for healthcare.",
       traits: ["Neuroticism", "Extraversion", "Openness", "Agreeableness", "Conscientiousness"],
       intro: ["This personality test - also called Big Fifty Personality - is based on the Big Five personality theory. This is the most researched and most used personality theory.", "Psychological research has identified five themes that describe someone's personality:"],
-      body: ["In the report the personality profile is translated into competencies - a combination of knowledge, skills and behaviour.", "Discover straight away what the personality of your employees says about their development potential. More than 10,000 professionals preceded you."],
+      body: ["In the report the personality profile is translated into competencies - a combination of knowledge, skills and behaviour.", "Discover straight away what the personality of your employees says about their development potential. More than 1,200 organisations went before you."],
       quote: { heading: "Reliable insight", text: "The Big Fifty Personality is not just a questionnaire, but a scientifically validated foundation. It gives organisations a reliable compass for selection and development.", role: "HR specialist" },
       faq: [
         { q: "What does the Big Fifty Personality questionnaire measure?", a: "Personality based on the internationally recognised Big Five model, supplemented with subfacets for more nuanced insight." },
@@ -567,7 +567,7 @@ export const assessmentsI18n = {
       extra: "Big Five Persönlichkeit CanMeds-Test, speziell für das Gesundheitswesen.",
       traits: ["Neurotizismus", "Extraversion", "Offenheit", "Verträglichkeit", "Gewissenhaftigkeit"],
       intro: ["Dieser Persönlichkeitstest - auch Big Fifty Personality genannt - basiert auf der Big-Five-Persönlichkeitstheorie. Dies ist die am besten erforschte und meistgenutzte Persönlichkeitstheorie.", "Die psychologische Forschung hat fünf Themen identifiziert, mit denen die Persönlichkeit eines Menschen beschrieben wird:"],
-      body: ["Im Bericht wird das Persönlichkeitsprofil in Kompetenzen übersetzt - eine Kombination aus Wissen, Fähigkeiten und Verhalten.", "Entdecken Sie sofort, was die Persönlichkeit Ihrer Mitarbeiter über ihr Entwicklungspotenzial aussagt. Mehr als 10.000 Fachleute sind Ihnen vorausgegangen."],
+      body: ["Im Bericht wird das Persönlichkeitsprofil in Kompetenzen übersetzt - eine Kombination aus Wissen, Fähigkeiten und Verhalten.", "Entdecken Sie sofort, was die Persönlichkeit Ihrer Mitarbeiter über ihr Entwicklungspotenzial aussagt. Mehr als 1.200 Organisationen sind Ihnen vorausgegangen."],
       quote: { heading: "Verlässliche Erkenntnisse", text: "Die Big Fifty Personality ist nicht einfach nur ein Fragebogen, sondern ein wissenschaftlich validiertes Fundament. Sie gibt Organisationen einen verlässlichen Kompass für Auswahl und Entwicklung.", role: "HR-Spezialist" },
       faq: [
         { q: "Was misst der Big Fifty Personality-Fragebogen?", a: "Persönlichkeit auf Basis des international anerkannten Big-Five-Modells, ergänzt um Subfacetten für ein differenzierteres Bild." },
@@ -1095,7 +1095,7 @@ export const assessmentsI18n = {
       extra: "Test Big Five Personnalité CanMeds, spécialement pour le secteur de la santé.",
       traits: ["Névrosisme", "Extraversion", "Ouverture", "Agréabilité", "Conscienciosité"],
       intro: ["Ce test de personnalité - également appelé Big Fifty Personality - repose sur la théorie de personnalité des Big Five. C'est la théorie de personnalité la plus étudiée et la plus utilisée.", "La recherche psychologique a dégagé cinq thèmes qui décrivent la personnalité d'une personne :"],
-      body: ["Dans le rapport, le profil de personnalité est traduit en compétences - une combinaison de connaissances, de compétences et de comportements.", "Découvrez immédiatement ce que la personnalité de vos collaborateurs révèle sur leur potentiel de développement. Plus de 10 000 professionnels vous ont précédé."],
+      body: ["Dans le rapport, le profil de personnalité est traduit en compétences - une combinaison de connaissances, de compétences et de comportements.", "Découvrez immédiatement ce que la personnalité de vos collaborateurs révèle sur leur potentiel de développement. Plus de 1 200 organisations vous ont précédé."],
       quote: { heading: "Un aperçu fiable", text: "Le Big Fifty Personality n'est pas un simple questionnaire, mais un fondement scientifiquement validé. Il offre aux organisations une boussole fiable pour la sélection et le développement.", role: "Spécialiste RH" },
       faq: [
         { q: "Que mesure le questionnaire Big Fifty Personality ?", a: "La personnalité sur la base du modèle Big Five reconnu internationalement, complété par des sous-facettes pour un aperçu plus nuancé." },
@@ -1623,7 +1623,7 @@ export const assessmentsI18n = {
       extra: "Test Big Five Personalidad CanMeds, especial para el sector sanitario.",
       traits: ["Neuroticismo", "Extraversión", "Apertura", "Amabilidad", "Responsabilidad"],
       intro: ["Este test de personalidad - también llamado Big Fifty Personality - se basa en la teoría de personalidad de los Big Five. Es la teoría de personalidad más investigada y utilizada.", "La investigación psicológica ha identificado cinco temas con los que se describe la personalidad de una persona:"],
-      body: ["En el informe, el perfil de personalidad se traduce en competencias - una combinación de conocimientos, habilidades y comportamiento.", "Descubra de inmediato lo que la personalidad de sus empleados dice sobre su potencial de desarrollo. Más de 10.000 profesionales le precedieron."],
+      body: ["En el informe, el perfil de personalidad se traduce en competencias - una combinación de conocimientos, habilidades y comportamiento.", "Descubra de inmediato lo que la personalidad de sus empleados dice sobre su potencial de desarrollo. Más de 1.200 organizaciones le precedieron."],
       quote: { heading: "Información fiable", text: "El Big Fifty Personality no es solo un cuestionario, sino un fundamento validado científicamente. Ofrece a las organizaciones una brújula fiable para la selección y el desarrollo.", role: "Especialista en RRHH" },
       faq: [
         { q: "¿Qué mide el cuestionario Big Fifty Personality?", a: "La personalidad sobre la base del modelo Big Five reconocido internacionalmente, complementado con subfacetas para una visión más matizada." },
@@ -2151,7 +2151,7 @@ export const assessmentsI18n = {
       extra: "Test Big Five Personalitate CanMeds, special pentru domeniul sănătății.",
       traits: ["Nevrotism", "Extraversiune", "Deschidere", "Agreabilitate", "Conștiinciozitate"],
       intro: ["Acest test de personalitate - numit și Big Fifty Personality - se bazează pe teoria personalității Big Five. Este cea mai cercetată și mai utilizată teorie a personalității.", "Cercetarea psihologică a identificat cinci teme care descriu personalitatea unei persoane:"],
-      body: ["În raport, profilul de personalitate este tradus în competențe - o combinație de cunoștințe, abilități și comportament.", "Descoperiți imediat ce spune personalitatea angajaților dumneavoastră despre potențialul lor de dezvoltare. Peste 10.000 de profesioniști v-au precedat."],
+      body: ["În raport, profilul de personalitate este tradus în competențe - o combinație de cunoștințe, abilități și comportament.", "Descoperiți imediat ce spune personalitatea angajaților dumneavoastră despre potențialul lor de dezvoltare. Peste 1.200 de organizații v-au precedat."],
       quote: { heading: "Perspectivă de încredere", text: "Big Fifty Personality nu este doar un chestionar, ci un fundament validat științific. Oferă organizațiilor o busolă de încredere pentru selecție și dezvoltare.", role: "Specialist HR" },
       faq: [
         { q: "Ce măsoară chestionarul Big Fifty Personality?", a: "Personalitatea pe baza modelului Big Five recunoscut internațional, completat cu subfațete pentru o perspectivă mai nuanțată." },

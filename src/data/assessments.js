@@ -18,7 +18,7 @@ export const assessments = [
     extra: "Big Five Persoonlijkheid CanMeds test, speciaal voor de zorg.",
     traits: ["Neuroticisme", "Extraversie", "Openheid", "Aanpassen", "Consciëntieusheid"],
     intro: ["Je kiest een kandidaat na een prettig gesprek. Onder druk blijkt het gedrag heel anders. Moeizame samenwerking, ziekmeldingen of iemand die niet op zijn plek zit, kosten je tijd en geld.", "De Big Fifty Personality-test van hrmforce is gebaseerd op het wetenschappelijk best onderbouwde Big Five-model en laat vóór de aanname zien hoe iemand echt werkt, samenwerkt en zich ontwikkelt. Zo baseer je je keuze op inzicht in plaats van onderbuikgevoel."],
-    body: ["In de rapportage wordt het persoonlijkheidsprofiel vertaald naar competenties: kennis, vaardigheden en gedrag bij elkaar.", "Ontdek direct wat de persoonlijkheid van je medewerkers zegt over hun ontwikkelpotentieel. 10.000+ professionals gingen je voor."],
+    body: ["In de rapportage wordt het persoonlijkheidsprofiel vertaald naar competenties: kennis, vaardigheden en gedrag bij elkaar.", "Ontdek direct wat de persoonlijkheid van je medewerkers zegt over hun ontwikkelpotentieel. Ruim 1.200 organisaties gingen je voor."],
     quote: { heading: "Onderbouwd inzicht", text: "De Big Fifty Personality rust op een wetenschappelijk gevalideerd fundament. Het geeft organisaties een vast kompas voor selectie en ontwikkeling.", author: "Floor Hendriks", role: "HR specialist", initials: "FH" },
     faq: [
       { q: "Wat meet de Big Fifty Personality-vragenlijst?", a: "Persoonlijkheid op basis van het internationaal erkende Big Five-model, aangevuld met subfacetten voor genuanceerder inzicht." },

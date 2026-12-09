@@ -220,6 +220,56 @@ tarievenContent.ro.ctaBand = { title: "Aveți altă întrebare?", text: "Echipa 
 // De brontalen beginnen hierboven als clone(nl) en worden daarna veld voor veld
 // overschreven. Wat niet is overschreven, zoals de hele vergelijkingstabel en de
 // onboardingstappen, bleef Nederlands. vulRest haalt daar alsnog de vertaling bij.
+// Patch 140 (9 dec 2026, akkoord Floor): Pro "op maat", losse prijzen en staffel
+// vanaf 10 stuks, keuzehulp onder 25 medewerkers, 3 extra veelgestelde vragen.
+const P140 = {
+  nl: { pro: ["Op maat", "op basis van de gekozen modules"], note: "Losse afname per kandidaat: persoonlijkheidstest €94,-, capaciteitentest €64,-, 360 graden feedback €94,-. Vanaf 10 stuks geldt een staffelprijs in overleg. ",
+    tier: ["Minder dan 25", "Bij <b>minder dan 25 medewerkers</b> is losse afname meestal het handigst: geen vaste kosten, je betaalt per kandidaat. Vanaf 10 afnames geldt een staffelprijs."],
+    faqs: [
+      { q: "Kan ik assessments afnemen zonder abonnement?", a: "Ja. Je kunt per assessment afnemen zonder vaste kosten. Een persoonlijkheidstest kost €94,-, een capaciteitentest €64,- en een 360 graden feedback €94,- per kandidaat. Draai je meerdere trajecten per jaar, dan is een jaarlicentie met eigen portal meestal voordeliger." },
+      { q: "Is er korting bij grotere aantallen?", a: "Ja. Vanaf 10 afnames geldt een staffelprijs. Die stemmen we in overleg af, afhankelijk van het aantal en de assessments die je inzet." },
+      { q: "Zijn er extra kosten?", a: "Bij losse afname betaal je alleen per kandidaat. Bij een jaarlicentie komen er eenmalige inrichtingskosten bij, afhankelijk van het onboardingpakket: Light is gratis, Basic kost vanaf €1.750,- en Pro vanaf €3.750,-." } ] },
+  en: { pro: ["Custom", "based on the modules you choose"], note: "Single use per candidate: personality test €94, ability test €64, 360-degree feedback €94. From 10 units a volume price applies, by arrangement. ",
+    tier: ["Under 25", "With <b>fewer than 25 employees</b> single use is usually easiest: no fixed costs, you pay per candidate. From 10 assessments a volume price applies."],
+    faqs: [
+      { q: "Can I use assessments without a subscription?", a: "Yes. You can buy per assessment with no fixed costs. A personality test costs €94, an ability test €64 and a 360-degree feedback €94 per candidate. If you run several projects a year, an annual licence with your own portal is usually better value." },
+      { q: "Is there a discount for larger volumes?", a: "Yes. From 10 assessments a volume price applies. We agree it with you, depending on the number and the assessments you use." },
+      { q: "Are there any extra costs?", a: "With single use you only pay per candidate. An annual licence adds a one-off setup fee depending on the onboarding package: Light is free, Basic starts at €1,750 and Pro at €3,750." } ] },
+  de: { pro: ["Individuell", "je nach gewählten Modulen"], note: "Einzelabnahme pro Kandidat: Persönlichkeitstest 94 €, Fähigkeitstest 64 €, 360-Grad-Feedback 94 €. Ab 10 Stück gilt ein Staffelpreis nach Absprache. ",
+    tier: ["Unter 25", "Bei <b>weniger als 25 Mitarbeitern</b> ist die Einzelabnahme meist am einfachsten: keine Fixkosten, Sie zahlen pro Kandidat. Ab 10 Tests gilt ein Staffelpreis."],
+    faqs: [
+      { q: "Kann ich Assessments ohne Abonnement nutzen?", a: "Ja. Sie können einzelne Assessments ohne Fixkosten bestellen. Ein Persönlichkeitstest kostet 94 €, ein Fähigkeitstest 64 € und ein 360-Grad-Feedback 94 € pro Kandidat. Bei mehreren Projekten pro Jahr ist eine Jahreslizenz mit eigenem Portal meist günstiger." },
+      { q: "Gibt es Rabatt bei größeren Mengen?", a: "Ja. Ab 10 Tests gilt ein Staffelpreis. Diesen stimmen wir mit Ihnen ab, je nach Anzahl und eingesetzten Assessments." },
+      { q: "Fallen zusätzliche Kosten an?", a: "Bei der Einzelabnahme zahlen Sie nur pro Kandidat. Bei einer Jahreslizenz kommen einmalige Einrichtungskosten je nach Onboarding-Paket hinzu: Light ist kostenlos, Basic ab 1.750 € und Pro ab 3.750 €." } ] },
+  fr: { pro: ["Sur mesure", "selon les modules choisis"], note: "Achat à l'unité par candidat : test de personnalité 94 €, test d'aptitudes 64 €, feedback 360° 94 €. À partir de 10 unités, un tarif dégressif s'applique, sur accord. ",
+    tier: ["Moins de 25", "Avec <b>moins de 25 collaborateurs</b>, l'achat à l'unité est généralement le plus simple : pas de frais fixes, vous payez par candidat. À partir de 10 évaluations, un tarif dégressif s'applique."],
+    faqs: [
+      { q: "Puis-je utiliser des évaluations sans abonnement ?", a: "Oui. Vous pouvez acheter à l'unité, sans frais fixes. Un test de personnalité coûte 94 €, un test d'aptitudes 64 € et un feedback 360° 94 € par candidat. Si vous menez plusieurs projets par an, une licence annuelle avec votre propre portail est généralement plus avantageuse." },
+      { q: "Y a-t-il une remise pour de plus grands volumes ?", a: "Oui. À partir de 10 évaluations, un tarif dégressif s'applique. Nous le convenons avec vous, selon le nombre et les évaluations utilisées." },
+      { q: "Y a-t-il des frais supplémentaires ?", a: "À l'unité, vous ne payez que par candidat. Une licence annuelle comporte des frais de mise en place uniques selon le pack d'onboarding : Light est gratuit, Basic à partir de 1 750 € et Pro à partir de 3 750 €." } ] },
+  es: { pro: ["A medida", "según los módulos elegidos"], note: "Compra suelta por candidato: test de personalidad 94 €, test de aptitudes 64 €, feedback 360° 94 €. A partir de 10 unidades se aplica un precio escalonado, a convenir. ",
+    tier: ["Menos de 25", "Con <b>menos de 25 empleados</b> la compra suelta suele ser lo más práctico: sin costes fijos, paga por candidato. A partir de 10 evaluaciones se aplica un precio escalonado."],
+    faqs: [
+      { q: "¿Puedo usar evaluaciones sin suscripción?", a: "Sí. Puede comprar evaluaciones sueltas sin costes fijos. Un test de personalidad cuesta 94 €, un test de aptitudes 64 € y un feedback 360° 94 € por candidato. Si realiza varios procesos al año, una licencia anual con portal propio suele salir más a cuenta." },
+      { q: "¿Hay descuento por volumen?", a: "Sí. A partir de 10 evaluaciones se aplica un precio escalonado. Lo acordamos con usted según el número y las evaluaciones que utilice." },
+      { q: "¿Hay costes adicionales?", a: "En la compra suelta solo paga por candidato. Una licencia anual incluye un coste único de configuración según el paquete de onboarding: Light es gratuito, Basic desde 1.750 € y Pro desde 3.750 €." } ] },
+  ro: { pro: ["Personalizat", "în funcție de modulele alese"], note: "Achiziție individuală per candidat: test de personalitate 94 €, test de aptitudini 64 €, feedback 360° 94 €. De la 10 bucăți se aplică un preț în trepte, prin acord. ",
+    tier: ["Sub 25", "La <b>mai puțin de 25 de angajați</b>, achiziția individuală este de obicei cea mai simplă: fără costuri fixe, plătiți per candidat. De la 10 evaluări se aplică un preț în trepte."],
+    faqs: [
+      { q: "Pot folosi evaluări fără abonament?", a: "Da. Puteți cumpăra evaluări individuale fără costuri fixe. Un test de personalitate costă 94 €, un test de aptitudini 64 € și un feedback 360° 94 € per candidat. Dacă derulați mai multe procese pe an, o licență anuală cu portal propriu este de obicei mai avantajoasă." },
+      { q: "Există reducere pentru volume mai mari?", a: "Da. De la 10 evaluări se aplică un preț în trepte. Îl stabilim împreună, în funcție de număr și de evaluările folosite." },
+      { q: "Există costuri suplimentare?", a: "La achiziția individuală plătiți doar per candidat. La o licență anuală se adaugă un cost unic de configurare, în funcție de pachetul de onboarding: Light este gratuit, Basic de la 1.750 € și Pro de la 3.750 €." } ] },
+};
+for (const [taal, v] of Object.entries(P140)) {
+  const t = tarievenContent[taal];
+  if (!t) continue;
+  t.plans[2].price = v.pro[0]; t.plans[2].priceFrom = false; t.plans[2].priceNote = v.pro[1];
+  t.plansNote = v.note + t.plansNote;
+  t.fit.tiers = [v.tier[0], ...t.fit.tiers];
+  t.fit.out = [v.tier[1], ...t.fit.out];
+  t.faqs = [...t.faqs, ...v.faqs];
+}
+
 for (const taal of ["en", "de", "fr", "es", "ro"]) {
   tarievenContent[taal] = vulRest(tarievenContent[taal], tarievenContent.nl, taal);
 }
@@ -227,3 +277,16 @@ for (const taal of ["en", "de", "fr", "es", "ro"]) {
 // Talen zonder eigen tekst in dit bestand worden aangevuld uit
 // src/data/translations-content/<taal>.json. Zie vertaal-inhoud.js.
 Object.assign(tarievenContent, vulAan(tarievenContent));
+// Patch 140: overal 36+ vragenlijsten (gelijk aan de homepage).
+const _n140 = (s) => (typeof s === "string" ? s.replace(/\b37\b/g, "36+") : s);
+for (const t of Object.values(tarievenContent)) {
+  for (const p of t.plans || []) for (const g of p.groups || []) g.items = g.items.map(_n140);
+  for (const r of (t.compare && t.compare.rows) || []) { r.pay = _n140(r.pay); r.adv = _n140(r.adv); r.pro = _n140(r.pro); }
+}
+// De brontalen toonden hier nog Nederlands ("37 vragenlijsten"); nu in de eigen taal.
+const _v140 = { en: ["36+ questionnaires", "36+ + custom"], de: ["36+ Fragebögen", "36+ + individuell"], fr: ["36+ questionnaires", "36+ + sur mesure"], es: ["36+ cuestionarios", "36+ + a medida"], ro: ["36+ chestionare", "36+ + personalizat"] };
+for (const [taal, [vl, mw]] of Object.entries(_v140)) {
+  const t = tarievenContent[taal]; if (!t) continue;
+  for (const p of t.plans || []) for (const g of p.groups || []) g.items = g.items.map((s) => (s === "36+ vragenlijsten" ? vl : s));
+  for (const r of (t.compare && t.compare.rows) || []) if (r.adv === "36+ + maatwerk") r.adv = mw;
+}
