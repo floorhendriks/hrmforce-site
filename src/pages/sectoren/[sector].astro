@@ -12,7 +12,10 @@ export async function getStaticPaths() {
   return Object.entries(SECTORPAGINAS).map(([sector, s]) => ({ params: { sector }, props: { s } }));
 }
 
-const { s } = Astro.props;
+const { s: s150 } = Astro.props;
+// Patch 150 (akkoord Floor 14 dec): extra veelgestelde vragen op de branchepagina zorg (NL).
+const ZORG_FAQ_150 = [{"q": "Welke assessments passen bij verpleegkundigen en verzorgenden?", "a": "Zorgorganisaties combineren meestal een persoonlijkheidstest, zoals de Big Five, met de Mentale veerkracht scan. Zo zie je hoe iemand omgaat met werkdruk, onregelmatige diensten en emotioneel zware situaties."}, {"q": "Hoe lang duurt een assessment voor een kandidaat in de zorg?", "a": "De meeste combinaties vul je online in, meestal binnen een half uur. Dat kan thuis, op elk apparaat en op een moment dat past naast de diensten."}, {"q": "Kun je assessments ook inzetten voor huidige medewerkers?", "a": "Ja. Met de Duurzame Inzetbaarheid Scan en 360 graden feedback zie je waar medewerkers staan en wat ze nodig hebben om gezond en met plezier te blijven werken. Dat helpt bij behoud en bij het gesprek over ontwikkeling."}, {"q": "Wat kost een assessment voor een zorgorganisatie?", "a": "Je betaalt per afname, of je kiest een eigen portal met een vast aantal afnames per jaar. Op de pagina tarieven zie je de prijzen; in een demo krijg je een voorstel op maat."}];
+const s = Astro.params.sector === "zorg" ? { ...s150, faq: [...(s150.faq || []), ...ZORG_FAQ_150] } : s150;
 const lang = "nl";
 const ui = SECTOR_UI[lang];
 const L = (pad) => navHref(pad, lang, validPaths);
