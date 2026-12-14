@@ -806,7 +806,18 @@ export const EXACT = {"/assessments/cognitieve-test/":["/assessments/ability-sca
 "/de/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/de/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
 "/fr/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/fr/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
 "/es/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/es/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
-"/ro/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/ro/kenniscentrum/big-five-persoonlijkheidsmodel/",301]};
+"/ro/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/":["/ro/kenniscentrum/big-five-persoonlijkheidsmodel/",301],
+"/de/lehrreiche-videos/":["/de/support/",301],
+"/de/wochentliches-update/":["/de/kenniscentrum/",301],
+"/ro/leadership-ro/":["/ro/assessments/leiderschapstest/",301],
+"/ro/evaluari/big-fifty-personality/":["/ro/assessments/big-five/",301],
+"/ro/noutati/":["/ro/kenniscentrum/",301],
+"/ro/dezvoltare/":["/ro/hrm-oplossingen/development/",301],
+"/ro/competente/":["/ro/kenniscentrum/",301],
+"/es/pagina-de-compra/":["/es/shop/",301],
+"/es/consulte/":["/es/advies/",301],
+"/en/winkelwagen/":["/en/shop/",301],
+"/tvo_tags/360-graden-feedback/":["/assessments/360-graden-feedback/",301]};
 export const WILD = [["/pl/skills-framework/","/en/skills-framework/:splat",301],
 ["/da/skills-framework/","/en/skills-framework/:splat",301],
 ["/sv/skills-framework/","/en/skills-framework/:splat",301],
@@ -895,4 +906,7 @@ export const WILD = [["/pl/skills-framework/","/en/skills-framework/:splat",301]
 ["/winkel","/shop/",301],
 ["/es/advies/advies_categorieen/","/es/advies/",301],
 ["/ro/produs/","/ro/shop/",301],
-["/producto/","/es/shop/",301]];
+["/producto/","/es/shop/",301],
+["/ro/evaluari/","/ro/assessment-overzicht/",301],
+["/partner/","/partners/",301],
+["/tvo_tags/","/kenniscentrum/",301]];

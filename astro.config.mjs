@@ -1,6 +1,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { languages } from './src/i18n/ui.js';
+import fs from 'node:fs';
+
+// Paden die met een exacte regel in src/data/redirects.txt doorverwijzen, horen
+// niet in de sitemap: Search Console meldt ze anders als "Page with redirect".
+const DOORVERWEZEN = new Set(
+  fs.readFileSync('./src/data/redirects.txt', 'utf8').split('\n')
+    .map((r) => r.trim()).filter((r) => r && !r.startsWith('#'))
+    .map((r) => r.split(/\s+/)[0]).filter((b) => !b.includes('*'))
+    .map((b) => b.replace(/\/$/, '')),
+);
 
 export default defineConfig({
   site: 'https://hrmforce.com',
@@ -24,7 +34,8 @@ export default defineConfig({
         !/\/skills-framework\/(match-calculator|matchcalculator)\/[^/]+\/?$/.test(page) &&
         !/\/(bestelling-gelukt|afrekenen|invoices)\/?$/.test(page) &&
         !/\/assessor\//.test(page) &&
-        !/\/kenniscentrum\/wekelijkse-update\//.test(page),
+        !/\/kenniscentrum\/wekelijkse-update\//.test(page) &&
+        !DOORVERWEZEN.has(new URL(page).pathname.replace(/\/$/, '')),
     }),
   ],
   i18n: {

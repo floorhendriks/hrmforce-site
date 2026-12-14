@@ -59,7 +59,7 @@ export function exacteRedirect(pathname) {
 // /lead en de formulier-API's nemen alleen POST aan; een GET (van Google) is geen
 // pagina. /upload/ bevatte videofragmenten van de oude site.
 export const ALLEEN_POST = /^\/(lead|api\/aanvraag|api\/oefentest|api\/oefenmateriaal|api\/korting|api\/assessor-ondertekenen)\/?$/;
-const WP_WEG = /^\/upload\/|^\/(wp-admin|wp-includes|wp-json|wp-content\/(plugins|themes|cache|upgrade|uploads\/complianz))(\/|$)|^\/(xmlrpc\.php|wp-login\.php|wp-cron\.php)$/i;
+const WP_WEG = /^\/upload\/|^(?:\/[a-z]{2})?\/(wp-admin|wp-includes|wp-json|wp-content\/(plugins|themes|cache|upgrade|uploads\/complianz))(\/|$)|^\/(xmlrpc\.php|wp-login\.php|wp-cron\.php)$/i;
 const GONE = { naar: null, code: 410 };
 
 // Een pad oplossen tot een bestaande bestemming: exacte regel, bestaande pagina,
@@ -78,6 +78,26 @@ export async function terugvalRedirect(pathname, bestaat, diepte = 0) {
   const taal = taalVan(p);
 
   if (WP_WEG.test(p) || ALLEEN_POST.test(p)) return GONE;
+  // Losse regex- of sjabloontekens in een pad (/^.{8,}$/, banner-{id}) zijn
+  // restanten van WordPress-scripts, geen pagina's.
+  if (/[\^$|{}]/.test(p)) return GONE;
+
+  // Oude "over ons"-pagina per taal: /it/hrmforce/ -> /it/over-ons/.
+  if (/^(?:\/[a-z]{2})?\/hrmforce\/?$/.test(p)) return { naar: metTaal(taal, "/over-ons/"), code: 301 };
+
+  // Oude adviescategorieën in elke taal: /es/advies_categorieen/assessment/ -> /es/advies/.
+  if (/^(?:\/[a-z]{2})?\/advies_categorieen(\/|$)/.test(p)) return { naar: metTaal(taal, "/advies/"), code: 301 };
+
+  // Oude productpagina's onder vertaalde mapnamen (/produkt/, /produs/, /produit/,
+  // /producto/): naar de assessmentpagina met dezelfde slug, anders de shop.
+  const prod = p.match(/^(?:\/[a-z]{2})?\/(?:produkt|produs|produit|producto|prodotto)\/([^/]+)\/?$/);
+  if (prod) {
+    const kandidaat = metTaal(taal, `/assessments/${prod[1]}/`);
+    const e = exacteRedirect(kandidaat);
+    if (e) return e;
+    if (await bestaat(kandidaat)) return { naar: kandidaat, code: 301 };
+    return { naar: metTaal(taal, "/shop/"), code: 301 };
+  }
   if (p.includes("*")) return { naar: metTaal(taal, "/"), code: 301 };
 
   // Oude uploads: de bestanden die we bewaard hebben staan onder /media/.

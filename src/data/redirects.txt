@@ -992,3 +992,19 @@
 /fr/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/ /fr/kenniscentrum/big-five-persoonlijkheidsmodel/ 301
 /es/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/ /es/kenniscentrum/big-five-persoonlijkheidsmodel/ 301
 /ro/kenniscentrum/ontwikkeling/big-5-persoonlijkheidskenmerken/ /ro/kenniscentrum/big-five-persoonlijkheidsmodel/ 301
+
+# Search Console 14-12-2026: echte 404's uit het indexeringsrapport.
+/de/lehrreiche-videos/ /de/support/ 301
+/de/wochentliches-update/ /de/kenniscentrum/ 301
+/ro/leadership-ro/ /ro/assessments/leiderschapstest/ 301
+/ro/evaluari/big-fifty-personality/ /ro/assessments/big-five/ 301
+/ro/evaluari/* /ro/assessment-overzicht/ 301
+/ro/noutati/ /ro/kenniscentrum/ 301
+/ro/dezvoltare/ /ro/hrm-oplossingen/development/ 301
+/ro/competente/ /ro/kenniscentrum/ 301
+/es/pagina-de-compra/ /es/shop/ 301
+/es/consulte/ /es/advies/ 301
+/en/winkelwagen/ /en/shop/ 301
+/partner/* /partners/ 301
+/tvo_tags/360-graden-feedback/ /assessments/360-graden-feedback/ 301
+/tvo_tags/* /kenniscentrum/ 301
