@@ -22,8 +22,8 @@ export const homepageContent = {
     meta: { title: "Online assessments en talentmanagement software | hrmforce", description: "De talentmanagement software van hrmforce helpt HR-managers wereldwijd meer rendement halen uit medewerkers. Wetenschappelijk gevalideerde online assessments." },
     sticky: { text: "ontdek vrijblijvend welke aanpak past bij jouw HR-vraag.", ghost: "Bekijk assessments", primary: "Plan een gratis demo" },
     hero: { eyebrow: "Talentmanagement software", h1pre: "Neem betere beslissingen over ", h1em: "mensen", h1post: "", sub: "Onderbouwd, snel en objectief. Wetenschappelijk gevalideerde assessments voor selectie, ontwikkeling en teams.", ctaPrimary: "Plan een gratis demo", ctaGhost: "Bekijk alle assessments", micro: "Binnen 24 uur reactie", chooseLabel: "Waar ben je naar op zoek?", chooseSelect: "Ik wil selecteren", chooseDevelop: "Ik wil ontwikkelen", badges: ["Gevalideerd", "NIP-psychologen", "AVG-proof (EU)"], trustlink: "Zo borgen we validiteit en AVG" },
-    glass: { head: "Competentieprofiel", live: "live data", stats: [{ b: "242.000", label: "tests afgelopen jaar" }, { b: "1.200+", label: "organisaties" }, { b: "4,9", label: "beoordeling" }], bars: [{ label: "Persoonlijkheid", w: "86%" }, { label: "Drijfveren", w: "72%" }, { label: "Cognitief", w: "64%" }, { label: "Potentieel", w: "91%" }], foot: "↑ Ontwikkeltrend · match met functie <b>88%</b>" },
-    metrics: [{ big: "242.000", label: "tests afgelopen jaar" }, { big: "1.200+", label: "organisaties" }, { big: "4,9/5", label: "klantbeoordeling" }, { big: "20+ jaar", label: "ervaring" }],
+    glass: { head: "Competentieprofiel", live: "live data", stats: [{ b: "242.000", label: "tests afgelopen jaar" }, { b: "1.200+", label: "organisaties" }, { b: "4,8", label: "beoordeling" }], bars: [{ label: "Persoonlijkheid", w: "86%" }, { label: "Drijfveren", w: "72%" }, { label: "Cognitief", w: "64%" }, { label: "Potentieel", w: "91%" }], foot: "↑ Ontwikkeltrend · match met functie <b>88%</b>" },
+    metrics: [{ big: "242.000", label: "tests afgelopen jaar" }, { big: "1.200+", label: "organisaties" }, { big: "4,8/5", label: "klantbeoordeling" }, { big: "20+ jaar", label: "ervaring" }],
     proof: { trustedBy: "Vertrouwd door 1.200+ organisaties", sectorLine: "Van overheid en banken tot zorg, onderwijs en industrie, 1.200+ organisaties kiezen hrmforce." },
     spotlight: { caption: "Tevreden klant · Google-review" },
     reviews: [
@@ -74,8 +74,8 @@ export const homepageContent = {
     meta: { title: "Talent management software | Assessments | hrmforce", description: "hrmforce talent management software helps HR managers worldwide get more out of their people. Scientifically validated online assessments." },
     sticky: { text: "discover which approach fits your HR question, no strings attached.", ghost: "View assessments", primary: "Book a free demo" },
     hero: { eyebrow: "Talent management software", h1pre: "Make better decisions about ", h1em: "people", h1post: "", sub: "Grounded, fast and objective. Scientifically validated assessments for selection, development and teams.", ctaPrimary: "Book a free demo", ctaGhost: "View all assessments", micro: "Reply within 24 hours", chooseLabel: "What are you looking for?", chooseSelect: "I want to select", chooseDevelop: "I want to develop", badges: ["Validated", "NIP psychologists", "GDPR-proof (EU)"], trustlink: "How we safeguard quality & GDPR" },
-    glass: { head: "Competency profile", live: "live data", stats: [{ b: "242,000", label: "tests last year" }, { b: "1,200+", label: "organisations" }, { b: "4.9", label: "rating" }], bars: [{ label: "Personality", w: "86%" }, { label: "Drives", w: "72%" }, { label: "Cognitive", w: "64%" }, { label: "Potential", w: "91%" }], foot: "↑ Development trend · job match <b>88%</b>" },
-    metrics: [{ big: "242,000", label: "tests last year" }, { big: "1,200+", label: "organisations" }, { big: "4.9/5", label: "customer rating" }, { big: "20+ yrs", label: "experience" }],
+    glass: { head: "Competency profile", live: "live data", stats: [{ b: "242,000", label: "tests last year" }, { b: "1,200+", label: "organisations" }, { b: "4.8", label: "rating" }], bars: [{ label: "Personality", w: "86%" }, { label: "Drives", w: "72%" }, { label: "Cognitive", w: "64%" }, { label: "Potential", w: "91%" }], foot: "↑ Development trend · job match <b>88%</b>" },
+    metrics: [{ big: "242,000", label: "tests last year" }, { big: "1,200+", label: "organisations" }, { big: "4.8/5", label: "customer rating" }, { big: "20+ yrs", label: "experience" }],
     proof: { trustedBy: "Trusted by 1,200+ organisations", sectorLine: "From government and banks to healthcare, education and industry, 1,200+ organisations choose hrmforce." },
     spotlight: { caption: "Satisfied customer · Google review" },
     reviews: [
@@ -126,8 +126,8 @@ export const homepageContent = {
     meta: { title: "Talentmanagement-Software | Assessments | hrmforce", description: "Die Talentmanagement-Software von hrmforce hilft HR-Managern, mehr aus ihren Mitarbeitern herauszuholen. Wissenschaftlich validierte Online-Assessments." },
     sticky: { text: "finden Sie unverbindlich heraus, welcher Ansatz zu Ihrer HR-Frage passt.", ghost: "Assessments ansehen", primary: "Kostenlose Demo" },
     hero: { eyebrow: "Talentmanagement-Software", h1pre: "Bessere Entscheidungen über ", h1em: "Menschen", h1post: "", sub: "Fundiert, schnell und objektiv. Wissenschaftlich validierte Assessments für Auswahl, Entwicklung und Teams.", ctaPrimary: "Kostenlose Demo anfragen", ctaGhost: "Alle Assessments ansehen", micro: "Antwort binnen 24 Stunden", chooseLabel: "Wonach suchen Sie?", chooseSelect: "Ich möchte auswählen", chooseDevelop: "Ich möchte entwickeln", badges: ["Validiert", "NIP-Psychologen", "DSGVO-konform (EU)"], trustlink: "So sichern wir Qualität & DSGVO" },
-    glass: { head: "Kompetenzprofil", live: "Live-Daten", stats: [{ b: "242.000", label: "Tests letztes Jahr" }, { b: "1.200+", label: "Organisationen" }, { b: "4,9", label: "Bewertung" }], bars: [{ label: "Persönlichkeit", w: "86%" }, { label: "Antriebe", w: "72%" }, { label: "Kognitiv", w: "64%" }, { label: "Potenzial", w: "91%" }], foot: "↑ Entwicklungstrend · Passung <b>88%</b>" },
-    metrics: [{ big: "242.000", label: "Tests letztes Jahr" }, { big: "1.200+", label: "Organisationen" }, { big: "4,9/5", label: "Kundenbewertung" }, { big: "20+ Jahre", label: "Erfahrung" }],
+    glass: { head: "Kompetenzprofil", live: "Live-Daten", stats: [{ b: "242.000", label: "Tests letztes Jahr" }, { b: "1.200+", label: "Organisationen" }, { b: "4,8", label: "Bewertung" }], bars: [{ label: "Persönlichkeit", w: "86%" }, { label: "Antriebe", w: "72%" }, { label: "Kognitiv", w: "64%" }, { label: "Potenzial", w: "91%" }], foot: "↑ Entwicklungstrend · Passung <b>88%</b>" },
+    metrics: [{ big: "242.000", label: "Tests letztes Jahr" }, { big: "1.200+", label: "Organisationen" }, { big: "4,8/5", label: "Kundenbewertung" }, { big: "20+ Jahre", label: "Erfahrung" }],
     proof: { trustedBy: "Vertraut von 1.200+ Organisationen", sectorLine: "Von Behörden und Banken bis zu Gesundheit, Bildung und Industrie, 1.200+ Organisationen wählen hrmforce." },
     spotlight: { caption: "Zufriedener Kunde · Google-Bewertung" },
     reviews: [
@@ -178,8 +178,8 @@ export const homepageContent = {
     meta: { title: "Logiciel de gestion des talents | Évaluations | hrmforce", description: "Le logiciel de gestion des talents de hrmforce aide les responsables RH à tirer le meilleur de leurs collaborateurs. Évaluations en ligne scientifiquement validées." },
     sticky: { text: "découvrez sans engagement l'approche adaptée à votre besoin RH.", ghost: "Voir les évaluations", primary: "Démo gratuite" },
     hero: { eyebrow: "Logiciel de gestion des talents", h1pre: "Prenez de meilleures décisions sur les ", h1em: "personnes", h1post: "", sub: "Fondé, rapide et objectif. Des évaluations scientifiquement validées pour la sélection, le développement et les équipes.", ctaPrimary: "Demander une démo gratuite", ctaGhost: "Voir toutes les évaluations", micro: "Réponse sous 24 heures", chooseLabel: "Que recherchez-vous ?", chooseSelect: "Je veux sélectionner", chooseDevelop: "Je veux développer", badges: ["Validé", "Psychologues NIP", "Conforme RGPD (UE)"], trustlink: "Comment nous garantissons qualité & RGPD" },
-    glass: { head: "Profil de compétences", live: "données en direct", stats: [{ b: "242 000", label: "tests l\u2019an dernier" }, { b: "1 200+", label: "organisations" }, { b: "4,9", label: "note" }], bars: [{ label: "Personnalité", w: "86%" }, { label: "Motivations", w: "72%" }, { label: "Cognitif", w: "64%" }, { label: "Potentiel", w: "91%" }], foot: "↑ Tendance de développement · adéquation <b>88%</b>" },
-    metrics: [{ big: "242 000", label: "tests l\u2019an dernier" }, { big: "1 200+", label: "organisations" }, { big: "4,9/5", label: "note clients" }, { big: "20+ ans", label: "d'expérience" }],
+    glass: { head: "Profil de compétences", live: "données en direct", stats: [{ b: "242 000", label: "tests l\u2019an dernier" }, { b: "1 200+", label: "organisations" }, { b: "4,8", label: "note" }], bars: [{ label: "Personnalité", w: "86%" }, { label: "Motivations", w: "72%" }, { label: "Cognitif", w: "64%" }, { label: "Potentiel", w: "91%" }], foot: "↑ Tendance de développement · adéquation <b>88%</b>" },
+    metrics: [{ big: "242 000", label: "tests l\u2019an dernier" }, { big: "1 200+", label: "organisations" }, { big: "4,8/5", label: "note clients" }, { big: "20+ ans", label: "d'expérience" }],
     proof: { trustedBy: "La confiance de 1 200+ organisations", sectorLine: "Du secteur public et bancaire à la santé, l'éducation et l'industrie, 1 200+ organisations choisissent hrmforce." },
     spotlight: { caption: "Client satisfait · avis Google" },
     reviews: [
@@ -230,8 +230,8 @@ export const homepageContent = {
     meta: { title: "Software de gestión del talento | Evaluaciones | hrmforce", description: "El software de gestión del talento de hrmforce ayuda a los responsables de RR. HH. a sacar más partido a sus empleados. Evaluaciones online validadas científicamente." },
     sticky: { text: "descubra sin compromiso qué enfoque encaja con su reto de RR. HH.", ghost: "Ver evaluaciones", primary: "Solicitar una demo" },
     hero: { eyebrow: "Software de gestión del talento", h1pre: "Tome mejores decisiones sobre las ", h1em: "personas", h1post: "", sub: "Fundamentado, rápido y objetivo. Evaluaciones validadas científicamente para selección, desarrollo y equipos.", ctaPrimary: "Solicitar una demo gratuita", ctaGhost: "Ver todas las evaluaciones", micro: "Respuesta en 24 horas", chooseLabel: "¿Qué está buscando?", chooseSelect: "Quiero seleccionar", chooseDevelop: "Quiero desarrollar", badges: ["Validado", "Psicólogos NIP", "Cumple el RGPD (UE)"], trustlink: "Cómo garantizamos calidad y RGPD" },
-    glass: { head: "Perfil de competencias", live: "datos en directo", stats: [{ b: "242.000", label: "tests el año pasado" }, { b: "1.200+", label: "organizaciones" }, { b: "4,9", label: "valoración" }], bars: [{ label: "Personalidad", w: "86%" }, { label: "Motivaciones", w: "72%" }, { label: "Cognitivo", w: "64%" }, { label: "Potencial", w: "91%" }], foot: "↑ Tendencia de desarrollo · ajuste <b>88%</b>" },
-    metrics: [{ big: "242.000", label: "tests el año pasado" }, { big: "1.200+", label: "organizaciones" }, { big: "4,9/5", label: "valoración de clientes" }, { big: "20+ años", label: "de experiencia" }],
+    glass: { head: "Perfil de competencias", live: "datos en directo", stats: [{ b: "242.000", label: "tests el año pasado" }, { b: "1.200+", label: "organizaciones" }, { b: "4,8", label: "valoración" }], bars: [{ label: "Personalidad", w: "86%" }, { label: "Motivaciones", w: "72%" }, { label: "Cognitivo", w: "64%" }, { label: "Potencial", w: "91%" }], foot: "↑ Tendencia de desarrollo · ajuste <b>88%</b>" },
+    metrics: [{ big: "242.000", label: "tests el año pasado" }, { big: "1.200+", label: "organizaciones" }, { big: "4,8/5", label: "valoración de clientes" }, { big: "20+ años", label: "de experiencia" }],
     proof: { trustedBy: "La confianza de 1.200+ organizaciones", sectorLine: "Desde la administración y la banca hasta la sanidad, la educación y la industria, 1.200+ organizaciones eligen hrmforce." },
     spotlight: { caption: "Cliente satisfecho · reseña de Google" },
     reviews: [
@@ -282,8 +282,8 @@ export const homepageContent = {
     meta: { title: "Software de management al talentelor | Evaluări | hrmforce", description: "Software-ul de management al talentelor de la hrmforce ajută managerii de HR să obțină mai mult de la angajați. Evaluări online validate științific." },
     sticky: { text: "descoperiți fără obligații ce abordare se potrivește nevoii dvs. de HR.", ghost: "Vezi evaluările", primary: "Demo gratuit" },
     hero: { eyebrow: "Software de management al talentelor", h1pre: "Luați decizii mai bune despre ", h1em: "oameni", h1post: "", sub: "Fundamentat, rapid și obiectiv. Evaluări validate științific pentru selecție, dezvoltare și echipe.", ctaPrimary: "Solicită o demonstrație gratuită", ctaGhost: "Vezi toate evaluările", micro: "Răspuns în 24 de ore", chooseLabel: "Ce căutați?", chooseSelect: "Vreau să selectez", chooseDevelop: "Vreau să dezvolt", badges: ["Validat", "Psihologi NIP", "Conform GDPR (UE)"], trustlink: "Cum asigurăm calitatea și GDPR" },
-    glass: { head: "Profil de competențe", live: "date live", stats: [{ b: "242.000", label: "teste anul trecut" }, { b: "1.200+", label: "organizații" }, { b: "4,9", label: "evaluare" }], bars: [{ label: "Personalitate", w: "86%" }, { label: "Motivații", w: "72%" }, { label: "Cognitiv", w: "64%" }, { label: "Potențial", w: "91%" }], foot: "↑ Tendință de dezvoltare · potrivire <b>88%</b>" },
-    metrics: [{ big: "242.000", label: "teste anul trecut" }, { big: "1.200+", label: "organizații" }, { big: "4,9/5", label: "evaluare clienți" }, { big: "20+ ani", label: "experiență" }],
+    glass: { head: "Profil de competențe", live: "date live", stats: [{ b: "242.000", label: "teste anul trecut" }, { b: "1.200+", label: "organizații" }, { b: "4,8", label: "evaluare" }], bars: [{ label: "Personalitate", w: "86%" }, { label: "Motivații", w: "72%" }, { label: "Cognitiv", w: "64%" }, { label: "Potențial", w: "91%" }], foot: "↑ Tendință de dezvoltare · potrivire <b>88%</b>" },
+    metrics: [{ big: "242.000", label: "teste anul trecut" }, { big: "1.200+", label: "organizații" }, { big: "4,8/5", label: "evaluare clienți" }, { big: "20+ ani", label: "experiență" }],
     proof: { trustedBy: "De încredere pentru 1.200+ organizații", sectorLine: "De la administrație și bănci la sănătate, educație și industrie, 1.200+ organizații aleg hrmforce." },
     spotlight: { caption: "Client mulțumit · recenzie Google" },
     reviews: [
@@ -338,7 +338,7 @@ export const homepageContent = {
 // HR-vraag (naar de clusterhubs) en de nieuwste werkgeversartikelen.
 const P140 = {
   nl: {
-    stats: [{ b: "242.000", label: "afnames per jaar" }, { b: "1.200+", label: "organisaties" }, { b: "29", label: "taalversies" }, { b: "4,9", label: "op Google" }],
+    stats: [{ b: "242.000", label: "afnames per jaar" }, { b: "1.200+", label: "organisaties" }, { b: "29", label: "taalversies" }, { b: "4,8", label: "op Google" }],
     outcome: { statBold: "40% tot 70% van het jaarsalaris", statRest: "is het verschil in opbrengst tussen een goed presterende en een gemiddelde medewerker in dezelfde functie.", note: "Bron: Schmidt, Hunter, McKenzie en Muldrow (1979), Journal of Applied Psychology 64(6). In het hrmforce-handboek rekenen we voorzichtig met 40%." },
     vragen: { title: "Waar wil je mee aan de slag?", lead: "Kies je HR-vraag en zie welke assessments en aanpak daarbij passen.", cta: "Bekijk de aanpak", items: [
       { h: "Selectie en werving", p: "Objectief kiezen tussen kandidaten, met een match-score op je eigen functieprofiel." },
@@ -348,7 +348,7 @@ const P140 = {
     nieuw: { title: "Nieuw in het kenniscentrum", lead: "Praktische artikelen voor werkgevers en HR over selectie, ontwikkeling, leiderschap en teams.", more: "Lees het artikel", all: "Naar het kenniscentrum" },
   },
   en: {
-    stats: [{ b: "242,000", label: "assessments a year" }, { b: "1,200+", label: "organisations" }, { b: "29", label: "language versions" }, { b: "4.9", label: "on Google" }],
+    stats: [{ b: "242,000", label: "assessments a year" }, { b: "1,200+", label: "organisations" }, { b: "29", label: "language versions" }, { b: "4.8", label: "on Google" }],
     outcome: { statBold: "40% to 70% of the annual salary", statRest: "is the difference in output between a strong performer and an average employee in the same role.", note: "Source: Schmidt, Hunter, McKenzie and Muldrow (1979), Journal of Applied Psychology 64(6). In the hrmforce handbook we take a cautious 40%." },
     vragen: { title: "What do you want to work on?", lead: "Choose your HR question and see which assessments and approach fit.", cta: "See the approach", items: [
       { h: "Recruitment and selection", p: "Choose objectively between candidates, with a match score on your own job profile." },
@@ -358,7 +358,7 @@ const P140 = {
     nieuw: { title: "New in the knowledge centre", lead: "Practical articles for employers and HR on selection, development, leadership and teams.", more: "Read the article", all: "Go to the knowledge centre" },
   },
   de: {
-    stats: [{ b: "242.000", label: "Tests pro Jahr" }, { b: "1.200+", label: "Organisationen" }, { b: "29", label: "Sprachversionen" }, { b: "4,9", label: "bei Google" }],
+    stats: [{ b: "242.000", label: "Tests pro Jahr" }, { b: "1.200+", label: "Organisationen" }, { b: "29", label: "Sprachversionen" }, { b: "4,8", label: "bei Google" }],
     outcome: { statBold: "40% bis 70% des Jahresgehalts", statRest: "beträgt der Unterschied im Ertrag zwischen einem leistungsstarken und einem durchschnittlichen Mitarbeiter in derselben Funktion.", note: "Quelle: Schmidt, Hunter, McKenzie und Muldrow (1979), Journal of Applied Psychology 64(6). Im hrmforce-Handbuch rechnen wir vorsichtig mit 40%." },
     vragen: { title: "Woran möchten Sie arbeiten?", lead: "Wählen Sie Ihre HR-Frage und sehen Sie, welche Assessments und welcher Ansatz passen.", cta: "Zum Ansatz", items: [
       { h: "Auswahl und Recruiting", p: "Objektiv zwischen Kandidaten wählen, mit einem Match-Score auf Ihr eigenes Stellenprofil." },
@@ -368,7 +368,7 @@ const P140 = {
     nieuw: { title: "Neu im Wissenszentrum", lead: "Praxisnahe Artikel für Arbeitgeber und HR zu Auswahl, Entwicklung, Führung und Teams.", more: "Artikel lesen", all: "Zum Wissenszentrum" },
   },
   fr: {
-    stats: [{ b: "242 000", label: "évaluations par an" }, { b: "1 200+", label: "organisations" }, { b: "29", label: "versions linguistiques" }, { b: "4,9", label: "sur Google" }],
+    stats: [{ b: "242 000", label: "évaluations par an" }, { b: "1 200+", label: "organisations" }, { b: "29", label: "versions linguistiques" }, { b: "4,8", label: "sur Google" }],
     outcome: { statBold: "40% à 70% du salaire annuel", statRest: "représente l'écart de rendement entre un collaborateur performant et un collaborateur moyen au même poste.", note: "Source : Schmidt, Hunter, McKenzie et Muldrow (1979), Journal of Applied Psychology 64(6). Dans le manuel hrmforce, nous retenons prudemment 40%." },
     vragen: { title: "Sur quoi voulez-vous travailler ?", lead: "Choisissez votre question RH et découvrez les évaluations et l'approche adaptées.", cta: "Voir l'approche", items: [
       { h: "Sélection et recrutement", p: "Choisir objectivement entre candidats, avec un score de correspondance sur votre propre profil de poste." },
@@ -378,7 +378,7 @@ const P140 = {
     nieuw: { title: "Nouveau dans le centre de connaissances", lead: "Des articles pratiques pour les employeurs et les RH sur la sélection, le développement, le leadership et les équipes.", more: "Lire l'article", all: "Vers le centre de connaissances" },
   },
   es: {
-    stats: [{ b: "242.000", label: "evaluaciones al año" }, { b: "1.200+", label: "organizaciones" }, { b: "29", label: "versiones de idioma" }, { b: "4,9", label: "en Google" }],
+    stats: [{ b: "242.000", label: "evaluaciones al año" }, { b: "1.200+", label: "organizaciones" }, { b: "29", label: "versiones de idioma" }, { b: "4,8", label: "en Google" }],
     outcome: { statBold: "Del 40% al 70% del salario anual", statRest: "es la diferencia de rendimiento entre un empleado de alto desempeño y uno medio en el mismo puesto.", note: "Fuente: Schmidt, Hunter, McKenzie y Muldrow (1979), Journal of Applied Psychology 64(6). En el manual de hrmforce calculamos con prudencia un 40%." },
     vragen: { title: "¿En qué quiere trabajar?", lead: "Elija su pregunta de RR. HH. y vea qué evaluaciones y enfoque encajan.", cta: "Ver el enfoque", items: [
       { h: "Selección y contratación", p: "Elegir objetivamente entre candidatos, con una puntuación de coincidencia con su propio perfil de puesto." },
@@ -388,7 +388,7 @@ const P140 = {
     nieuw: { title: "Novedades en el centro de conocimiento", lead: "Artículos prácticos para empleadores y RR. HH. sobre selección, desarrollo, liderazgo y equipos.", more: "Leer el artículo", all: "Ir al centro de conocimiento" },
   },
   ro: {
-    stats: [{ b: "242.000", label: "evaluări pe an" }, { b: "1.200+", label: "organizații" }, { b: "29", label: "versiuni lingvistice" }, { b: "4,9", label: "pe Google" }],
+    stats: [{ b: "242.000", label: "evaluări pe an" }, { b: "1.200+", label: "organizații" }, { b: "29", label: "versiuni lingvistice" }, { b: "4,8", label: "pe Google" }],
     outcome: { statBold: "Între 40% și 70% din salariul anual", statRest: "este diferența de randament dintre un angajat performant și unul mediu pe același post.", note: "Sursa: Schmidt, Hunter, McKenzie și Muldrow (1979), Journal of Applied Psychology 64(6). În manualul hrmforce calculăm prudent cu 40%." },
     vragen: { title: "La ce vrei să lucrezi?", lead: "Alege întrebarea ta de HR și vezi ce evaluări și ce abordare se potrivesc.", cta: "Vezi abordarea", items: [
       { h: "Selecție și recrutare", p: "Alegi obiectiv între candidați, cu un scor de potrivire pe propriul profil de post." },

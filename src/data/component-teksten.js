@@ -50,12 +50,12 @@ export const HOME_ITC_ALLE = {
   ro: { title: "Membru al International Test Commission", body: "hrmforce își evaluează instrumentele conform ghidurilor internaționale ITC pentru utilizarea responsabilă a testelor: fundamentare transparentă, grupuri normative corecte și raportare atentă.", cta: "Vezi transparența noastră" },
 };
 export const HOME_GOOG_ALLE = {
-  nl: { score: "4,9", label: "op Google", sub: "op basis van klantreviews" },
-  en: { score: "4.9", label: "on Google", sub: "based on customer reviews" },
-  de: { score: "4,9", label: "auf Google", sub: "auf Basis von Kundenbewertungen" },
-  fr: { score: "4,9", label: "sur Google", sub: "sur la base d'avis clients" },
-  es: { score: "4,9", label: "en Google", sub: "según las reseñas de clientes" },
-  ro: { score: "4,9", label: "pe Google", sub: "pe baza recenziilor clienților" },
+  nl: { score: "4,8", label: "op Google", sub: "op basis van klantreviews" },
+  en: { score: "4.8", label: "on Google", sub: "based on customer reviews" },
+  de: { score: "4,8", label: "auf Google", sub: "auf Basis von Kundenbewertungen" },
+  fr: { score: "4,8", label: "sur Google", sub: "sur la base d'avis clients" },
+  es: { score: "4,8", label: "en Google", sub: "según las reseñas de clientes" },
+  ro: { score: "4,8", label: "pe Google", sub: "pe baza recenziilor clienților" },
 };
 export const HOME_TESTI = {
   nl: { eyebrow: "Wat klanten zeggen", title: "Vertrouwd door HR-teams en adviseurs", items: [
@@ -277,12 +277,12 @@ export const HEADER_SEARCH_I18N = {
   ro: { ph: "C\u0103uta\u021bi pe tot site-ul\u2026", none: "Niciun rezultat", label: "C\u0103utare" },
 };
 export const SOCIAL_T_ALLE = {
-  nl: { score: "4,9", google: "op Google", googleSub: "klantbeoordelingen", itc: "Lid International Test Commission", itcSub: "internationale richtlijnen voor testgebruik", react: "Binnen 24 uur reactie", reactSub: "werkdagen, van een specialist" },
-  en: { score: "4.9", google: "on Google", googleSub: "customer reviews", itc: "Member International Test Commission", itcSub: "international guidelines for test use", react: "Reply within 24 hours", reactSub: "working days, from a specialist" },
-  de: { score: "4,9", google: "auf Google", googleSub: "Kundenbewertungen", itc: "Mitglied International Test Commission", itcSub: "internationale Richtlinien für Testeinsatz", react: "Antwort innerhalb von 24 Stunden", reactSub: "werktags, von einem Spezialisten" },
-  fr: { score: "4,9", google: "sur Google", googleSub: "avis clients", itc: "Membre International Test Commission", itcSub: "directives internationales sur les tests", react: "Réponse sous 24 heures", reactSub: "jours ouvrés, par un spécialiste" },
-  es: { score: "4,9", google: "en Google", googleSub: "reseñas de clientes", itc: "Miembro International Test Commission", itcSub: "directrices internacionales sobre tests", react: "Respuesta en 24 horas", reactSub: "días laborables, de un especialista" },
-  ro: { score: "4,9", google: "pe Google", googleSub: "recenzii ale clienților", itc: "Membru International Test Commission", itcSub: "ghiduri internaționale pentru teste", react: "Răspuns în 24 de ore", reactSub: "zile lucrătoare, de la un specialist" },
+  nl: { score: "4,8", google: "op Google", googleSub: "klantbeoordelingen", itc: "Lid International Test Commission", itcSub: "internationale richtlijnen voor testgebruik", react: "Binnen 24 uur reactie", reactSub: "werkdagen, van een specialist" },
+  en: { score: "4.8", google: "on Google", googleSub: "customer reviews", itc: "Member International Test Commission", itcSub: "international guidelines for test use", react: "Reply within 24 hours", reactSub: "working days, from a specialist" },
+  de: { score: "4,8", google: "auf Google", googleSub: "Kundenbewertungen", itc: "Mitglied International Test Commission", itcSub: "internationale Richtlinien für Testeinsatz", react: "Antwort innerhalb von 24 Stunden", reactSub: "werktags, von einem Spezialisten" },
+  fr: { score: "4,8", google: "sur Google", googleSub: "avis clients", itc: "Membre International Test Commission", itcSub: "directives internationales sur les tests", react: "Réponse sous 24 heures", reactSub: "jours ouvrés, par un spécialiste" },
+  es: { score: "4,8", google: "en Google", googleSub: "reseñas de clientes", itc: "Miembro International Test Commission", itcSub: "directrices internacionales sobre tests", react: "Respuesta en 24 horas", reactSub: "días laborables, de un especialista" },
+  ro: { score: "4,8", google: "pe Google", googleSub: "recenzii ale clienților", itc: "Membru International Test Commission", itcSub: "ghiduri internaționale pentru teste", react: "Răspuns în 24 de ore", reactSub: "zile lucrătoare, de la un specialist" },
 };
 export const QPREV_T_ALLE = {
   nl: { chip: "Vragenlijst", welcome: "Welkom bij", intro: "Je krijgt een reeks vragen. Geef per vraag aan wat het best bij je past.",

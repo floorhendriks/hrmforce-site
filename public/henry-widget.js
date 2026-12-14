@@ -1180,7 +1180,25 @@
     });
   }
 
-  function boot() { setTimeout(start, SHOW_AFTER); }
+  function boot() {
+    // Patch 148 (akkoord Floor 14 dec): op mobiel de teaser pas na 50% scrollen of 25 seconden,
+    // zodat hij de hoofdknop niet afdekt. Desktop blijft na SHOW_AFTER.
+    var mob148 = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+    if (!mob148) { setTimeout(start, SHOW_AFTER); return; }
+    var klaar148 = false;
+    var sc148 = function () {
+      var h = document.documentElement;
+      if ((window.scrollY + window.innerHeight) >= 0.5 * h.scrollHeight) go148();
+    };
+    var go148 = function () {
+      if (klaar148) return;
+      klaar148 = true;
+      window.removeEventListener("scroll", sc148);
+      start();
+    };
+    setTimeout(go148, 25000);
+    window.addEventListener("scroll", sc148, { passive: true });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContent" + "Loaded", boot);
   else boot();
 })();

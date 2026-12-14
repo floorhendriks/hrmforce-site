@@ -164,8 +164,8 @@ export const assessmentsI18n = {
     },
     "ability-scan": {
       title: "Ability Scan | Cognitive ability test",
-      metaTitle: "Cognitive ability test | 4.9 stars | Ability Scan",
-      metaDescription: "Objectively measure the thinking and learning ability of candidates with the Ability Scan. Ability test from vocational to master's level, rated 4.9 stars.",
+      metaTitle: "Cognitive ability test | 4.8 stars | Ability Scan",
+      metaDescription: "Objectively measure the thinking and learning ability of candidates with the Ability Scan. Ability test from vocational to master's level, rated 4.8 stars.",
       phase: "Selection → development",
       goal: "Measuring how quickly someone understands problems, forms an opinion and learns new things, and deriving the level from that: vocational, bachelor or master.",
       time: "30 minutes", form: "Three sections with multiple-choice questions, each within a fixed time.",
@@ -692,7 +692,7 @@ export const assessmentsI18n = {
     },
     "ability-scan": {
       title: "Ability Scan | Kognitiver Fähigkeitstest",
-      metaTitle: "Kognitiver Fähigkeitstest | 4,9 Sterne | Ability Scan",
+      metaTitle: "Kognitiver Fähigkeitstest | 4,8 Sterne | Ability Scan",
       metaDescription: "Messen Sie objektiv das Denk- und Lernvermögen von Kandidaten mit dem Ability Scan.",
       phase: "Auswahl → Entwicklung",
       goal: "Messen, wie schnell jemand Probleme versteht, sich eine Meinung bildet und Neues lernt, und daraus das Niveau ableiten: Berufsausbildung, Bachelor oder Master.",
@@ -1220,7 +1220,7 @@ export const assessmentsI18n = {
     },
     "ability-scan": {
       title: "Ability Scan | Test d'aptitudes cognitives",
-      metaTitle: "Test d'aptitudes cognitives | 4,9 étoiles | Ability Scan",
+      metaTitle: "Test d'aptitudes cognitives | 4,8 étoiles | Ability Scan",
       metaDescription: "Mesurez objectivement la capacité de réflexion et d'apprentissage des candidats avec l'Ability Scan.",
       phase: "Sélection → développement",
       goal: "Mesurer la rapidité avec laquelle quelqu'un comprend les problèmes, se forge une opinion et apprend de nouvelles choses, et en déduire le niveau : professionnel, licence ou master.",
@@ -1748,7 +1748,7 @@ export const assessmentsI18n = {
     },
     "ability-scan": {
       title: "Ability Scan | Test de capacidad cognitiva",
-      metaTitle: "Test de capacidad cognitiva | 4,9 estrellas | Ability Scan",
+      metaTitle: "Test de capacidad cognitiva | 4,8 estrellas | Ability Scan",
       metaDescription: "Mida objetivamente la capacidad de pensamiento y aprendizaje de los candidatos con el Ability Scan.",
       phase: "Selección → desarrollo",
       goal: "Medir la rapidez con la que alguien entiende problemas, forma una opinión y aprende cosas nuevas, y de ahí deducir el nivel: formación profesional, grado o máster.",
@@ -2276,7 +2276,7 @@ export const assessmentsI18n = {
     },
     "ability-scan": {
       title: "Ability Scan | Test de capacitate cognitivă",
-      metaTitle: "Test de capacitate cognitivă | 4,9 stele | Ability Scan",
+      metaTitle: "Test de capacitate cognitivă | 4,8 stele | Ability Scan",
       metaDescription: "Măsurați obiectiv capacitatea de gândire și de învățare a candidaților cu Ability Scan.",
       phase: "Selecție → dezvoltare",
       goal: "Măsurarea rapidității cu care cineva înțelege problemele, își formează o opinie și învață lucruri noi, și deducerea nivelului din aceasta: profesional, licență sau master.",

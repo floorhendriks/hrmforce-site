@@ -91,7 +91,7 @@ export const contactContent = {
     stappen: {
       titel: "Wat gebeurt er daarna?",
       items: ["We reageren binnen 1 werkdag.", "Een korte kennismaking, afgestemd op jouw vraag.", "Een demo op maat, vrijblijvend."],
-      proof: "10.000+ deelnemers · 1.200+ organisaties · 4,9/5",
+      proof: "10.000+ deelnemers · 1.200+ organisaties · 4,8/5",
     },
     privacy: { tekst: "Door dit formulier te verzenden ga je akkoord met onze", link: "privacyverklaring", href: "/support/privacy-statement/" },
     persoon: {
@@ -154,7 +154,7 @@ export const contactContent = {
     stappen: {
       titel: "What happens next?",
       items: ["We respond within 1 business day.", "A short intro call, tailored to your question.", "A personalised demo, no obligation."],
-      proof: "10,000+ participants · 1,200+ organisations · 4.9/5",
+      proof: "10,000+ participants · 1,200+ organisations · 4.8/5",
     },
     privacy: { tekst: "By submitting this form you agree to our", link: "privacy statement", href: "/en/support/" },
     persoon: {
@@ -217,7 +217,7 @@ export const contactContent = {
     stappen: {
       titel: "Wie geht es weiter?",
       items: ["Wir antworten innerhalb von 1 Werktag.", "Ein kurzes Kennenlernen, auf Ihre Frage abgestimmt.", "Eine individuelle Demo, unverbindlich."],
-      proof: "10.000+ Teilnehmende · 1.200+ Organisationen · 4,9/5",
+      proof: "10.000+ Teilnehmende · 1.200+ Organisationen · 4,8/5",
     },
     privacy: { tekst: "Durch das Absenden dieses Formulars stimmen Sie unserer", link: "Datenschutzerklärung", href: "/de/datenshutzpagina/" },
     persoon: {
@@ -280,7 +280,7 @@ export const contactContent = {
     stappen: {
       titel: "Que se passe-t-il ensuite ?",
       items: ["Nous répondons sous 1 jour ouvré.", "Un court échange, adapté à votre question.", "Une démo personnalisée, sans engagement."],
-      proof: "10 000+ participants · 1 200+ organisations · 4,9/5",
+      proof: "10 000+ participants · 1 200+ organisations · 4,8/5",
     },
     privacy: { tekst: "En envoyant ce formulaire, vous acceptez notre", link: "déclaration de confidentialité", href: "/fr/support/" },
     persoon: {
@@ -343,7 +343,7 @@ export const contactContent = {
     stappen: {
       titel: "¿Qué pasa después?",
       items: ["Respondemos en un plazo de 1 día laborable.", "Una breve toma de contacto, adaptada a tu pregunta.", "Una demo personalizada, sin compromiso."],
-      proof: "10.000+ participantes · 1.200+ organizaciones · 4,9/5",
+      proof: "10.000+ participantes · 1.200+ organizaciones · 4,8/5",
     },
     privacy: { tekst: "Al enviar este formulario aceptas nuestra", link: "declaración de privacidad", href: "/es/support/" },
     persoon: {
@@ -406,7 +406,7 @@ export const contactContent = {
     stappen: {
       titel: "Ce urmează?",
       items: ["Răspundem în maximum 1 zi lucrătoare.", "O scurtă discuție, adaptată întrebării tale.", "O demonstrație personalizată, fără obligații."],
-      proof: "10.000+ participanți · 1.200+ organizații · 4,9/5",
+      proof: "10.000+ participanți · 1.200+ organizații · 4,8/5",
     },
     privacy: { tekst: "Prin trimiterea acestui formular ești de acord cu", link: "declarația noastră de confidențialitate", href: "/ro/support/" },
     persoon: {
