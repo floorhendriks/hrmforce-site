@@ -53,9 +53,22 @@ const andere = Object.entries(SECTORPAGINAS)
 const _delen = String(s.metaTitle || "").split(" | ");
 const paginaTitel = maakTitel(_delen[0], _delen.slice(1).join(" | "));
 const paginaOmschrijving = kortZin(s.metaDescription || "", 155);
+// Patch 147: FAQPage-opmaak op basis van de FAQ die al op de pagina staat.
+const faqLd147 = (s.faq || []).length
+  ? JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: s.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    }).replace(/</g, "\\u003c")
+  : "";
 ---
 <Base title={paginaTitel} description={paginaOmschrijving} active="solutions">
-  <div class="crumb">
+  {faqLd147 && <script type="application/ld+json" is:inline set:html={faqLd147}></script>}
+<div class="crumb">
     <div class="wrap">
       <a href={L("/")}>{ui.home}</a> › <a href={L("/sectoren/")}>{ui.eyebrow}</a> › <span>{s.kort}</span>
     </div>
