@@ -184,7 +184,7 @@ const L = T[lang] || T.en;
 
 // Patch 133: echte wijzigingsdatum. De laatste van publicatiedatum, Sanity
 // _updatedAt en een handmatige datum voor pagina's die in de code zijn aangepast.
-const BIJGEWERKT_133 = { "/gratis-kleurentest/": "2026-12-01", "/kenniscentrum/wat-is-een-online-assessment/": "2026-11-30" };
+const BIJGEWERKT_133 = { "/gratis-kleurentest/": "2026-12-14", "/kenniscentrum/wat-is-een-online-assessment/": "2026-11-30" };
 // Patch 134: het Privacy Statement is in de code aangevuld, in elke taal.
 const _isPrivacy = isPrivacyStatement((article.path || "").replace(/^\/+|\/+$/g, ""));
 const _kand133 = [article.date, _artikel._updatedAt, BIJGEWERKT_133[Astro.url.pathname.replace(/\/?$/, "/")], _isPrivacy ? PRIVACY_BIJGEWERKT : ""]
@@ -292,7 +292,14 @@ if (article.gedeeldeIntro) metaDesc = kortZin(`${article.title}. ${metaDesc}`, 1
 // Een eigen omschrijving (src/data/eigen-artikelen.js) gaat voor.
 if (_artikel.description) metaDesc = _artikel.description;
 // Patch 130: zakelijkere title en meta voor 'online assessment' (positie ca. 3, 0 klikken). Alleen NL.
-const SEO_130 = { "/kenniscentrum/wat-is-een-online-assessment/": {
+// Patch 149 (akkoord Floor 14 dec): kleurentest vernieuwd: title, meta, blok In het kort en FAQ met FAQPage-opmaak (alleen NL).
+const KT149_FAQ = [["Wat is een kleurentest?", "Een kleurentest deelt gedrag in vier kleuren in: rood (daadkrachtig en direct), geel (enthousiast en sociaal), groen (zorgzaam en geduldig) en blauw (nauwkeurig en analytisch). Het model is gebaseerd op het werk van psycholoog Carl Jung."], ["Hoe lang duurt de kleurentest?", "Een paar minuten. Je ziet je uitslag direct na het invullen, met uitleg over jouw kleur."], ["Is de kleurentest echt gratis?", "Ja. De kleurentest van hrmforce is gratis en je zit nergens aan vast."], ["Hoe betrouwbaar is een kleurentest?", "Een kleurentest geeft een eerste, globaal beeld van je voorkeursgedrag. Voor selectie of een ontwikkeltraject is een gevalideerde persoonlijkheidsvragenlijst met normgroepen beter, zoals de Big Five of DISC."], ["Kan ik de kleurentest met mijn team gebruiken?", "Ja, als start van een gesprek over samenwerken. Wil je verder dan vier kleuren, bekijk dan de <a href=\"/advies/kleurentest-voor-teams/\">kleurentest voor teams</a> of <a href=\"/demo/?utm_source=hrmforce&utm_medium=kleurentest&utm_campaign=faq\">plan een demo</a> van een gevalideerd teamassessment."]];
+const kt149 = toonGratisTests && lang === "nl";
+const kt149Ld = kt149 ? JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: KT149_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) }) : "";
+const SEO_130 = { "/gratis-kleurentest/": {
+  title: "Kleurentest: gratis online, met uitleg per kleur | hrmforce",
+  description: "Doe de gratis kleurentest en ontdek of je rood, geel, groen of blauw bent. Je ziet direct je uitslag, met uitleg per kleur en wat dat betekent voor samenwerken." },
+  "/kenniscentrum/wat-is-een-online-assessment/": {
   title: "Online assessment: wat is het en hoe werkt het? | hrmforce",
   description: "Wat is een online assessment en wat levert het op bij selectie en ontwikkeling? Zo meet je persoonlijkheid, drijfveren en capaciteiten. Plan een gratis demo." } };
 const _seo130 = SEO_130[Astro.url.pathname.replace(/\/?$/, "/")];
@@ -381,6 +388,10 @@ if (toonGratisTests) {
   const _ifr = body.match(/<iframe\b[\s\S]*?<\/iframe>/i);
   if (_ifr) { testBlok = _ifr[0]; body = body.replace(_ifr[0], ""); }
 }
+// Patch 149: kannibalisatie "online assessment": het artikel verwijst bovenaan opvallend naar de hub.
+if (lang === "nl" && /^\/kenniscentrum\/wat-is-een-online-assessment\/?$/.test("/" + (article.path || "").replace(/^\/+/, ""))) {
+  body = body.replace(/<\/p>/i, '</p><p class="kl149" style="border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;font-weight:600"><strong>Voor werkgevers:</strong> <a href="/online-assessments/">bekijk onze online assessments voor selectie en ontwikkeling &rarr;</a></p>');
+}
 const cut = body.indexOf("</h2>");
 const bodyTop = cut !== -1 ? body.slice(0, cut + 5) : body;
 const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
@@ -388,6 +399,7 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
 <Base title={_h142 ? _h142 + " | hrmforce" : (_seo130 ? _seo130.title : (_artikel.seoTitle || titel(article.title)))} titelExact={!!_h142 || !!_seo130 || !!_artikel.seoTitle} description={omschrijving(metaDesc)} noindex={isWekelijkseUpdate}>
   {videoLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(videoLd)} />}
   <script type="application/ld+json" is:inline set:html={JSON.stringify(_articleLd)}></script>
+  {kt149Ld && <script type="application/ld+json" is:inline set:html={kt149Ld}></script>}
   <div class="crumb">
     <div class="wrap"><a href={localizePath("/", lang)}>{K.crumbHome}</a> › <a href={kcHref}>{K.crumb}</a> › <span>{article.title}</span></div>
   </div>
@@ -409,6 +421,7 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
   <article class="kc-article">
     <div class="wrap">
       {testBlok && <div class="kc-body kc-test-top" set:html={testBlok}></div>}
+{kt149 && <p class="kt149-kort"><strong>In het kort:</strong> de kleurentest laat in een paar minuten zien welke van de vier kleuren het best bij jouw gedrag past: rood, geel, groen of blauw. Je ziet direct je uitslag, met uitleg per kleur.</p>}
 {testBlok && lang === "nl" && <div class="kc-b2b-137"><span>Wil je weten hoe jouw team werkt, verder dan vier kleuren? Bekijk een gevalideerd assessment.</span> <a href="/demo/?utm_source=hrmforce&utm_medium=kleurentest&utm_campaign=b2b-strook" class="btn btn-primary" data-b2b="kleurentest-onder-test">Plan een gratis demo &rarr;</a></div>}
 {toc.length > 1 && (
         <nav class="kc-toc" aria-label={K.toc}>
@@ -446,6 +459,7 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
       )}
 
       {bodyBottom && <div class="kc-body" set:html={bodyBottom}></div>}
+      {kt149 && (<section class="kt149-faq"><h2>Veelgestelde vragen over de kleurentest</h2>{KT149_FAQ.map(([q, a]) => (<details><summary>{q}</summary><p set:html={a}></p></details>))}</section>)}
 
       {lees146 && (
         <div class="kc-lees146" data-b2b="kc-lees" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:28px 0;padding:18px 22px;border:1px solid #e3e9f2;border-radius:10px;background:#fff8e6">
@@ -514,6 +528,11 @@ const bodyBottom = cut !== -1 ? body.slice(cut + 5) : "";
   .kc-article { padding: 40px 0 48px; }
 .kc-test-top { margin: 0 0 28px; }
 .kc-test-top :global(iframe) { display: block; width: 100%; border: 0; }
+.kt149-kort { margin: 0 0 22px; padding: 14px 18px; border-left: 4px solid var(--navy); background: var(--bg-soft, #f5f7fa); border-radius: var(--radius); }
+.kt149-faq { margin: 36px 0 8px; }
+.kt149-faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+.kt149-faq summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+.kt149-faq details p { margin: 10px 0 0; }
 .kc-b2b-137 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: -12px 0 28px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; font-weight: 600; color: var(--navy); }
   .kc-article .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
   .kc-article h1 { font-size: 2rem; line-height: 1.2; color: var(--navy, #0E468C); margin-bottom: 8px; }

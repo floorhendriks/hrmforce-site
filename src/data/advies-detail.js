@@ -161,8 +161,8 @@ const ADVIES_NL = [
   {
     slug: "ontwikkel-assessment",
     image: "/media/stock/pexels-2422293.webp",
-    title: "Ontwikkel-assessment met assessor (potentieelbeoordeling)",
-    metaTitle: "Ontwikkel-assessment met assessor en potentieel | hrmforce",
+    title: "Ontwikkelassessment met assessor (potentieelbeoordeling)",
+    metaTitle: "Ontwikkelassessment met assessor: potentieel in kaart | hrmforce",
     metaDescription: "Een ontwikkel-assessment brengt potentieel en ontwikkelrichting in kaart, als basis voor gerichte groei en loopbaanstappen.",
     intro: [
       "Waar komt iemand het best tot zijn recht en welke groei is haalbaar? Bij ontwikkeling, doorstroom en opvolging wil je die vraag onderbouwd beantwoorden, niet op gevoel.",

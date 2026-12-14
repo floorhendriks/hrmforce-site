@@ -8,6 +8,8 @@ import { HEADER_SEARCH_I18N } from "../data/component-teksten.js";
 
 const { active = "" } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+// Patch 149 (akkoord Floor 14 dec): geen Login-link op /demo/ en /werkgevers/, zodat bezoekers bij de demo blijven.
+const verbergLogin149 = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:demo|werkgevers)\/?$/.test(Astro.url.pathname);
 const t = useTranslations(lang);
 const logo = "/media/wp-content/uploads/2022/03/HRM-LOGO.svg";
 
@@ -32,7 +34,7 @@ const zoekindexUrl = `/zoekindex-${lang}.json`;
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       </button>
       <a class="tb-link" href={H(routes.contact)}>{nav.contact}</a>
-      <a class="login-btn" href="https://assessment.hrmforce.com/Login.aspx?LanguageCode=nl-NL">{t("topbar.login")}</a>
+      {!verbergLogin149 && <a class="login-btn" href="https://assessment.hrmforce.com/Login.aspx?LanguageCode=nl-NL">{t("topbar.login")}</a>}
       <details class="langdd">
         <summary><span class="vlag" set:html={vlagSvg(lang)} />{languages[lang]}<span class="caret">&#9662;</span></summary>
         <div class="langdd-menu">
