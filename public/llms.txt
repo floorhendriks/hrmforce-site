@@ -1,0 +1,72 @@
+# hrmforce
+
+> hrmforce is een Nederlandse aanbieder van online assessments en talentmanagement software voor organisaties. Het platform meet persoonlijkheid, capaciteiten en drijfveren met gevalideerde assessments voor selectie en ontwikkeling.
+
+De hoofdtaal van de site is Nederlands. Elke pagina heeft vertalingen onder een taalprefix, bijvoorbeeld https://hrmforce.com/en/ (Engels), https://hrmforce.com/de/ (Duits) en https://hrmforce.com/fr/ (Frans). In totaal staat de site in 27 talen. Losse assessments zijn direct te bestellen in de shop. Organisaties kunnen een gratis demo aanvragen.
+
+## Assessments
+
+- [Overzicht online assessments](https://hrmforce.com/online-assessments/): alle assessments van hrmforce op een rij
+- [Assessment-overzicht](https://hrmforce.com/assessment-overzicht/): volledige lijst met tests en vragenlijsten
+- [Persoonlijkheidstest (Big 5)](https://hrmforce.com/assessments/big-five/): persoonlijkheid meten volgens het Big Five-model
+- [Cognitieve test](https://hrmforce.com/assessments/ability-scan/): capaciteitentest voor denkniveau en redeneervermogen
+- [Drijfverentest](https://hrmforce.com/assessments/drijfverentest/): motivatie en drijfveren in werk
+- [DISC Test](https://hrmforce.com/assessments/disc-test/): gedragsstijlen volgens DISC
+- [360 graden feedback](https://hrmforce.com/assessments/360-graden-feedback/): feedback van collega's, leidinggevenden en anderen op competenties
+- [Leiderschapstest](https://hrmforce.com/assessments/leiderschapstest/): leiderschapsstijl en leiderschapspotentieel
+- [Ontwikkelassessment](https://hrmforce.com/assessments/ontwikkelassessment/): assessment gericht op persoonlijke en professionele ontwikkeling
+- [Lencioni Teamdynamiek](https://hrmforce.com/assessments/lencioni-teamdynamiek/): teamscan volgens het model van Lencioni
+- [Teamanalyse](https://hrmforce.com/assessments/teamanalyse/): rollen en samenwerking binnen een team
+- [Mentale veerkracht scan](https://hrmforce.com/assessments/mentale-veerkracht-scan/): veerkracht en omgaan met druk
+- [Studiekeuzetest](https://hrmforce.com/assessments/studiekeuzetest/): interesses en richting bij studiekeuze
+- [Testkiezer](https://hrmforce.com/testkiezer/): vier vragen om de passende test te vinden
+
+## Oplossingen en diensten
+
+- [HRM-oplossingen](https://hrmforce.com/hrm-oplossingen/): overzicht van de softwaremodules
+- [Matching en selectie](https://hrmforce.com/hrm-oplossingen/matching/): kandidaten vergelijken met een functieprofiel
+- [HR-gesprekscyclus](https://hrmforce.com/hrm-oplossingen/development/): ontwikkel- en beoordelingsgesprekken ondersteunen
+- [Employability](https://hrmforce.com/hrm-oplossingen/employability/): duurzame inzetbaarheid en loopbaanontwikkeling
+- [HR-analytics](https://hrmforce.com/hrm-oplossingen/hr-analytics/): rapportages en analyses op HR-data
+- [Selectie-assessment](https://hrmforce.com/advies/selectie-assessment/): assessments bij werving en selectie
+- [Executive assessment](https://hrmforce.com/advies/executive-assessment/): assessments voor leidinggevende functies
+- [Live assessments](https://hrmforce.com/advies/assessments/): assessments met een assessor
+- [Trainingen](https://hrmforce.com/advies/trainingen/): certificatietrainingen voor het werken met de instrumenten
+- [Competentiemanagement](https://hrmforce.com/advies/competentie-management/): advies over competentieprofielen
+- [Talentmanagement](https://hrmforce.com/advies/talent-management/): advies over talentontwikkeling
+- [Integraties](https://hrmforce.com/integraties/): koppelingen met andere HR-systemen
+- [Sectoren](https://hrmforce.com/sectoren/): toepassingen per sector
+- [Voor werkgevers](https://hrmforce.com/werkgevers/): informatie voor organisaties
+
+## Prijzen en bestellen
+
+- [Tarieven](https://hrmforce.com/tarieven/): prijzen en licentievormen
+- [Shop](https://hrmforce.com/shop/): losse assessments direct online bestellen
+- [Gratis demo](https://hrmforce.com/demo/): een demo van het platform aanvragen
+- [ROI-rekentool](https://hrmforce.com/roi-rekentool/): rekenhulp voor de opbrengst van assessments
+
+## Kennis
+
+- [Kenniscentrum](https://hrmforce.com/kenniscentrum/): artikelen over assessments, selectie en ontwikkeling
+- [Functie- en skillsdatabase](https://hrmforce.com/skills-framework/): functieprofielen met bijbehorende skills
+- [Begrippenlijst](https://hrmforce.com/begrippenlijst/): uitleg van termen rond assessments en HR
+- [Wetenschappelijke verantwoording](https://hrmforce.com/wetenschappelijke-verantwoording/): onderbouwing en validatie van de instrumenten
+- [Vergelijking](https://hrmforce.com/vergelijking/): tests en aanbieders vergeleken
+- [Klantcases](https://hrmforce.com/klantcases/): ervaringen van klanten
+- [Whitepapers](https://hrmforce.com/whitepapers/): downloads over HR-onderwerpen
+- [FAQ](https://hrmforce.com/support/f-a-q/): veelgestelde vragen
+
+## Voor kandidaten
+
+- [Voor kandidaten](https://hrmforce.com/voor-kandidaten/): uitleg voor wie een assessment gaat maken
+- [Voorbereiding](https://hrmforce.com/voorbereiding/): voorbereiden op een assessment
+- [Gratis tests](https://hrmforce.com/oefentest/): gratis oefentests
+
+## Over hrmforce
+
+- [Over ons](https://hrmforce.com/over-ons/): achtergrond van het bedrijf en het team
+- [Trust en security](https://hrmforce.com/trust/): informatiebeveiliging en privacy
+- [Partners](https://hrmforce.com/partners/): partners en resellers
+- [Contact](https://hrmforce.com/contact/): contactgegevens, telefoon +31 (0)88 88 321 88
+- [Privacy Statement](https://hrmforce.com/support/privacy-statement/): hoe hrmforce met persoonsgegevens omgaat
+- [Algemene voorwaarden](https://hrmforce.com/support/algemene-voorwaarden/): voorwaarden voor producten en diensten
