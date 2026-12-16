@@ -156,7 +156,10 @@ export async function terugvalRedirect(pathname, bestaat, diepte = 0) {
       const en142 = `/en/kenniscentrum/${kc[1]}/`;
       if (!zelfde(en142, p) && (await bestaat(en142))) return { naar: en142, code: 302 };
     }
-    return { naar: metTaal(taal, "/kenniscentrum/"), code: 301 };
+    // Patch 153: een artikel dat (nog) niet bestaat direct onder /kenniscentrum/ is meestal een
+    // net geplaatst artikel waarvan de build nog loopt: tijdelijk (302), zodat de browser het
+    // niet onthoudt. Oude WordPress-categoriemappen houden hun 301.
+    return { naar: metTaal(taal, "/kenniscentrum/"), code: zelfde(metTaal(taal, `/kenniscentrum/${kc[1]}/`), p) ? 302 : 301 };
   }
 
   // Assessments: de map zelf bestaat alleen in het Nederlands; in de andere talen

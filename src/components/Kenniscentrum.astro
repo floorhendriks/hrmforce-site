@@ -8,6 +8,7 @@ import { omslagUrl } from "../lib/kc-omslag.js";
 import { merknaam } from "../lib/merknaam.js";
 import { DUBBELE_ARTIKELEN } from "../data/kenniscentrum-duplicaten.js";
 import { metEigenArtikelen } from "../data/eigen-artikelen.js";
+import { NIEUWS_DATUMS, NIEUWS_EXTRA } from "../data/nieuws-datums.js";
 
 const { t, lang } = Astro.props;
 
@@ -106,7 +107,9 @@ function kies(lijst, tekst, standaard) {
 const domeinVan = (a) => kies(DOMEINEN, " " + (a.title || "") + " ", "");
 // Zonder treffer beslist het meetdomein: competenties, drijfveren, 360 en welzijn
 // horen bij ontwikkeling, de rest bij selectie.
-const clusterVan = (a) => kies(CLUSTERS, " " + (a.title || "") + " " + String(a.path || "").replace(/[-/]/g, " ") + " ", ["competenties", "drijfveren", "feedback360", "welzijn"].includes(domeinVan(a)) ? "ontwikkeling" : "selectie");
+const _clusterVan0 = (a) => kies(CLUSTERS, " " + (a.title || "") + " " + String(a.path || "").replace(/[-/]/g, " ") + " ", ["competenties", "drijfveren", "feedback360", "welzijn"].includes(domeinVan(a)) ? "ontwikkeling" : "selectie");
+const _slug153 = (pad) => String(pad || "").replace(/\/+$/, "").split("/").pop();
+const clusterVan = (a) => (NIEUWS_EXTRA.has(_slug153(a.path)) ? "nieuws" : _clusterVan0(a));
 function firstImage(body) {
   const m = eigenMedia(body || "").match(/<img[^>]+src=["']([^"']+)["']/i);
   return m ? m[1] : null;
@@ -128,7 +131,7 @@ const list = raw
     // Artikelen zonder beeld in de tekst krijgen een getekende omslag per thema,
     // zodat er in het overzicht geen leeg vlak staat.
     const cl = clusterVan(p); const dom = domeinVan(p);
-    return { title: p.title, path: p.path, date: p.date, cat: key, cl, dom, catLabel: (t.clusters && t.clusters[cl]) || t.cats[key] || t.cats.overig, img: webpPad(firstImage(p.body)) || omslagUrl(key, p.title), excerpt: excerpt(p.body) };
+    return { title: p.title, path: p.path, date: p.date, nd: NIEUWS_DATUMS[_slug153(p.path)] || String(p.date || ""), cat: key, cl, dom, catLabel: (t.clusters && t.clusters[cl]) || t.cats[key] || t.cats.overig, img: webpPad(firstImage(p.body)) || omslagUrl(key, p.title), excerpt: excerpt(p.body) };
   });
 
 const featured = list[0] || null;
@@ -141,6 +144,8 @@ const activeCats = CATS.concat([{ key: "overig" }]).filter((c) => catCounts[c.ke
 // Patch 139: tellingen per cluster en per meetdomein, en de hoofdpagina per cluster.
 const clCounts = {}; const domCounts = {};
 rest.forEach((p) => { clCounts[p.cl] = (clCounts[p.cl] || 0) + 1; if (p.dom) domCounts[p.dom] = (domCounts[p.dom] || 0) + 1; });
+// Patch 153: het uitgelichte artikel staat ook in de lijst van zijn eigen thema.
+if (featured) clCounts[featured.cl] = (clCounts[featured.cl] || 0) + 1;
 const activeClusters = CLUSTERS.map((c) => c.key).sort((a, b) => ["selectie","ontwikkeling","leiderschap","teams","kosten","platform","kandidaten","nieuws"].indexOf(a) - ["selectie","ontwikkeling","leiderschap","teams","kosten","platform","kandidaten","nieuws"].indexOf(b)).filter((k) => clCounts[k]).map((k) => ({ key: k, label: (t.clusters || {})[k] || k }));
 const activeDomeinen = DOMEINEN.map((d) => d.key).filter((k) => domCounts[k]).map((k) => ({ key: k, label: (t.domeinen || {})[k] || k }));
 const hubLinks = Object.entries(HUBS).map(([k, pad]) => ({ key: k, href: localizeExisting(pad, lang, validPaths), label: (t.hubs || {})[k] || "" })).filter((h) => h.label);
@@ -205,8 +210,8 @@ const isEmpty = list.length === 0;
         <p class="result-count" id="kccount" data-unit={t.articles}></p>
 
         <div class="posts" id="kcgrid">
-          {rest.map((p) => (
-            <a class="post" href={artikelHref(p.path)} data-cat={p.cl} data-dom={p.dom} data-title={p.title.toLowerCase()}>
+          {(featured ? [{ ...featured, dup: true }] : []).concat(rest).map((p) => (
+            <a class="post" href={artikelHref(p.path)} data-cat={p.cl} data-dom={p.dom} data-title={p.title.toLowerCase()} data-date={p.nd} data-dup={p.dup ? "1" : undefined} style={p.dup ? "display:none" : undefined}>
               <div class="img">{p.img && <img src={p.img} alt={p.title} width="400" height="160" loading="lazy" decoding="async" />}</div>
               <div class="body">
                 <span class="post-cat">{p.catLabel}</span>
@@ -270,6 +275,9 @@ const isEmpty = list.length === 0;
   const grid = document.getElementById("kcgrid");
   if (grid) {
     const posts = Array.from(grid.querySelectorAll(".post"));
+    // Patch 153: onder Nieuws staan de berichten op datum, nieuwste eerst.
+    const origineel = posts.slice();
+    const opDatum = posts.slice().sort((a, b) => String(b.dataset.date || "").localeCompare(String(a.dataset.date || "")));
     const q = document.getElementById("kcq");
     const chips = Array.from(document.querySelectorAll(".chip[data-cat]"));
     const domChips = Array.from(document.querySelectorAll(".chip[data-dom]"));
@@ -280,12 +288,13 @@ const isEmpty = list.length === 0;
     const unit = countEl.getAttribute("data-unit") || "";
     let cat = "";
     function apply() {
+      (cat === "nieuws" ? opDatum : origineel).forEach((p) => grid.appendChild(p));
       const term = (q.value || "").trim().toLowerCase();
       let shown = 0;
       posts.forEach((p) => {
         const okCat = (!cat || p.dataset.cat === cat) && (!dom || p.dataset.dom === dom);
         const okTerm = !term || p.dataset.title.includes(term);
-        const show = okCat && okTerm;
+        const show = okCat && okTerm && (!p.dataset.dup || !!cat);
         p.style.display = show ? "flex" : "none";
         if (show) shown++;
       });

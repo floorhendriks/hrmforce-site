@@ -17,7 +17,7 @@ function doorsturen(url, naar, code = 301) {
   const doel = new URL(naar, url.origin);
   return new Response(null, {
     status: code,
-    headers: { Location: doel.toString(), "Cache-Control": "public, max-age=3600" },
+    headers: { Location: doel.toString(), "Cache-Control": code === 301 ? "public, max-age=3600" : "no-store" },
   });
 }
 
