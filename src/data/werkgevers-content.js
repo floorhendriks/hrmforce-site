@@ -15,7 +15,7 @@ export const werkgeversContent = {
    "title": "Assessments voor werkgevers: beter kiezen en gericht ontwikkelen",
    "intro": "Met een assessment van hrmforce zie je vooraf hoe iemand denkt, werkt en samenwerkt. Je vergelijkt kandidaten met de juiste normgroep, bespreekt de uitslag met de kandidaat en gebruikt dezelfde inzichten later voor onboarding en ontwikkeling.",
    "cta": "Plan een gratis demo",
-   "cta2": "Bekijk alle assessments",
+   "cta2": "Bekijk de tarieven",
    "trust": "Vertrouwd door 1.200+ organisaties"
   },
   "ways": {
@@ -115,7 +115,7 @@ export const werkgeversContent = {
    "title": "Assessments for employers: choose better and develop with purpose",
    "intro": "An hrmforce assessment shows you in advance how someone thinks, works and collaborates. You compare candidates with the right norm group, discuss the results with the candidate and reuse the same insights later for onboarding and development.",
    "cta": "Book a free demo",
-   "cta2": "View all assessments",
+   "cta2": "View pricing",
    "trust": "Trusted by 1,200+ organisations"
   },
   "ways": {
@@ -211,7 +211,7 @@ export const werkgeversContent = {
    "title": "Assessments für Arbeitgeber: besser auswählen und gezielt entwickeln",
    "intro": "Mit einem Assessment von hrmforce sehen Sie vorab, wie jemand denkt, arbeitet und zusammenarbeitet. Sie vergleichen Kandidaten mit der passenden Normgruppe, besprechen das Ergebnis mit dem Kandidaten und nutzen dieselben Erkenntnisse später für Onboarding und Entwicklung.",
    "cta": "Kostenlose Demo vereinbaren",
-   "cta2": "Alle Assessments ansehen",
+   "cta2": "Preise ansehen",
    "trust": "Über 1.200 Organisationen vertrauen uns"
   },
   "ways": {
@@ -307,7 +307,7 @@ export const werkgeversContent = {
    "title": "Assessments pour employeurs : mieux choisir et développer de façon ciblée",
    "intro": "Avec un assessment hrmforce, vous voyez à l'avance comment une personne pense, travaille et collabore. Vous comparez les candidats au bon groupe normatif, discutez des résultats avec eux et réutilisez les mêmes informations pour l'intégration et le développement.",
    "cta": "Réserver une démo gratuite",
-   "cta2": "Voir tous les assessments",
+   "cta2": "Voir les tarifs",
    "trust": "Plus de 1 200 organisations nous font confiance"
   },
   "ways": {
@@ -403,7 +403,7 @@ export const werkgeversContent = {
    "title": "Assessments para empleadores: elegir mejor y desarrollar con propósito",
    "intro": "Con un assessment de hrmforce ve de antemano cómo piensa, trabaja y colabora una persona. Compara a los candidatos con el grupo normativo adecuado, comenta los resultados con el candidato y reutiliza la misma información para la incorporación y el desarrollo.",
    "cta": "Reservar una demo gratuita",
-   "cta2": "Ver todos los assessments",
+   "cta2": "Ver precios",
    "trust": "Más de 1.200 organizaciones confían en nosotros"
   },
   "ways": {
@@ -499,7 +499,7 @@ export const werkgeversContent = {
    "title": "Evaluări pentru angajatori: alegeți mai bine și dezvoltați țintit",
    "intro": "Cu o evaluare hrmforce vedeți dinainte cum gândește, lucrează și colaborează o persoană. Comparați candidații cu grupul normativ potrivit, discutați rezultatele cu candidatul și folosiți aceleași informații ulterior pentru integrare și dezvoltare.",
    "cta": "Programați o demonstrație gratuită",
-   "cta2": "Vedeți toate evaluările",
+   "cta2": "Vedeți tarifele",
    "trust": "Peste 1.200 de organizații au încredere în noi"
   },
   "ways": {
