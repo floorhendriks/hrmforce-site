@@ -1,0 +1,64 @@
+---
+/* Patch 156: aanvraagvenster voor een voorbeeldrapport op de assessmentpagina.
+   Het label "Voorbeeldrapport" op het beeld in de kop zag eruit als een knop
+   maar deed niets (Clarity: veel klikken zonder gevolg). Het hele beeld opent
+   nu dit venster. De aanvraag komt binnen via /api/aanvraag en telt als zachte
+   zakelijke lead (sample_report_request, zie Base.astro), net als in de shop.
+   Zodra de rapporten in de nieuwe portal klaarstaan, komt hier de directe
+   download bij. De teksten zijn die van het shopformulier, in elke taal. */
+import Mensencheck from "./Mensencheck.astro";
+import { SHOP_REQ_I18N, ASSESSD_MC_FOUT, ASSESSD_MC_MENS } from "../data/component-teksten.js";
+const { lang = "nl", titel = "" } = Astro.props;
+const rq = SHOP_REQ_I18N[lang] || SHOP_REQ_I18N.nl;
+---
+<dialog class="vr-dialog" id="vrDialog" aria-labelledby="vrTitel">
+  <button type="button" class="vr-sluit" data-vr-sluit aria-label="×">&times;</button>
+  <h2 id="vrTitel">{rq.title}</h2>
+  <p class="vr-prod">{titel}</p>
+  <p class="vr-intro">{rq.intro}</p>
+  <form id="vrReq" class="vr-form" method="POST" action="/api/aanvraag" data-mensform
+    data-ok={rq.thanks} data-fout={ASSESSD_MC_FOUT[lang] || ASSESSD_MC_FOUT.nl}
+    data-mensfout={ASSESSD_MC_MENS[lang] || ASSESSD_MC_MENS.nl} data-bezig={rq.sending}>
+    <input type="hidden" name="product" value={titel} />
+    <input type="hidden" name="onderwerp" value={`Voorbeeldrapport aangevraagd: ${titel}`} />
+    <input type="text" name="naam" placeholder={rq.name} aria-label={rq.name} required autocomplete="name" />
+    <input type="email" name="email" placeholder={rq.email} aria-label={rq.email} required autocomplete="email" />
+    <input type="hidden" name="taal" value={lang} />
+    <input type="hidden" name="bron" value="assessment-voorbeeldrapport" />
+    <Mensencheck lang={lang} />
+    <button type="submit" class="btn btn-primary">{rq.submit}</button>
+  </form>
+</dialog>
+
+<script is:inline>
+  (function () {
+    var d = document.getElementById("vrDialog");
+    if (!d || !d.showModal) return;
+    function open() { if (!d.open) d.showModal(); var i = d.querySelector("input[name=naam]"); if (i) i.focus(); }
+    document.querySelectorAll("[data-vr-open]").forEach(function (el) {
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
+    });
+    d.querySelector("[data-vr-sluit]").addEventListener("click", function () { d.close(); });
+    /* Klik naast het venster sluit het. */
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  })();
+</script>
+
+<style is:global>
+  .device-knop { cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease; }
+  .device-knop:hover, .device-knop:focus-visible { border-color: var(--gold); outline: none; }
+  .device-knop .chip::after { content: " \2192"; }
+  .vr-dialog { border: 0; border-radius: var(--radius); padding: 28px 26px 24px; width: min(440px, calc(100vw - 32px)); box-shadow: var(--shadow-lg); color: var(--text); }
+  .vr-dialog::backdrop { background: rgba(10, 26, 51, .55); }
+  .vr-dialog h2 { color: var(--navy); font-size: 1.3rem; margin: 0 28px 4px 0; }
+  .vr-prod { color: var(--blue); font-weight: 700; font-size: 14.5px; margin: 0 0 8px; }
+  .vr-intro { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin: 0 0 16px; }
+  .vr-sluit { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: none; font-size: 26px; line-height: 1; color: var(--muted); cursor: pointer; }
+  .vr-form { display: flex; flex-direction: column; gap: 10px; }
+  .vr-form input[type=text], .vr-form input[type=email] { width: 100%; border: 1px solid var(--line-strong, #cfdaea); border-radius: var(--radius); padding: 12px 14px; font-size: 15.5px; font-family: inherit; color: var(--text); background: #fff; }
+  .vr-form .btn { width: 100%; }
+  .vr-form .mc-vak { margin: 0; }
+</style>

@@ -10,8 +10,8 @@ const googleUrl = REVIEWS_EXTERNAL?.google || "";
 import Mensencheck from "../components/Mensencheck.astro";
 ---
 <Base
-  title="Gratis demo aanvragen | hrmforce"
-  description="Vraag een gratis demo van hrmforce aan. Drie velden en één keuze, binnen 24 uur reactie van een HR-specialist. Vrijblijvend en zonder verkoopdruk."
+  title="Gratis demo plannen | hrmforce"
+  description="Plan een gratis demo van hrmforce. Kies zelf een moment in de agenda, of laat je gegevens achter en krijg binnen 24 uur reactie van een HR-specialist."
   active=""
 >
   <section class="dm">
@@ -36,9 +36,12 @@ import Mensencheck from "../components/Mensencheck.astro";
       </div>
 
       <div class="dm-card">
-        <h2>Vraag je demo aan</h2>
-        <p class="dm-sub">Drie velden en één keuze, dat is alles. We reageren binnen 24 uur op werkdagen.</p>
-        <a href="https://calendar.app.google/2ynMfLpnWzRgvFjB8" target="_blank" rel="noopener" class="dm-direct" data-b2b="demo-agenda">Liever direct een moment kiezen? <b>Plan zelf in de agenda &rarr;</b></a>
+        {/* Patch 156: de agenda is de eerste stap, het formulier staat eronder. */}
+        <h2>Plan je gratis demo</h2>
+        <p class="dm-sub">Kies zelf een dag en tijd. De bevestiging komt per mail.</p>
+        <a href="https://calendar.app.google/2ynMfLpnWzRgvFjB8" target="_blank" rel="noopener" class="btn btn-primary dm-agenda" data-b2b="demo-agenda" data-demo-agenda>Kies een moment in de agenda &rarr;</a>
+        <p class="dm-of"><span>Laat je liever je gegevens achter?</span></p>
+        <p class="dm-sub dm-sub2">Drie velden en één keuze. We reageren binnen 24 uur op werkdagen.</p>
         <form class="dm-form" id="demoForm" action="/api/aanvraag" method="POST">
           <input type="hidden" name="onderwerp" value="Demo-aanvraag via /demo/" />
           <label for="dm-naam">Naam <span style="font-weight:400;color:#6B7280">(optioneel)</span></label>
@@ -57,7 +60,7 @@ import Mensencheck from "../components/Mensencheck.astro";
           </details>
           <Mensencheck lang="nl" />
           <p id="demoMsg" class="form-msg" role="status" aria-live="polite"></p>
-          <button type="submit" class="btn btn-primary dm-submit">Plan mijn demo</button>
+          <button type="submit" class="btn btn-ghost dm-submit">Vraag mijn gratis demo aan</button>
           <p class="dm-fine">Vrijblijvend, geen verkoopdruk. We gebruiken je gegevens alleen om contact op te nemen, conform onze <a href="/trust/">privacyafspraken</a>.</p>
         </form>
       </div>
@@ -69,6 +72,13 @@ import Mensencheck from "../components/Mensencheck.astro";
   /* Verstuurt de aanvraag zonder de pagina te verlaten. De conversietelling in
      Base.astro luistert op de submit zelf en blijft dus werken. */
   (function () {
+    /* Patch 156: een klik op de agendaknop is een eigen gebeurtenis. De boeking
+       zelf gebeurt bij Google en is hier niet te meten. */
+    var ag = document.querySelector("[data-demo-agenda]");
+    if (ag) ag.addEventListener("click", function () {
+      if (window.gtag) window.gtag("event", "demo_agenda_klik", { plek: "demo" });
+      if (window.clarity) { try { window.clarity("event", "demo_agenda_klik"); } catch (e) {} }
+    });
     var form = document.getElementById("demoForm");
     if (!form) return;
     var msg = document.getElementById("demoMsg");
@@ -125,8 +135,10 @@ import Mensencheck from "../components/Mensencheck.astro";
   .dmp-txt b { color: #fff; font-size: 15px; }
   .dmp-txt em { color: #a9c0e0; font-style: normal; font-size: 13px; }
   .dm-card { background: #fff; border-radius: var(--radius); padding: 32px 30px; box-shadow:none; }
-  .dm-direct { display: block; margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--navy); text-decoration: none; font-size: 14.5px; }
-  .dm-direct b { color: var(--blue, #037ACB); }
+  .dm-agenda { width: 100%; font-size: 16px; padding: 14px 20px; }
+  .dm-of { display: flex; align-items: center; gap: 12px; margin: 22px 0 6px; color: var(--navy); font-weight: 700; font-size: 14.5px; }
+  .dm-of::before, .dm-of::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .dm-card .dm-sub2 { margin: 0 0 16px; text-align: center; }
   .dm-card h2 { color: var(--navy); font-size: 1.5rem; margin: 0; }
   .dm-sub { color: var(--muted); font-size: 14.5px; margin: 8px 0 22px; }
   .dm-form label { display: block; font-weight: 700; font-size: 13.5px; color: var(--navy); margin: 0 0 6px; }
@@ -150,6 +162,7 @@ import Mensencheck from "../components/Mensencheck.astro";
     .dm-card { padding: 18px 16px; }
     .dm-card h2 { font-size: 1.25rem; margin-bottom: 12px; }
     .dm-sub { display: none; }
+    .dm-of { margin: 14px 0 10px; font-size: 13.5px; }
     .dm-form label { font-size: 13px; margin: 0 0 4px; }
     .dm-form input { padding: 10px 12px; margin-bottom: 10px; }
     /* Naam is optioneel: op mobiel weglaten scheelt een veld (e-mail en organisatie blijven verplicht). */

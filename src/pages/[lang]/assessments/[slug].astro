@@ -22,6 +22,8 @@ import QPreview from "../../../components/QPreview.astro";
 import ReviewSlider from "../../../components/ReviewSlider.astro";
 import SocialProof from "../../../components/SocialProof.astro";
 import LogoSlider from "../../../components/LogoSlider.astro";
+import VoorbeeldrapportAanvraag from "../../../components/VoorbeeldrapportAanvraag.astro";
+import { SHOP_REQ_I18N } from "../../../data/component-teksten.js";
 import { oefentests } from "../../../data/oefentests.js";
 import { createClient } from "@sanity/client";
 import { kenniscentrumContent } from "../../../data/kenniscentrum-content.js";
@@ -193,9 +195,9 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
           <span><span class="stars"><Sterren /></span> {t.guaranteeMeta}<b style="color:#fff">{t.guaranteeStars}</b></span>
         </div>
       </div>
-      <div class="device">
+      <div class="device device-knop" role="button" tabindex="0" data-vr-open aria-haspopup="dialog">
         <div class="screen">
-          <span class="chip">{t.sampleReport}</span>
+          <span class="chip">{(SHOP_REQ_I18N[lang] || SHOP_REQ_I18N.en).title}</span>
           {a.image ? (
             <Img class="report-img" src={a.image} alt={a.title} loading="lazy" />
           ) : (
@@ -220,8 +222,8 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
         <div>
           {a.intro.map((p) => <p>{p}</p>)}
           {extra && extra.aliasNote && (<p class="alias-note" set:html={extra.aliasNote}></p>)}
-          {a.traits.length > 0 && <ul class="traits">{a.traits.map((tr) => <li>{tr}</li>)}</ul>}
-          {a.body.map((p) => <p>{p}</p>)}
+          {/* Patch 156: als lijst in plaats van een doorlopende zin; wat de test
+              meet staat in de lijst direct onder het kopje. */}
           {(() => {
             const T = {
               en:{meet:"This test measures ", phase:"You use it in the HR cycle: ", time:"Completion takes ", tail:" and you receive the results in your inbox, with no PDF to download."},
@@ -230,16 +232,20 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
               es:{meet:"Esta prueba mide ", phase:"La usas en el ciclo de RR. HH.: ", time:"Completarla dura ", tail:" y recibes los resultados en tu bandeja de entrada, sin PDF para descargar."},
               ro:{meet:"Acest test măsoară ", phase:"Îl folosești în ciclul HR: ", time:"Completarea durează ", tail:" și primești rezultatele în inbox, fără PDF de descărcat."}
             };
-            const t = T[lang] || T.en;
-            const parts = [
-              a.traits && a.traits.length ? t.meet + a.traits.join(", ") + ". " : "",
-              a.phase ? t.phase + a.phase + ". " : "",
-              a.feedback ? a.feedback + " " : "",
-              a.time ? t.time + a.time + (a.form ? " (" + a.form + ")" : "") + t.tail : ""
-            ].join("");
-            return <p class="assess-usage">{parts}</p>;
+            const u = T[lang] || T.en;
+            return (
+              <>
+                {a.traits.length > 0 && <p class="traits-lbl">{u.meet.trim()}:</p>}
+                {a.traits.length > 0 && <ul class="traits">{a.traits.map((tr) => <li>{tr}</li>)}</ul>}
+                {a.body.map((p) => <p>{p}</p>)}
+                <ul class="assess-usage">
+                  {a.phase && <li>{u.phase}{a.phase}.</li>}
+                  {a.feedback && <li>{a.feedback}</li>}
+                  {a.time && <li>{u.time}{a.time}{a.form ? ` (${a.form})` : ""}{u.tail}</li>}
+                </ul>
+              </>
+            );
           })()}
-          <a href="#request" class="btn btn-primary" style="margin-top:8px">{t.startNow}</a>
         </div>
         <div class="pentagon">
           <div class="ring"></div>
@@ -256,16 +262,6 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
   <QPreview lang={lang} testName={a.title} ex={ex} />
 
   <p class="qex-scale"><strong>{ex.scaleLabel}:</strong> {ex.scale}</p>
-  {_oefen && (<p style="margin:0 0 20px"><a href={localizePath(`/oefenen/${_oefen.slug}/`, lang)} class="btn btn-ghost">{t.practiceLink} &rarr;</a></p>)}
-
-  <div class="vv-cta">
-    <div class="vv-copy">
-      <strong>{t.vvTitle}</strong>
-      <span>{t.vvText.replace("{t}", a.title)}</span>
-    </div>
-    <OefenAanvraagForm lang={lang} onderdeel={a.slug} titel={a.title} bron="assessment" klasse="vv-form"
-      knop={t.vvButton} placeholder={t.vvPlaceholder} />
-  </div>
 </div></section>
 
   <section style="background:var(--bg)">
@@ -281,7 +277,6 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
       </div>
       <div style="margin-top:26px">
         <a href={demoPath(lang)} class="btn btn-primary">{t.demoPlain}</a>
-        <a href={localizePath("/tarieven/", lang)} class="btn btn-ghost" style="margin-left:8px">{t.licenseOptions}</a>
       </div>
     </div>
   </section>
@@ -303,7 +298,7 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
   <ReviewSlider />
 
   <div class="wrap center" style="margin-top:-18px;margin-bottom:8px">
-    <a href="#request" class="btn btn-primary">{t.blokCta.replace("{t}", a.title)}</a>
+    <a href={demoPath(lang)} class="btn btn-primary">{t.demoPlain}</a>
   </div>
 
   {theory && (
@@ -325,7 +320,6 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
         bij={dvSoort === "normverdeling" ? `${t.visualNorm}, ${a.title}` : t.visualScale}
         titel={t.visualCaption}
         class="theory-visual" />
-      <div class="center" style="margin-top:22px"><a href="#request" class="btn btn-ghost">{t.blokCta.replace("{t}", a.title)}</a></div>
     </div></section>
   )}
 
@@ -342,13 +336,6 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
             <div class="faq-a"><p>{f.a}</p></div>
           </div>
         ))}
-        {/* Deze twee knoppen stonden buiten de wrap, dus zonder de marge van de
-            pagina. Op een breed scherm plakten ze tegen de linkerrand in plaats
-            van onder de vragen. Ze staan nu in dezelfde kolom als de vragen. */}
-        <div class="faq-knoppen">
-          <a href="#request" class="btn btn-primary">{t.blokCta.replace("{t}", a.title)}</a>
-          <a href={localizePath("/contact/", lang)} class="btn btn-ghost">{t.faqCta}</a>
-        </div>
       </div>
     </div>
   </section>
@@ -374,6 +361,23 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
       </div>
     </div>
   </section>
+
+  {/* Patch 156: oefenen en voorbeeldvragen staan onderaan. Boven in de pagina
+      blijven twee acties over: een demo plannen en los bestellen. */}
+  <section class="vv-onder"><div class="wrap">
+  {_oefen && (<p style="margin:0 0 20px"><a href={localizePath(`/oefenen/${_oefen.slug}/`, lang)} class="btn btn-ghost">{t.practiceLink} &rarr;</a></p>)}
+
+  <div class="vv-cta">
+    <div class="vv-copy">
+      <strong>{t.vvTitle}</strong>
+      <span>{t.vvText.replace("{t}", a.title)}</span>
+    </div>
+    <OefenAanvraagForm lang={lang} onderdeel={a.slug} titel={a.title} bron="assessment" klasse="vv-form"
+      knop={t.vvButton} placeholder={t.vvPlaceholder} />
+  </div>
+  </div></section>
+
+  <VoorbeeldrapportAanvraag lang={lang} titel={a.title} />
 
   <Cluster146 pad={`/assessments/${a.slug}/`} lang={lang} />
   <Kruislink142 pad={`/assessments/${a.slug}/`} lang={lang} />
@@ -483,7 +487,11 @@ const MC_BEZIG = ASSESSL_MC_BEZIG;
   .qshot img,.qshot svg{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:block}
   .qshot figcaption{margin-top:10px;color:var(--muted);font-size:14px;text-align:center}
   @media(min-width:900px){ .qshot{flex-basis:62%} }
-  .assess-usage{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line); color:var(--text); }
+  .assess-usage{ margin:16px 0 0; padding:16px 0 0 20px; border-top:1px solid var(--line); color:var(--text); }
+  .assess-usage li{ margin:0 0 8px; line-height:1.55 }
+  .traits-lbl{ font-weight:700; color:var(--navy); margin:14px 0 -8px }
+  .vv-onder{ padding:8px 0 44px }
+  .vv-onder .vv-cta{ margin-top:0 }
   .vv-cta{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;background:var(--navy);border-radius:var(--radius);padding:22px 24px}
   .vv-copy{display:flex;flex-direction:column;gap:4px;max-width:440px}
   .vv-copy strong{color:#fff;font-size:1.05rem}

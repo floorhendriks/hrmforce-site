@@ -1,0 +1,138 @@
+---
+// Patch 156: landingspagina voor de zoekvraag "wat kost een assessment"
+// (Google Ads en organisch). De bedragen zijn die van de tarievenpagina
+// (src/data/tarieven-content.js); wijzigt daar een prijs, pas hem dan ook
+// hier aan. Transactionele zoekintentie: de prijs staat bovenaan.
+import Base from "../layouts/Base.astro";
+import { localizePath, demoPath } from "../i18n/utils.js";
+const lang = "nl";
+const demoHref = demoPath(lang);
+const tarievenHref = localizePath("/tarieven/", lang);
+
+const prijzen = [
+  { naam: "Persoonlijkheidstest", toel: "Big Fifty Personality, met rapportage", prijs: "€94,-", href: "/assessments/big-five/" },
+  { naam: "Capaciteitentest", toel: "Ability Scan, van mbo tot master", prijs: "€64,-", href: "/assessments/ability-scan/" },
+  { naam: "360 graden feedback", toel: "Zelfbeeld naast feedback van collega's en leidinggevende", prijs: "€94,-", href: "/assessments/360-graden-feedback/" },
+  { naam: "Overige vragenlijsten", toel: "37 vragenlijsten, van korte scan tot uitgebreid rapport", prijs: "€19,- tot €423,-", href: "/assessment-overzicht/" },
+];
+
+const factoren = [
+  { t: "Het instrument", d: "Een korte scan kost minder dan een persoonlijkheidstest met uitgebreide rapportage. Meet je meer dimensies, dan stijgt de prijs per kandidaat." },
+  { t: "De begeleiding", d: "Een online afname zonder tussenkomst is het voordeligst. Een assessor die de uitkomsten toelicht, een interview afneemt en een adviesrapport schrijft, komt daar als dienst bij." },
+  { t: "De manier van afnemen", d: "Losse afnames reken je per kandidaat af. Draai je meerdere trajecten per jaar, dan is een jaarlicentie met eigen portal meestal voordeliger." },
+];
+
+const faq = [
+  { q: "Kan ik assessments afnemen zonder abonnement?", a: "Ja. Je kunt per assessment afnemen zonder vaste kosten. Een persoonlijkheidstest kost €94,-, een capaciteitentest €64,- en een 360 graden feedback €94,- per kandidaat." },
+  { q: "Is er korting bij grotere aantallen?", a: "Ja. Vanaf 10 afnames geldt een staffelprijs. Die stemmen we in overleg af, afhankelijk van het aantal en de assessments die je inzet." },
+  { q: "Wat kost een jaarlicentie?", a: "Een jaarlicentie start vanaf €1,- per medewerker per maand en wordt lager naarmate je organisatie groter is. Je neemt de vragenlijsten dan onbeperkt af in een eigen portal." },
+  { q: "Zijn er extra kosten?", a: "Bij losse afname betaal je per kandidaat. Bij een jaarlicentie komen er eenmalige inrichtingskosten bij, afhankelijk van het onboardingpakket: Light is gratis, Basic kost vanaf €1.750,- en Pro vanaf €3.750,-." },
+];
+const faqLd = {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+---
+<Base
+  title="Wat kost een assessment? Prijzen per test en licentie | hrmforce"
+  description="Een online assessment kost bij hrmforce van €19,- tot €423,- per test. Persoonlijkheidstest €94,-, capaciteitentest €64,-. Bekijk de prijzen en plan een gratis demo."
+  active=""
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)}></script>
+
+  <div class="crumb"><div class="wrap"><a href="/">Home</a> › <span>Wat kost een assessment?</span></div></div>
+
+  <section class="ahero"><div class="wrap" style="display:block">
+    <div class="eyebrow">Prijzen</div>
+    <h1>Wat kost een assessment?</h1>
+    <p class="wk-lead">Een online assessment kost bij hrmforce van <strong>€19,- tot €423,- per test</strong>, afhankelijk van het instrument. Neem je vaker af, dan werk je met een jaarlicentie vanaf <strong>€1,- per medewerker per maand</strong>.</p>
+    <div class="btns" style="margin-top:18px">
+      <a href={demoHref} class="btn btn-primary" data-b2b="kosten-demo">Plan een gratis demo</a>
+      <a href={tarievenHref} class="btn btn-ghost" data-b2b="kosten-tarieven" style="color:#fff;border-color:rgba(255,255,255,.6)">Bekijk alle tarieven</a>
+    </div>
+    <p class="wk-trust">Binnen 24 uur reactie · Vrijblijvend</p>
+  </div></section>
+
+  <section><div class="wrap" style="display:block">
+    <h2 class="section-title">Prijzen per losse afname</h2>
+    <p class="wk-sub">Je betaalt per kandidaat, zonder vaste kosten. Het rapport staat direct na het invullen klaar.</p>
+    <div class="wk-tabel" role="table" aria-label="Prijzen per losse afname">
+      {prijzen.map((p) => (
+        <a class="wk-rij" role="row" href={p.href}>
+          <span class="wk-naam" role="cell"><b>{p.naam}</b><em>{p.toel}</em></span>
+          <span class="wk-prijs" role="cell">{p.prijs}<small>per kandidaat</small></span>
+        </a>
+      ))}
+    </div>
+    <p class="wk-noot">Vanaf 10 afnames geldt een staffelprijs in overleg.</p>
+  </div></section>
+
+  <section class="bg-soft"><div class="wrap" style="display:block">
+    <h2 class="section-title">Jaarlicentie bij structureel gebruik</h2>
+    <p class="wk-sub">Met een jaarlicentie neem je de vragenlijsten onbeperkt af in een eigen portal. De prijs hangt af van het aantal medewerkers of consultants.</p>
+    <ul class="wk-lijst">
+      <li><b>Vanaf €1,- per medewerker per maand.</b> De prijs per medewerker daalt naarmate je organisatie groter is.</li>
+      <li><b>Eenmalige inrichting.</b> Onboardingpakket Light is gratis, Basic kost vanaf €1.750,- en Pro vanaf €3.750,-.</li>
+      <li><b>Binnen een uur aan de slag.</b> De portal staat klaar in jouw huisstijl en je nodigt kandidaten direct uit.</li>
+    </ul>
+    <p style="margin-top:22px"><a href={demoHref} class="btn btn-primary" data-b2b="kosten-demo-licentie">Plan een gratis demo</a></p>
+  </div></section>
+
+  <section><div class="wrap" style="display:block">
+    <h2 class="section-title">Drie factoren bepalen de prijs</h2>
+    <p class="wk-sub">Het verschil tussen €19,- en €423,- per test komt voort uit wat je meet, wie de uitkomsten toelicht en hoe vaak je afneemt.</p>
+    <div class="wk-grid">
+      {factoren.map((f) => (<div class="wk-vak"><h3>{f.t}</h3><p>{f.d}</p></div>))}
+    </div>
+  </div></section>
+
+  <section class="bg-soft"><div class="wrap" style="display:block">
+    <h2 class="section-title">Welke vorm past bij jouw organisatie?</h2>
+    <p class="wk-sub">Het aantal medewerkers en het aantal trajecten per jaar geven de doorslag.</p>
+    <ul class="wk-lijst">
+      <li><b>Minder dan 25 medewerkers.</b> Losse afname is meestal het handigst: je betaalt per kandidaat.</li>
+      <li><b>25 tot 250 medewerkers.</b> Een jaarlicentie met eigen portal is meestal het voordeligst zodra je meerdere trajecten per jaar draait.</li>
+      <li><b>250 tot 1.000 medewerkers.</b> Een jaarlicentie loont vrijwel altijd: onbeperkt afnemen, eigen huisstijl en een koppeling met je HR-systeem.</li>
+      <li><b>1.000 tot 2.500 medewerkers.</b> Een Pro-licentie met eigen ontwikkelflows, maatwerk-API en een vaste accountmanager.</li>
+    </ul>
+  </div></section>
+
+  <section><div class="wrap" style="display:block">
+    <h2 class="section-title" style="margin-bottom:28px">Veelgestelde vragen over de kosten</h2>
+    <div style="max-width:820px">
+      {faq.map((f) => (
+        <div class="faq-item"><div class="faq-q">{f.q}<span class="pl">+</span></div><div class="faq-a"><p>{f.a}</p></div></div>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="bg-soft"><div class="wrap" style="display:block;text-align:center">
+    <h2 class="section-title">Een prijsindicatie voor jouw situatie</h2>
+    <p class="wk-sub" style="margin-left:auto;margin-right:auto">In een demo van 30 minuten zie je welke assessments bij je vraag passen en wat dat kost bij jouw aantallen.</p>
+    <p style="margin-top:20px"><a href={demoHref} class="btn btn-primary" data-b2b="kosten-demo-onder">Plan een gratis demo</a></p>
+  </div></section>
+</Base>
+
+<style>
+  .wk-lead { max-width: 780px; color: #d7e2ef; font-size: 17.5px; line-height: 1.65; margin: 12px 0 0; }
+  .wk-lead strong { color: #fff; }
+  .wk-trust { color: var(--gold); font-weight: 700; font-size: 14px; margin-top: 14px; }
+  .wk-sub { color: var(--muted); max-width: 760px; margin: 0 0 22px; font-size: 16px; line-height: 1.6; }
+  .wk-tabel { max-width: 820px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .wk-rij { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .wk-rij:last-child { border-bottom: 0; }
+  .wk-rij:hover { background: var(--bg-soft, #F4F7FB); }
+  .wk-naam { display: flex; flex-direction: column; gap: 2px; }
+  .wk-naam b { color: var(--navy); font-size: 16px; }
+  .wk-naam em { color: var(--muted); font-style: normal; font-size: 14px; }
+  .wk-prijs { color: var(--navy); font-weight: 800; font-size: 1.15rem; text-align: right; white-space: nowrap; display: flex; flex-direction: column; }
+  .wk-prijs small { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  .wk-noot { color: var(--muted); font-size: 14px; margin: 12px 0 0; }
+  .wk-lijst { max-width: 820px; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; color: var(--text); line-height: 1.6; }
+  .wk-lijst b { color: var(--navy); }
+  .wk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .wk-vak { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .wk-vak h3 { color: var(--navy); font-size: 1.05rem; margin: 0 0 6px; }
+  .wk-vak p { color: var(--muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
+  @media (max-width: 760px) { .wk-grid { grid-template-columns: 1fr; } .wk-rij { padding: 14px 16px; } }
+</style>

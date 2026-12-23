@@ -25,6 +25,7 @@ import QPreview from "../../components/QPreview.astro";
 import ReviewSlider from "../../components/ReviewSlider.astro";
 import SocialProof from "../../components/SocialProof.astro";
 import LogoSlider from "../../components/LogoSlider.astro";
+import VoorbeeldrapportAanvraag from "../../components/VoorbeeldrapportAanvraag.astro";
 
 
 // Alle assessments komen uit het lokale databestand (36 stuks), zodat álle
@@ -198,9 +199,9 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
           <span><span class="stars"><Sterren /></span> 242.000 afnames per jaar · <b style="color:#fff">4,8/5 sterren</b></span>
         </div>
       </div>
-      <div class="device">
+      <div class="device device-knop" role="button" tabindex="0" data-vr-open aria-haspopup="dialog">
         <div class="screen">
-          <span class="chip">Voorbeeldrapport</span>
+          <span class="chip">Voorbeeldrapport aanvragen</span>
           {a.image ? (
             <Img class="report-img" src={a.image} alt={a.title} loading="lazy" />
           ) : (
@@ -225,10 +226,16 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
         <div>
           {a.intro.map((p) => <p>{p}</p>)}
           {extra && extra.aliasNote && (<p class="alias-note" set:html={extra.aliasNote}></p>)}
+          {a.traits.length > 0 && <p class="traits-lbl">De test meet:</p>}
           {a.traits.length > 0 && <ul class="traits">{a.traits.map((t) => <li>{t}</li>)}</ul>}
           {a.body.map((p) => <p>{p}</p>)}
-          <p class="assess-usage">{[a.traits && a.traits.length ? "De test meet " + a.traits.join(", ") + ". " : "", a.phase ? "Je zet deze test in binnen de HR-cyclus: " + a.phase + ". " : "", a.feedback ? a.feedback + " " : "", a.time ? "Invullen duurt " + a.time + (a.form ? " (" + a.form + ")" : "") + " en je ontvangt de uitkomsten in je inbox, zonder pdf om te downloaden." : ""].join("")}</p>
-          <a href="#request" class="btn btn-primary" style="margin-top:8px">Direct starten</a>
+          {/* Patch 156: als lijst in plaats van een doorlopende zin; wat de test
+              meet staat al in de lijst hierboven. */}
+          <ul class="assess-usage">
+            {a.phase && <li>Je zet deze test in binnen de HR-cyclus: {a.phase}.</li>}
+            {a.feedback && <li>{a.feedback}</li>}
+            {a.time && <li>Invullen duurt {a.time}{a.form ? ` (${a.form})` : ""} en je ontvangt de uitkomsten in je inbox, zonder pdf om te downloaden.</li>}
+          </ul>
         </div>
         <div class="pentagon">
           <img src={a.dimImage || a.image} alt={`${a.title} in de praktijk`} loading="lazy" style="width:100%;border-radius:var(--radius);display:block;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover" />
@@ -245,16 +252,6 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
   <QPreview lang="nl" testName={a.title} ex={ex} />
 
   <p class="qex-scale"><strong>{ex.scaleLabel}:</strong> {ex.scale}</p>
-  {_oefen && (<p style="margin:0 0 20px"><a href={`/oefenen/${_oefen.slug}/`} class="btn btn-ghost">Oefen met meer vragen &rarr;</a></p>)}
-
-  <div class="vv-cta">
-    <div class="vv-copy">
-      <strong>Alle voorbeeldvragen ontvangen?</strong>
-      <span>Laat je e-mail achter en we sturen je een set voorbeeldvragen van {a.title}, plus uitleg over de rapportage.</span>
-    </div>
-    <OefenAanvraagForm lang="nl" onderdeel={a.slug} titel={a.title} bron="assessment" klasse="vv-form"
-      knop="Stuur mij de vragen" placeholder="jouw@werkmail.nl" />
-  </div>
 </div></section>
 
   <section style="background:var(--bg)">
@@ -270,7 +267,6 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
       </div>
       <div class="center" style="margin-top:26px">
         <a href={demoPath(lang)} class="btn btn-primary">Plan een gratis demo</a>
-        <a href={localizePath("/tarieven/", lang)} class="btn btn-ghost" style="margin-left:8px">Bekijk de licentieopties</a>
       </div>
     </div>
   </section>
@@ -292,7 +288,7 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
   <ReviewSlider />
 
   <div class="wrap center" style="margin-top:-18px;margin-bottom:8px">
-    <a href="#request" class="btn btn-primary">{a.title} aanvragen</a>
+    <a href={demoPath(lang)} class="btn btn-primary">Plan een gratis demo</a>
   </div>
 
   {theory && (
@@ -316,7 +312,6 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
           : "Score per dimensie op een vijfpuntsschaal, de stippellijn is het vereiste niveau"}
         titel="Voorbeeldrapportage, niet de scores van een echte kandidaat"
         class="theory-visual" />
-      <div class="center" style="margin-top:22px"><a href="#request" class="btn btn-ghost">{a.title} aanvragen</a></div>
     </div></section>
   )}
 
@@ -333,13 +328,6 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
             <div class="faq-a"><p>{f.a}</p></div>
           </div>
         ))}
-        {/* Deze twee knoppen stonden buiten de wrap, dus zonder de marge van de
-            pagina. Op een breed scherm plakten ze tegen de linkerrand in plaats
-            van onder de vragen. Ze staan nu in dezelfde kolom als de vragen. */}
-        <div class="faq-knoppen">
-          <a href="#request" class="btn btn-primary">{a.title} aanvragen</a>
-          <a href={localizePath("/contact/", lang)} class="btn btn-ghost">Staat je vraag er niet bij? Neem contact op</a>
-        </div>
       </div>
     </div>
   </section>
@@ -365,6 +353,23 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
       </div>
     </div>
   </section>
+
+  {/* Patch 156: oefenen en voorbeeldvragen staan onderaan. Boven in de pagina
+      blijven twee acties over: een demo plannen en los bestellen. */}
+  <section class="vv-onder"><div class="wrap">
+  {_oefen && (<p style="margin:0 0 20px"><a href={`/oefenen/${_oefen.slug}/`} class="btn btn-ghost">Oefen met meer vragen &rarr;</a></p>)}
+
+  <div class="vv-cta">
+    <div class="vv-copy">
+      <strong>Alle voorbeeldvragen ontvangen?</strong>
+      <span>Laat je e-mail achter en we sturen je een set voorbeeldvragen van {a.title}, plus uitleg over de rapportage.</span>
+    </div>
+    <OefenAanvraagForm lang="nl" onderdeel={a.slug} titel={a.title} bron="assessment" klasse="vv-form"
+      knop="Stuur mij de vragen" placeholder="jouw@werkmail.nl" />
+  </div>
+  </div></section>
+
+  <VoorbeeldrapportAanvraag lang="nl" titel={a.title} />
 
   <Cluster146 pad={`/assessments/${a.slug}/`} lang={lang} />
   <Kruislink142 pad={`/assessments/${a.slug}/`} lang={lang} />
@@ -406,6 +411,11 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
       </details>
     </div></section>
   )}
+{Astro.params.slug === "360-graden-feedback" && (
+  <section class="lt-verwijzing-141"><div class="wrap"><div class="lt-v-in">
+    <span>Zelf een vragenlijst samenstellen? <a href="/kenniscentrum/360-graden-feedback-voorbeeldvragen/" style="color:var(--blue);text-decoration:underline">Bekijk 40 voorbeeldvragen per competentie</a>.</span>
+  </div></div></section>
+)}
 {Astro.params.slug === "lencioni-teamdynamiek" && (
   <section class="lt-verwijzing-141"><div class="wrap"><div class="lt-v-in">
     <span>Liever met een workshop voor het hele team? Bekijk de teamscan met workshop: van vragenlijst naar afspraken in één dagdeel.</span>
@@ -484,7 +494,11 @@ const MC_BEZIG = ASSESSD_MC_BEZIG;
   .qshot img,.qshot svg{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:block}
   .qshot figcaption{margin-top:10px;color:var(--muted);font-size:14px;text-align:center}
   @media(min-width:900px){ .qshot{flex-basis:62%} }
-  .assess-usage{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line); color:var(--text); }
+  .assess-usage{ margin:16px 0 0; padding:16px 0 0 20px; border-top:1px solid var(--line); color:var(--text); }
+  .assess-usage li{ margin:0 0 8px; line-height:1.55 }
+  .traits-lbl{ font-weight:700; color:var(--navy); margin:14px 0 -8px }
+  .vv-onder{ padding:8px 0 44px }
+  .vv-onder .vv-cta{ margin-top:0 }
   .vv-cta{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;background:var(--navy);border-radius:var(--radius);padding:22px 24px}
   .vv-copy{display:flex;flex-direction:column;gap:4px;max-width:440px}
   .vv-copy strong{color:#fff;font-size:1.05rem}

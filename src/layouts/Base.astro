@@ -286,7 +286,7 @@ const orgLd = {
           // Patch 129: voorbeeldrapport via de shop is een zachte zakelijke lead:
           // eigen event, geen demo_zakelijk en geen Ads-conversie Demo Aangevraagd.
           var _bron = (f.querySelector && f.querySelector("[name=bron]")) || {};
-          if (f.id === "pmReq" || _bron.value === "shop") {
+          if (f.id === "pmReq" || f.id === "vrReq" || _bron.value === "shop") { // patch 156: ook de aanvraag op de assessmentpagina
             var _prod = (f.querySelector && f.querySelector("[name=product]")) || {};
             ev("sample_report_request", { form: naam, product: _prod.value || "" });
             ev("lead_zakelijk", { form: naam, subject: "voorbeeldrapport", soort: "voorbeeldrapport" });

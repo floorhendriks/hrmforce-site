@@ -64,7 +64,7 @@ export const werkgeversContent = {
   },
   "price": {
    "title": "Prijzen",
-   "text": "Incidenteel een assessment nodig? Bestel per assessment in de shop en start direct. Structureel gebruik, eigen branding en gebruikersbeheer? Dan past een licentie; die is meestal binnen 2 tot 3 uur ingericht.",
+   "text": "Incidenteel een assessment nodig? Bestel per assessment in de shop en start direct. Structureel gebruik, eigen branding en gebruikersbeheer? Dan past een licentie; die is meestal binnen een uur ingericht.",
    "shop": "Naar de shop",
    "tarieven": "Bekijk de tarieven"
   },
@@ -93,7 +93,7 @@ export const werkgeversContent = {
     },
     {
      "q": "Hoe snel kunnen we starten?",
-     "a": "Via de shop direct. Een licentie met eigen omgeving is meestal binnen 2 tot 3 uur ingericht."
+     "a": "Via de shop direct. Een licentie met eigen omgeving is meestal binnen een uur ingericht."
     }
    ]
   },
@@ -164,7 +164,7 @@ export const werkgeversContent = {
   },
   "price": {
    "title": "Pricing",
-   "text": "Need an assessment now and then? Order per assessment in the shop and start right away. Structural use, your own branding and user management? Then a licence fits; it is usually set up within 2 to 3 hours.",
+   "text": "Need an assessment now and then? Order per assessment in the shop and start right away. Structural use, your own branding and user management? Then a licence fits; it is usually set up within an hour.",
    "shop": "Go to the shop",
    "tarieven": "View pricing"
   },
@@ -189,7 +189,7 @@ export const werkgeversContent = {
     },
     {
      "q": "How quickly can we start?",
-     "a": "Immediately via the shop. A licence with your own environment is usually set up within 2 to 3 hours."
+     "a": "Immediately via the shop. A licence with your own environment is usually set up within an hour."
     }
    ]
   },
@@ -260,7 +260,7 @@ export const werkgeversContent = {
   },
   "price": {
    "title": "Preise",
-   "text": "Nur gelegentlich ein Assessment nötig? Bestellen Sie pro Assessment im Shop und starten Sie sofort. Regelmäßiger Einsatz, eigenes Branding und Benutzerverwaltung? Dann passt eine Lizenz; sie ist in der Regel innerhalb von 2 bis 3 Stunden eingerichtet.",
+   "text": "Nur gelegentlich ein Assessment nötig? Bestellen Sie pro Assessment im Shop und starten Sie sofort. Regelmäßiger Einsatz, eigenes Branding und Benutzerverwaltung? Dann passt eine Lizenz; sie ist in der Regel innerhalb einer Stunde eingerichtet.",
    "shop": "Zum Shop",
    "tarieven": "Preise ansehen"
   },
@@ -285,7 +285,7 @@ export const werkgeversContent = {
     },
     {
      "q": "Wie schnell können wir starten?",
-     "a": "Über den Shop sofort. Eine Lizenz mit eigener Umgebung ist in der Regel innerhalb von 2 bis 3 Stunden eingerichtet."
+     "a": "Über den Shop sofort. Eine Lizenz mit eigener Umgebung ist in der Regel innerhalb einer Stunde eingerichtet."
     }
    ]
   },
@@ -356,7 +356,7 @@ export const werkgeversContent = {
   },
   "price": {
    "title": "Tarifs",
-   "text": "Besoin d'un assessment de temps en temps ? Commandez par assessment dans la boutique et commencez tout de suite. Usage régulier, votre propre image de marque et gestion des utilisateurs ? Une licence convient alors ; elle est généralement configurée en 2 à 3 heures.",
+   "text": "Besoin d'un assessment de temps en temps ? Commandez par assessment dans la boutique et commencez tout de suite. Usage régulier, votre propre image de marque et gestion des utilisateurs ? Une licence convient alors ; elle est généralement configurée en une heure.",
    "shop": "Aller à la boutique",
    "tarieven": "Voir les tarifs"
   },
@@ -381,7 +381,7 @@ export const werkgeversContent = {
     },
     {
      "q": "En combien de temps pouvons-nous commencer ?",
-     "a": "Immédiatement via la boutique. Une licence avec votre propre environnement est généralement configurée en 2 à 3 heures."
+     "a": "Immédiatement via la boutique. Une licence avec votre propre environnement est généralement configurée en une heure."
     }
    ]
   },
@@ -452,7 +452,7 @@ export const werkgeversContent = {
   },
   "price": {
    "title": "Precios",
-   "text": "¿Necesita un assessment de forma puntual? Pida por assessment en la tienda y empiece de inmediato. ¿Uso continuado, su propia marca y gestión de usuarios? Entonces encaja una licencia; normalmente queda configurada en 2 a 3 horas.",
+   "text": "¿Necesita un assessment de forma puntual? Pida por assessment en la tienda y empiece de inmediato. ¿Uso continuado, su propia marca y gestión de usuarios? Entonces encaja una licencia; normalmente queda configurada en una hora.",
    "shop": "Ir a la tienda",
    "tarieven": "Ver precios"
   },
@@ -477,7 +477,7 @@ export const werkgeversContent = {
     },
     {
      "q": "¿Con qué rapidez podemos empezar?",
-     "a": "De inmediato a través de la tienda. Una licencia con su propio entorno normalmente queda configurada en 2 a 3 horas."
+     "a": "De inmediato a través de la tienda. Una licencia con su propio entorno normalmente queda configurada en una hora."
     }
    ]
   },
@@ -548,7 +548,7 @@ export const werkgeversContent = {
   },
   "price": {
    "title": "Prețuri",
-   "text": "Aveți nevoie ocazional de o evaluare? Comandați per evaluare în magazin și începeți imediat. Utilizare constantă, propriul branding și administrarea utilizatorilor? Atunci se potrivește o licență; de obicei este configurată în 2 până la 3 ore.",
+   "text": "Aveți nevoie ocazional de o evaluare? Comandați per evaluare în magazin și începeți imediat. Utilizare constantă, propriul branding și administrarea utilizatorilor? Atunci se potrivește o licență; de obicei este configurată într-o oră.",
    "shop": "Mergeți la magazin",
    "tarieven": "Vedeți tarifele"
   },
@@ -573,7 +573,7 @@ export const werkgeversContent = {
     },
     {
      "q": "Cât de repede putem începe?",
-     "a": "Imediat prin magazin. O licență cu propriul mediu este de obicei configurată în 2 până la 3 ore."
+     "a": "Imediat prin magazin. O licență cu propriul mediu este de obicei configurată într-o oră."
     }
    ]
   },

@@ -8,7 +8,8 @@ const demoHref = demoPath(lang);
 const overzichtHref = localizePath("/assessment-overzicht/", lang);
 // Patch 119: interne link naar de B2B-pagina, ankertekst met 'online assessment'.
 const werkgeversHref = navHref("/werkgevers/", lang, validPaths);
-const WG = { nl: "Voor werkgevers: online assessment bij selectie en ontwikkeling", en: "For employers: online assessment for selection and development", de: "Für Arbeitgeber: Online-Assessment für Auswahl und Entwicklung" };
+// Patch 156: korte knoptekst (de lange zin paste niet op een telefoon); 'online assessment' blijft in de ankertekst.
+const WG = { nl: "Online assessment voor werkgevers", en: "Online assessment for employers", de: "Online-Assessment für Arbeitgeber" };
 const werkgeversLabel = WG[lang] || WG.en;
 // NL linkt naar de root-detailpagina; andere talen naar /<lang>/assessments/<slug>/.
 const cardHref = (slug) => navHref(`/assessments/${slug}/`, lang, validPaths);
